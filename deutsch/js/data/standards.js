@@ -460,6 +460,158 @@ b1v29|th|Energie sparen, Arbeitnehmerrechte|экономия энергии, п�
 b1v30|th|Bankkonto kündigen|закрыть счёт|b1-11:"mein Konto kündigen"
 `);
 
+/* ===== B2 ===== */
+STDL('B2', 'Goethe-Zertifikat B2 — Prüfungsziele, Testbeschreibung (Kann-Beschreibungen, Textsorten, Sprachhandlungen); telc Deutsch B2 — Prüfungsformat; TestDaF (TDN 3–4)', `
+# --- Grammatik (Goethe B2 / Profile deutsch B2) ---
+b2g1|gr|Zustandspassiv, unpersönliches Passiv|пассив состояния, безличный пассив|g:zustandspassiv
+b2g2|gr|erweiterte Partizipialattribute (Partizip I und II)|распространённые причастные определения|g:partizipattr
+b2g3|gr|Nominalisierung, Nominalstil ↔ Verbalstil|номинализация|g:nominalisierung
+b2g4|gr|Nomen-Verb-Verbindungen|устойчивые сочетания сущ. + глагол|g:nvv
+b2g5|gr|Passiversatzformen: sein + zu, sich lassen, -bar|замена пассива|g:passiversatz
+b2g6|gr|irreale Vergleichssätze: als ob, als wenn, als + Konj. II|нереальное сравнение|g:als-ob
+b2g7|gr|Konjunktiv I, indirekte Rede|Konjunktiv I, косвенная речь|g:konj1
+b2g8|gr|konzessive und adversative Konnektoren: während, wohingegen, dennoch, zwar … aber|уступка и противопоставление|g:konzessiv
+b2g9|gr|Präpositionen mit Genitiv: aufgrund, infolge, angesichts, bezüglich|предлоги с Genitiv|g:gen-praep-b2
+b2g10|gr|finale, kausale, konditionale Präpositionen: zur, aus, bei, im Falle|предлоги цели, причины, условия|g:praep-fkk
+b2g11|gr|Futur II; subjektiver Gebrauch der Modalverben (Vermutung)|Futur II, модальные глаголы предположения|g:futur2
+b2g12|gr|Konsekutiv- und Konditionalsätze: sodass, so … dass, sofern, vorausgesetzt, dass|следствие и условие|g:konsekutiv
+b2g13|gr|Satzbau: Wortstellung im Mittelfeld|порядок слов в середине предложения|g:mittelfeld
+b2g14|gr|Funktionen von „es“ (Platzhalter, Korrelat, unpersönlich)|функции es|g:es
+b2g15|gr|Infinitiv Perfekt Aktiv und Passiv, erweiterte Infinitivsätze|инфинитив прошедшего времени|g:inf-perfekt
+b2g16|gr|Modalpartikeln: doch, ja, mal, eben, halt, wohl|модальные частицы|g:modalpartikel
+b2g17|gr|Redemittel zur Grafikbeschreibung (Zahlen, Anteile, Entwicklungen)|описание графиков|g:grafik
+# --- Sprachhandlungen ---
+b2s1|sh|Meinung äußern und begründen|высказывать и обосновывать мнение|b2-3:"Meiner Ansicht nach überwiegen die Vorteile."
+b2s2|sh|Argumente für und gegen anführen, abwägen|аргументы за и против|b2-3:"Ein wichtiges Argument dafür ist, dass", b2-3:"Dagegen spricht allerdings"
+b2s3|sh|widersprechen, zustimmen, teilweise zustimmen|возражать, соглашаться|b2-4:"Da muss ich Ihnen widersprechen.", b2-4:"Das sehe ich ähnlich, allerdings"
+b2s4|sh|Kompromiss vorschlagen, Lösungen aushandeln|предложить компромисс|b2-4:"Wie wäre es mit einem Kompromiss"
+b2s5|sh|Rat geben, Möglichkeiten abwägen|давать совет|b2-1:"An deiner Stelle würde ich"
+b2s6|sh|Hypothesen formulieren, Folgen einschätzen|формулировать гипотезы|b2-9:"Wenn es keine Autos mehr gäbe", b2-9:"Das dürfte zur Folge haben"
+b2s7|sh|Vermutungen über Gegenwart und Vergangenheit äußern|предположения|b2-9:"Er wird wohl im Stau gestanden haben."
+b2s8|sh|Aussagen anderer wiedergeben, sich auf Quellen beziehen|передавать чужие слова, ссылаться на источники|b2-6:"Wie die Zeitung berichtet", b2-2:"Den Forschern zufolge"
+b2s9|sh|Ergebnisse einer Studie zusammenfassen und bewerten|резюмировать исследование|b2-2:"Die Studie kommt zu dem Ergebnis", b2-2:"Allerdings ist die Aussagekraft der Studie begrenzt."
+b2s10|sh|Vortrag strukturieren: einleiten, gliedern, abschließen|структурировать доклад|b2-7:"In meinem Vortrag geht es um", b2-7:"Damit komme ich zum Schluss."
+b2s11|sh|mit dem eigenen Land vergleichen|сравнивать со своей страной|b2-7:"In meinem Heimatland ist die Situation ganz anders"
+b2s12|sh|Grafiken beschreiben und Entwicklungen erklären|описывать графики|b2-12:"Die Grafik gibt Auskunft über", b2-12:"Ein möglicher Grund dafür könnte sein"
+b2s13|sh|sich beschweren, Forderungen stellen|жаловаться, требовать|b2-10:"Ich erwarte, dass Sie mir einen Teil der Kursgebühr erstatten.", b2-8:"Leider müssen wir die Lieferung vom 3. März reklamieren."
+b2s14|sh|höflich um Auskunft bitten (formell)|вежливо запрашивать информацию|b2-5:"Ich wäre Ihnen dankbar, wenn Sie mir mitteilen könnten"
+b2s15|sh|gemeinsam planen, Aufgaben verteilen, Ergebnis festhalten|планировать, распределять задачи|b2-11:"Wer kümmert sich um", b2-11:"Dann halten wir fest"
+b2s16|sh|über Erfahrungen berichten (Buch, Film, Reise) und bewerten|рассказывать об опыте|b2-14:"Ich möchte euch von einem Buch erzählen", b2-14:"Besonders gut gefallen hat mir, dass"
+b2s17|sh|Bedingungen nennen, Folgen ankündigen|ставить условия|b2-10:"Sofern Sie keine Lösung anbieten"
+b2s18|sh|Bewerbung und Vorstellungsgespräch: sich präsentieren, nachfragen|собеседование|b2-13:"Mit großem Interesse habe ich Ihre Anzeige gelesen.", b2-13:"Darf ich nach den Arbeitszeiten fragen?"
+b2s19|sh|Konflikte ansprechen (Ich-Botschaften), Vereinbarungen treffen|затрагивать конфликты, договариваться|b2-3:"Ich habe das Gefühl, dass", b2-3:"Bis zum nächsten Gespräch vereinbaren wir"
+b2s20|sh|Probleme und Störungen melden, um Hilfe bitten|сообщать о сбоях|b2-9:"Das Gerät funktioniert nicht mehr.", task:b2-9.2
+b2s21|sh|Gefühle und Eindrücke beschreiben, Vergleiche ziehen|описывать впечатления|b2-5:"Ich fühle mich, als hätte ich Fieber."
+b2s22|sh|zusammenfassen und Schlussfolgerungen ziehen|подводить итог|b2-12:"Zusammenfassend lässt sich sagen", b2-3:"Abschließend möchte ich betonen"
+b2s23|sh|Ursachen und Folgen darstellen|причины и следствия|b2-8:"Aufgrund der hohen Kosten", b2-8:"Infolgedessen stiegen die Preise."
+# --- Themen ---
+b2t1|th|Studium, Hochschule, Prüfungen|учёба в вузе|l:b2-1
+b2t2|th|Wissenschaft und Forschung|наука|l:b2-2
+b2t3|th|Arbeitswelt, Arbeitsformen, Homeoffice|мир труда|l:b2-3, r:homeoffice
+b2t4|th|Umwelt, Energie, Nachhaltigkeit|экология и энергия|l:b2-4, r:plastik
+b2t5|th|Gesundheit, Prävention, Gesundheitssystem|здоровье и профилактика|l:b2-5
+b2t6|th|Medien, Digitalisierung, Datenschutz|медиа и цифровизация|l:b2-6
+b2t7|th|Migration, Integration, Demografie|миграция и демография|l:b2-7
+b2t8|th|Wirtschaft, Handel, Konsum|экономика и торговля|l:b2-8
+b2t9|th|Technik, künstliche Intelligenz|техника и ИИ|l:b2-9
+b2t10|th|Sprachen, Mehrsprachigkeit, Bildung|языки и образование|l:b2-10
+b2t11|th|Wohnen, Stadt und Land|жильё, город и деревня|l:b2-11, r:wohnungsnot
+b2t12|th|Statistik, gesellschaftliche Entwicklungen|статистика|l:b2-12
+b2t13|th|Beruf, Bewerbung, Arbeitsrecht|профессия, заявление, трудовое право|l:b2-13
+b2t14|th|Kultur, Literatur, Film, Erlebnisse|культура|l:b2-14
+# --- Kann-Beschreibungen Lesen ---
+b2k1|kl|Meinungen und Standpunkte in Texten erkennen und zuordnen|распознавать мнения|task:b2-3.0, task:b2-7.0
+b2k2|kl|Zeitungsartikel im Detail verstehen|понимать газетную статью детально|task:b2-5.0, task:b2-8.2
+b2k3|kl|Textzusammenhang erkennen (Sätze einsetzen)|понимать связность текста|task:b2-8.0
+b2k4|kl|Global verstehen: Hauptaussage / Überschrift zuordnen|глобальное понимание|task:b2-10.0
+b2k5|kl|Regeln, Vorschriften, Verträge verstehen|понимать правила и договоры|task:b2-1.0, task:b2-13.2
+b2k6|kl|wissenschaftliche/populärwissenschaftliche Texte verstehen|научно-популярные тексты|task:b2-2.0
+b2k7|kl|grammatische und lexikalische Strukturen im Text erkennen (Sprachbausteine)|Sprachbausteine|task:b2-6.0, task:b2-13.1
+# --- Hören ---
+b2k8|kh|kurze Mitteilungen, Nachrichten, Radiotipps verstehen|короткие сообщения|task:b2-9.0, task:b2-14.1
+b2k9|kh|Interviews verstehen|понимать интервью|task:b2-6.1
+b2k10|kh|Gesprächsrunden und Radiodiskussionen folgen, Positionen zuordnen|дискуссии|task:b2-4.0, task:b2-11.0
+b2k11|kh|Vorträgen folgen|понимать доклад|task:b2-2.1
+b2k12|kh|Beratungs- und Dienstgespräche im Detail verstehen|консультации и служебные разговоры|task:b2-1.2, task:b2-13.3, task:b2-3.2
+# --- Schreiben ---
+b2k13|ks|Forumsbeitrag: Meinung argumentativ darstellen|сообщение на форуме с аргументами|task:b2-3.1, task:b2-8.1
+b2k14|ks|formelle Nachricht: Anfrage, Bitte um Information|формальное письмо|task:b2-5.1, task:b2-13.0
+b2k15|ks|halbformelle E-Mail: Beschwerde, Reklamation|жалоба, рекламация|task:b2-10.1, task:b2-8.3
+b2k16|ks|Grafik schriftlich beschreiben (TestDaF)|описать график письменно|task:b2-12.0
+b2k17|ks|Bericht (Unfallbericht, Protokoll)|отчёт, протокол|task:b2-13.4
+# --- Sprechen ---
+b2k18|km|Vortrag halten (Goethe B2 Teil 1)|доклад|task:b2-7.1
+b2k19|km|diskutieren, Gegenargumente aufnehmen (Goethe B2 Teil 2 / telc Teil 2)|дискуссия|task:b2-4.1
+b2k20|km|gemeinsam planen (telc Teil 3)|совместное планирование|task:b2-11.1
+b2k21|km|über Erfahrungen berichten (telc Teil 1)|рассказ об опыте|task:b2-14.0
+b2k22|km|Rat geben, Hypothesen formulieren, Grafik mündlich beschreiben (TestDaF)|совет, гипотеза, график устно|task:b2-1.1, task:b2-9.1, task:b2-12.1
+b2k23|km|berufliche Gespräche: Mitarbeitergespräch, Störung melden|служебные разговоры|task:b2-3.3, task:b2-9.2
+# --- Textsorten ---
+b2x1|tl|Blog- und Forumsbeiträge|блоги и форумы|task:b2-3.0
+b2x2|tl|Zeitungs- und Zeitschriftenartikel|статьи|task:b2-5.0, task:b2-8.0
+b2x3|tl|Leserbriefe|письма читателей|task:b2-7.0
+b2x4|tl|Ordnungen, Vorschriften, Benutzungsordnungen|правила, регламенты|task:b2-1.0
+b2x5|tl|populärwissenschaftliche Texte|научно-популярные тексты|task:b2-2.0
+b2x6|tl|Informationstexte für Beruf und Verwaltung|служебные информационные тексты|task:b2-8.2, task:b2-13.2
+b2x7|tl|formelle Briefe (Absage)|деловые письма|task:b2-13.1
+b2x8|tt|Nachrichten, Kurzmeldungen, Kulturtipps|новости, анонсы|task:b2-9.0, task:b2-14.1
+b2x9|tt|Interview|интервью|task:b2-6.1
+b2x10|tt|Radiodiskussion, Gesprächsrunde|радиодискуссия|task:b2-4.0, task:b2-11.0
+b2x11|tt|Vortrag|доклад|task:b2-2.1
+b2x12|tt|Beratungsgespräch, Teambesprechung, Smalltalk|консультация, планёрка, смолтолк|task:b2-1.2, task:b2-3.2, task:b2-14.2
+b2x13|ts|Forumsbeitrag|сообщение на форуме|task:b2-3.1
+b2x14|ts|formelle Nachricht, halbformelle E-Mail|формальное письмо|task:b2-5.1, task:b2-10.1
+b2x15|ts|Grafikbeschreibung|описание графика|task:b2-12.0
+b2x16|ts|Bericht, Reklamation|отчёт, рекламация|task:b2-13.4, task:b2-8.3
+`);
+
+STDX('B2', 'DVV «Themen und Grammatik B2» (Berufssprachkurs)', `
+# --- Grammatik: alle Punkte der Liste; frühere Stufen über g:-Verweise ---
+b2v1|gr|Indirekte Fragen|косвенные вопросы|g:indirekte-fragen
+b2v2|gr|Konjunktiv II Gegenwart und Vergangenheit|Konjunktiv II настоящего и прошедшего|g:konj2, g:konj2-verg
+b2v3|gr|Perfekt, Präteritum, Plusquamperfekt|прошедшие времена|g:perfekt, g:praeteritum, g:plusquam
+b2v4|gr|Futur I und Futur II|Futur I и II|g:futur1, g:futur2
+b2v5|gr|Pronomen „es“|местоимение es|g:es
+b2v6|gr|Präpositionen mit Akkusativ, Dativ, Wechselpräpositionen|предлоги с Akk, Dat, двойного управления|g:praep-modal, g:praep-ort, g:wechselpraep
+b2v7|gr|Präpositionen mit Genitiv|предлоги с Genitiv|g:genitiv-praep, g:gen-praep-b2
+b2v8|gr|temporale Präpositionen|временные предлоги|g:praep-zeit, g:zeitangaben
+b2v9|gr|finale, kausale, konditionale Präpositionen|предлоги цели, причины, условия|g:praep-fkk
+b2v10|gr|Verben mit Präpositionen|глаголы с предлогами|g:verb-praep
+b2v11|gr|Relativsätze|относительные придаточные|g:relativ
+b2v12|gr|Finalsätze|придаточные цели|g:umzu
+b2v13|gr|Kausalsätze|придаточные причины|g:nebensatz, b2-10:"Da ich mich auf eine Prüfung vorbereite"
+b2v14|gr|Konditionalsätze|условные придаточные|g:konsekutiv, g:konj2
+b2v15|gr|Konsekutivsätze|придаточные следствия|g:konsekutiv
+b2v16|gr|Konzessiv- und Adversativsätze|уступительные и противительные|g:obwohl, g:konzessiv
+b2v17|gr|Modalsätze: indem, dadurch dass, ohne dass|придаточные образа действия|g:indem, b2-13:"erklärt sich dadurch, dass"
+b2v18|gr|doppelte Konjunktionen|двойные союзы|g:zweiteilig
+b2v19|gr|Adjektivdeklination|склонение прилагательных|g:adjdekl
+b2v20|gr|Nomen-Verb-Verbindungen; Nominalisierung|NVV, номинализация|g:nvv, g:nominalisierung
+b2v21|gr|Passiv Präsens, Präteritum, Perfekt|пассив во всех временах|g:passiv, g:passiv-perfekt
+b2v22|gr|Zustandspassiv|пассив состояния|g:zustandspassiv
+b2v23|gr|Passiversatzformen|замена пассива|g:passiversatz
+b2v24|gr|Modalpartikel|модальные частицы|g:modalpartikel
+b2v25|gr|Konjunktiv I und indirekte Rede|Konjunktiv I|g:konj1
+b2v26|gr|Irreale Vergleichssätze|нереальное сравнение|g:als-ob
+b2v27|gr|Erweiterte Infinitivsätze|распространённые инфинитивные обороты|g:inf-perfekt, g:zu-inf
+b2v28|gr|Partizip I|Partizip I|g:partizipattr
+b2v29|gr|Subjektive Modalverben|субъективные модальные глаголы|g:futur2
+b2v30|gr|Satzbau|порядок слов|g:mittelfeld
+# --- Themen (Beruf) ---
+b2v31|th|Berufliche Orientierung, Beratungsgespräch, Fort- und Weiterbildung, Anerkennung von Berufsabschlüssen|профориентация, повышение квалификации, признание дипломов|task:b2-1.2
+b2v32|th|Arbeitsagentur und Jobcenter: sich arbeitssuchend/arbeitslos melden, Eingliederungsvereinbarung|агентство по труду|task:b2-13.3
+b2v33|th|Wirtschaft und Unternehmen: Existenzgründung, Unternehmensformen, IHK/Handwerkskammer|основание бизнеса, формы предприятий|task:b2-8.2
+b2v34|th|Bewerbung: Anschreiben, Lebenslauf, Lücken, Vorstellungsgespräch, Absagen und Zusagen|заявление, резюме, собеседование|l:b2-13, task:b2-13.1, b2-13:"Die Lücke im Lebenslauf erklärt sich dadurch"
+b2v35|th|Arbeitsverhältnisse: Arbeitsvertrag, Gehaltsabrechnung, Steuern, Sozialversicherung|договор, зарплата, налоги, соцстрахование|task:b2-13.2, task:b2-13.0
+b2v36|th|Rechte und Pflichten: Kündigungsarten, Urlaubsantrag|права и обязанности: виды увольнения, отпуск|b2-13:"ordentliche und die fristlose Kündigung", b2-13:"Hiermit beantrage ich Urlaub"
+b2v37|th|Smalltalk und Betriebsfeiern, Duzen und Siezen, Tabuthemen|смолтолк, «ты» и «вы»|task:b2-14.2, b2-14:"Über Gehalt, Politik und Religion"
+b2v38|th|Teambesprechung, Protokoll, Arbeitsaufträge, Urlaubsplanung|планёрка, протокол|task:b2-3.2
+b2v39|th|Konflikte am Arbeitsplatz, Ich-Botschaften, Mitarbeitergespräch, Vereinbarkeit von Familie und Beruf|конфликты, беседа с сотрудником|task:b2-3.3
+b2v40|th|Materialbeschaffung: Bestellung, Lieferung, Reklamation; Kundenkommunikation, Entschädigung|заказ, поставка, рекламация, клиенты|task:b2-8.3, b2-8:"Als Entschädigung bieten wir Ihnen"
+b2v41|th|Störung der Arbeitsabläufe: Störungen melden, Betriebsanleitung, um Hilfe bitten|сбои в работе|task:b2-9.2
+b2v42|th|Arbeitsschutz und Sicherheit: Unfälle, Unfallbericht|охрана труда, отчёт о несчастном случае|task:b2-13.4
+`);
+
 /* проверка ссылки: закрыт ли пункт реальным материалом */
 function stdLessonText(id) { const L = LESSONS[id]; if (!L) return ''; return [...L.text.map(t => t.t), ...(L.tr || []).map(t => t.de), ...(L.gap || []).map(g => g.q.replace('___', g.o[g.a])), ...(L.rm || []).map(r => r.de), ...(L.tasks || []).flatMap(t => [...(t.model || []), ...(t.text || [])].map(l => l.t))].join(' \n '); }
 function stdResolve(ref) {
