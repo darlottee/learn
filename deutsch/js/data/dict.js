@@ -4,7 +4,7 @@
    Отделяемые глаголы (aufstehen) распознаются по приставке в конце фразы.
    ===================================================================== */
 const V_ = (inf, more = '') => { // правильный глагол: все формы Präsens/Präteritum/Partizip
-  const s = inf.replace(/e?n$/, ''); const e = /([td]|[^aeioulrhmn][mn])$/.test(s) ? 'e' : ''; const sz = /[sßxz]$/.test(s);
+  const s = inf.replace(/e?n$/, ''); const e = /([td]|chn|[^aeioulrhmn][mn])$/.test(s) ? 'e' : ''; const sz = /[sßxz]$/.test(s);
   const pp = /ieren$/.test(inf) || /^(be|ver|er|ent|ge|zer|über)/.test(inf) ? s + e + 't' : 'ge' + s + e + 't';
   return [s + 'e', s + (sz ? '' : e + 's') + 't', s + e + 't', inf, s, s + e + 'te', s + e + 'test', s + e + 'ten', s + e + 'tet', pp, 'zu' + inf, more].join(' ');
 };

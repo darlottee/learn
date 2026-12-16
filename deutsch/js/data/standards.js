@@ -130,6 +130,135 @@ a1x9|ts|Postkarte, kurzer Brief, E-Mail|открытка, короткое пи�
 a1x10|ts|kurze Notiz, Mitteilung|записка|task:a1-3.1
 `);
 
+STDL('A2', 'Goethe-Zertifikat A2 · Start Deutsch 2 — Prüfungsziele, Testbeschreibung, Inventare (Einträge mit *); Wortliste A2', `
+# --- Grammatik (Inventar, Strukturen für Start Deutsch 2) ---
+a2g1|gr|Perfekt aller Verben der Wortliste|Перфект всех глаголов|g:perfekt
+a2g2|gr|Präteritum: haben, sein, kommen, sagen|Претерит: hatte, war, kam, sagte|a2-1:"Wir kamen 2015 nach Deutschland", a2-1:"Meine Mutter sagte", a2-1:"Wo wart ihr gestern"
+a2g3|gr|Präteritum der Modalverben|Претерит модальных глаголов|g:praet-modal
+a2g4|gr|Konjunktiv II: hätte, könnte, würde (höflich)|Сослагательное для вежливости|g:konj2-hoeflich
+a2g5|gr|Imperativ du/ihr/Sie|Повелительное наклонение во всех формах|g:imperativ, a2-4:"Pass auf dich auf"
+a2g6|gr|Modalverben dürfen, sollen|Модальные dürfen, sollen|g:duerfen-sollen
+a2g7|gr|Passiv Präsens (rezeptiv): Das Auto wird repariert|Пассив — понимать|a2-12:"wird gerade repariert", a2-7:"wird gerade von der Straße geholt"
+a2g8|gr|werden als Vollverb|werden — становиться|g:werden
+a2g9|gr|Dativ aller Nomen der Wortliste|Дательный падеж|g:dativ, l:a2-2
+a2g10|gr|Genitiv (rezeptiv), Ersatzform mit von|Родительный падеж и замена с von|g:genitiv
+a2g11|gr|Interrogativartikel welch-|Вопросительное welcher|g:welcher
+a2g12|gr|Possessiv unser, euer|Притяжательные unser, euer|g:possessiv, l:a2-2
+a2g13|gr|Indefinitpronomen jemand, niemand, welch-|jemand, niemand, welche|g:indefinit, a2-13:"Hat jemand meinen Schirm gesehen", a2-6:"Hast du welche"
+a2g14|gr|Reflexivpronomen (Akkusativ)|Возвратные местоимения|g:reflexiv
+a2g15|gr|Adjektiv attributiv nach definitem/indefinitem Artikel|Склонение прилагательных|g:adjdekl
+a2g16|gr|Komparation (als, am meisten, besser)|Степени сравнения|g:komparation, a2-5:"jünger als ich"
+a2g17|gr|Präpositionen temporal: bis, seit, vom … an, während, zu|Предлоги времени A2|g:zeitangaben, a2-3:"Vom ersten Mai an", a2-7:"Während der Reise", a2-3:"Seit gestern"
+a2g18|gr|Präpositionen lokal: hinter, neben, unter, über, zwischen (Wechselpräpositionen)|Предлоги места с Dat./Akk.|g:wechselpraep, g:stellen-stehen, a2-3:"zwischen dem Fenster", a2-3:"Hinter dem Haus"
+a2g19|gr|gegenüber + Dativ, von + Dativ|напротив, от|a2-2:"gegenüber dem Bahnhof", a2-3:"Supermarkt gegenüber"
+a2g20|gr|Satzverbindungen deshalb, weil, wenn|Союзы deshalb, weil, wenn|g:nebensatz, g:wenn-ob, a2-7:"deshalb komme ich zu spät"
+a2g21|gr|Nebensatz mit dass, ob|Придаточные с dass и ob|g:nebensatz, g:wenn-ob
+a2g22|gr|Verben mit Präpositionen|Глаголы с предлогами|g:verb-praep
+a2g23|gr|lassen|Глагол lassen|g:lassen
+a2g24|gr|Wortbildung: Komposita|Сложные слова|g:komposita
+a2g25|gr|Wortbildung Adjektive: un-, -los, -bar; hell-/dunkel-|Приставки и суффиксы прилагательных|a2-9:"erreichbar", a2-9:"arbeitslos", a2-9:"unbekannt", a2-5:"hellblaue", a2-5:"dunkelblaue"
+a2g26|gr|Partizip als Nomen: Reisender|Причастие как существительное|a2-7:"Liebe Reisende"
+a2g27|gr|Ordinalzahlen, Datum|Порядковые числа и даты|g:ordinal
+# --- Sprachhandlungen (Start Deutsch 2) ---
+a2s1|sh|benennen, definieren (Was ist der Unterschied …?)|называть, определять|a2-8:"Was ist der Unterschied"
+a2s2|sh|beschreiben|описывать|a2-3:"Hinter dem Haus ist ein kleiner Garten"
+a2s3|sh|erklären (Wie geht das?)|объяснять, как это работает|a2-4:"Drücken Sie kurz auf den Knopf"
+a2s4|sh|berichten (Was ist passiert?)|рассказывать о событии|a2-1:"Was ist passiert"
+a2s5|sh|Mitteilung, Ankündigung|сообщение, анонс|a2-7:"Liebe Reisende, eine Information"
+a2s6|sh|Nachfrage (Bist du sicher?)|переспросить, уточнить|a2-3:"Ab wann ist die Wohnung frei"
+a2s7|sh|Zweck angeben (Wozu brauchst du das?)|назначение|a2-8:"Wozu brauchst du das Wörterbuch", a2-4:"hilft gegen Kopfschmerzen"
+a2s8|sh|Wissen/Unwissen|знание / незнание|a2-9:"war mir unbekannt"
+a2s9|sh|Meinung, Ansicht (Ich glaube …)|мнение|a2-8:"Ich glaube, eine Ausbildung", a2-11:"Also ich glaube"
+a2s10|sh|Zufriedenheit/Unzufriedenheit|довольство / недовольство|a2-8:"Bist du mit deinem Zeugnis zufrieden"
+a2s11|sh|Gefallen/Missfallen|нравится / не нравится|a2-5:"gefällt mir besser als", a2-5:"nicht so schön"
+a2s12|sh|Interesse/Desinteresse|интерес / безразличие|a2-11:"Interessiert dich Politik"
+a2s13|sh|Billigung/Missbilligung (Das ist doch Unsinn!)|одобрение / неодобрение|a2-11:"Das ist doch Unsinn"
+a2s14|sh|Zustimmung/Ablehnung (Ich bin dafür/dagegen)|согласие / несогласие|a2-10:"Ich bin dafür. / Ich bin dagegen"
+a2s15|sh|Wunsch|желание|a2-6:"Ich hätte gern eine Portion"
+a2s16|sh|Vorlieben (am liebsten)|предпочтения|a2-10:"Am liebsten male ich", a2-6:"Am liebsten esse ich Fisch"
+a2s17|sh|Wichtigkeit|важность|a2-1:"das ist wichtig"
+a2s18|sh|verneinen, Widerspruch|возражение|a2-11:"Also, ich weiß nicht"
+a2s19|sh|Beschwerde|жалоба|a2-6:"das Essen ist kalt", a2-12:"Ich möchte mich beschweren"
+a2s20|sh|Begründung (weil, deshalb)|обоснование|a2-7:"Mein Zug hatte Verspätung, deshalb"
+a2s21|sh|Freude/Bedauern|радость / сожаление|a2-14:"Ich freue mich so", a2-2:"Das tut mir wirklich leid"
+a2s22|sh|Neigung/Abneigung (keine Lust)|желание / нежелание|a2-10:"ich habe keine Lust"
+a2s23|sh|Gelassenheit, Gleichgültigkeit (Das ist mir egal)|безразличие|a2-2:"Das ist mir egal"
+a2s24|sh|Mitgefühl|сочувствие|a2-4:"Gute Besserung"
+a2s25|sh|Erstaunen, Überraschung|удивление|a2-11:"Das ist ja eine Überraschung", a2-14:"Das ist ja komisch"
+a2s26|sh|Hoffnung|надежда|a2-13:"Ich hoffe, dass"
+a2s27|sh|Sorge, Befürchtung|беспокойство, опасение|a2-13:"Ich habe Angst, dass", a2-4:"Ich mache mir Sorgen"
+a2s28|sh|Enttäuschung|разочарование|a2-13:"enttäuschend"
+a2s29|sh|Bitte, Aufforderung|просьба|a2-9:"Gib mir bitte Bescheid"
+a2s30|sh|Bestätigung (Doch, du hast recht)|подтверждение|a2-11:"Doch, du hast recht"
+a2s31|sh|Hilfe anbieten/annehmen/ablehnen|предложить помощь|a2-3:"Kann ich dir beim Umzug helfen"
+a2s32|sh|Bestellung|заказ|a2-6:"Ich hätte gern eine Portion"
+a2s33|sh|Rat, Empfehlung, Warnung|совет, предупреждение|a2-4:"Du solltest zum Arzt gehen", a2-4:"Pass auf dich auf"
+a2s34|sh|Erlaubnis, Verbot|разрешение / запрет|a2-12:"Darf ich hier rauchen", a2-12:"nicht erlaubt"
+a2s35|sh|Vorschlag (Wie wäre es mit …?)|предложение|a2-10:"wie wäre es mit Sonntag"
+a2s36|sh|Versprechung|обещание|a2-14:"Ich verspreche dir"
+a2s37|sh|Einladung annehmen/absagen|приглашение: принять / отказаться|a2-2:"Vielen Dank für die Einladung", a2-2:"Leider kann ich nicht kommen"
+a2s38|sh|Verabredung|договорённость о встрече|a2-10:"Treffen wir uns um sieben vor dem Kino"
+a2s39|sh|Kontaktaufnahme, ansprechen|обратиться к человеку|a2-7:"Entschuldigung, wie komme ich zum Bahnhof"
+a2s40|sh|grüßen, sich verabschieden|приветствие, прощание|a2-2:"Tschüs"
+a2s41|sh|sich/jemanden vorstellen|представиться|a2-1:"Ich heiße Elif"
+a2s42|sh|über das Befinden sprechen|о самочувствии|l:a2-4
+a2s43|sh|gute Wünsche|пожелания|a2-2:"Ich wünsche euch viel Glück", a2-14:"Ein gutes neues Jahr"
+a2s44|sh|Gratulation|поздравление|a2-2:"Herzlichen Glückwunsch zum Geburtstag", a2-14:"Gratuliere"
+a2s45|sh|Anerkennung, Kompliment|похвала, комплимент|a2-2:"Das Kleid steht dir super", a2-14:"Das hast du toll gemacht"
+a2s46|sh|Dank|благодарность|a2-2:"Danke, das ist nett"
+a2s47|sh|Entschuldigung|извинение|a2-14:"es tut mir leid, ich komme heute später"
+a2s48|sh|Weg erfragen und beschreiben|спросить и объяснить дорогу|a2-7:"Gehen Sie über die Brücke"
+a2s49|sh|Rede wiedergeben (Er hat erzählt, dass …)|передать чужие слова|a2-1:"Er hat erzählt, dass"
+# --- Themen (Inventar Themen, Stufe A2) ---
+a2t1|th|Person: Familie, Beziehungen, Herkunft, Beruf, Aussehen|Человек: семья, происхождение, внешность|l:a2-1, l:a2-2, l:a2-5
+a2t2|th|Gewohnheiten, Tagesablauf|Привычки, распорядок|l:a2-1, a2-14:"Wir feiern meistens"
+a2t3|th|Körper, Gesundheit, Krankheit, Unfall, ärztliche Versorgung|Тело, здоровье, врач|l:a2-4
+a2t4|th|Wohnen: Wohnung, Einrichtung, Miete, Wohnungswechsel|Жильё, мебель, аренда, переезд|l:a2-3
+a2t5|th|Umwelt: Stadt/Land, Pflanzen, Tiere, Klima, Wetter|Природа, погода|l:a2-13
+a2t6|th|Reisen, Verkehr, Unterkunft, Gepäck|Путешествия и транспорт|l:a2-7
+a2t7|th|Essen und Trinken, Lokale|Еда, рестораны|l:a2-6
+a2t8|th|Einkaufen, Kleidung, Preise, Haushaltsartikel|Покупки, одежда|l:a2-5
+a2t9|th|Dienstleistungen: Post, Bank, Versicherung, Polizei, Ämter|Услуги, ведомства, банк|l:a2-12
+a2t10|th|Ausbildung, Schule, Studium, Sprachen, Prüfungen|Образование|l:a2-8
+a2t11|th|Arbeit, Beruf, Arbeitsplatz, Gehalt, Arbeitszeit|Работа|l:a2-9
+a2t12|th|Freizeit, Kultur, Sport, Feste|Досуг, культура, праздники|l:a2-10, l:a2-14
+a2t13|th|Medien: Radio, Fernsehen, Internet, Presse|Медиа|l:a2-11
+# --- Kann-Beschreibungen (Start Deutsch 2) ---
+a2k1|kl|kurze einfache Texte zu vertrauten Themen verstehen|понимать короткие тексты на знакомые темы|task:a2-11.0
+a2k2|kl|Informationen in Anzeigen, Prospekten, Verzeichnissen finden|находить информацию в объявлениях и списках|task:a2-3.0, task:a2-8.0, task:a2-6.0
+a2k3|kl|persönliche Briefe und Routinebriefe verstehen|понимать личные и стандартные письма|l:a2-9, l:a2-12
+a2k4|kl|Vorschriften und einfache Anleitungen verstehen|понимать правила и инструкции|task:a2-4.1, task:a2-12.1, task:a2-13.0
+a2k5|kh|das Wesentliche von Durchsagen und Mitteilungen erfassen|понимать главное в объявлениях|task:a2-7.0, task:a2-5.1
+a2k6|kh|Ansagen auf dem Anrufbeantworter die wesentliche Information entnehmen|понимать автоответчик|task:a2-4.0, task:a2-2.1
+a2k7|kh|Wegerklärungen verstehen|понимать объяснение дороги|l:a2-7
+a2k8|kh|das Thema von Gesprächen erkennen; Interviews folgen|понимать тему разговора, интервью|task:a2-10.1
+a2k9|ks|kurze Notizen und Mitteilungen schreiben|писать записки и SMS|task:a2-3.1, task:a2-14.0
+a2k10|ks|einen persönlichen Brief schreiben, sich bedanken/entschuldigen|личное письмо с благодарностью/извинением|task:a2-2.0
+a2k11|ks|halbformelle/formelle E-Mail schreiben|формальное письмо|task:a2-9.0
+a2k12|ks|über Ereignisse, Erfahrungen, Familie, Beruf schreiben|писать о событиях, семье, работе|task:a2-1.2
+a2k13|km|Fragen zur Person stellen und beantworten|вопросы о человеке|task:a2-1.0
+a2k14|km|über Leben, Ausbildung, Beruf, Gewohnheiten berichten|рассказывать о себе|task:a2-1.1, task:a2-8.1, task:a2-14.1
+a2k15|km|Vorschläge machen, sich verabreden, gemeinsam planen|предлагать, договариваться, планировать|task:a2-10.0
+a2k16|km|Dinge beschreiben und vergleichen|описывать и сравнивать|a2-5:"gefällt mir besser als"
+# --- Textsorten ---
+a2x1|tl|kurze Zeitungsmeldung|короткая газетная заметка|task:a2-11.0
+a2x2|tl|Kleinanzeige|объявление|task:a2-3.0
+a2x3|tl|Informations-Broschüre, Werbeprospekt, Plakat|брошюра, рекламный проспект|task:a2-8.0, task:a2-13.0
+a2x4|tl|Hinweisschild, Etagen im Kaufhaus|указатель, этажи универмага|task:a2-5.0, task:a2-12.1
+a2x5|tl|kurze Anleitung, Gebrauchsanweisung|инструкция|task:a2-4.1
+a2x6|tl|tabellarisches Verzeichnis (Speisekarte, Arbeitsplan)|таблица: меню, график|task:a2-6.0, task:a2-9.1
+a2x7|tl|Brief, E-Mail, Postkarte, Mitteilung|письмо, открытка, записка|task:a2-9.0, task:a2-2.0
+a2x8|tt|Lautsprecherdurchsage|объявление по громкой связи|task:a2-7.0, task:a2-5.1
+a2x9|tt|automatische Telefonansage|автоответчик|task:a2-4.0
+a2x10|tt|Meldung im Rundfunk (Wetter, Verkehr)|радио: погода, дороги|task:a2-7.1, task:a2-11.1
+a2x11|tt|Mitteilung aus dem persönlichen Umfeld|личное голосовое сообщение|task:a2-2.1
+a2x12|tt|Face-to-face-Gespräch, Interview|диалог, интервью|task:a2-10.1, l:a2-9
+a2x13|ts|Formular (Überweisung)|бланк: банковский перевод|task:a2-12.0
+a2x14|ts|Karte, persönlicher Brief, E-Mail|личное письмо|task:a2-2.0
+a2x15|ts|Notiz, Mitteilung (SMS)|записка, SMS|task:a2-3.1, task:a2-14.0
+a2x16|ts|kurze einfache Beschreibung|короткое описание|task:a2-1.2
+`);
+
 /* проверка ссылки: закрыт ли пункт реальным материалом */
 function stdLessonText(id) { const L = LESSONS[id]; if (!L) return ''; return [...L.text.map(t => t.t), ...(L.tr || []).map(t => t.de), ...(L.gap || []).map(g => g.q.replace('___', g.o[g.a])), ...(L.rm || []).map(r => r.de), ...(L.tasks || []).flatMap(t => [...(t.model || []), ...(t.text || [])].map(l => l.t))].join(' \n '); }
 function stdResolve(ref) {
