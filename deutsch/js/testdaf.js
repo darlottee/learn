@@ -144,6 +144,7 @@ Object.assign(PAGES, {
       <p class="small muted">Готово уроков: ${ready} из ${total}. Грамматика: ${GRAMMAR.length} тем — все с объяснением «почему так» и упражнениями.</p>
       <div class="lv-chips"><a class="chip ${lvId ? '' : 'on'}" href="#/syllabus">Все</a>${LEVELS.map(l => `<a class="chip ${lvId === l.id ? 'on' : ''}" href="#/syllabus/${l.id}">${l.id}</a>`).join('')}</div></section>
       ${lvs.map(l => { const gs = GRAMMAR.filter(g => g.level === l.id); return `<section><div class="sec-head"><h2>${l.id} · ${esc(l.name)}</h2><span class="muted small">уроков ${l.lessons.length}/${l.plan.length} · тем ${l.syl.length} · грамматики ${gs.length}</span></div>
+        ${stdBlock(l.id)}
         <div class="syl"><div><h4 class="label">Темы</h4>${l.syl.map(([t, id]) => { const ok = !!LESSONS[id]; const p = l.plan.find(x => x[0] === id); return `<div class="syl-row"><i class="${ok ? 'ok' : 'soon'}">${ok ? '✓' : '○'}</i><span>${esc(t)}</span>${ok ? `<a href="#/lesson/${id}">урок ${lessonNo(id)}</a>` : `<em>${esc(p ? p[1] : id)} · скоро</em>`}</div>`; }).join('')}</div>
         <div><h4 class="label">Грамматика</h4>${gs.map(g => { const ok = !!LESSONS[g.in]; return `<div class="syl-row"><i class="ok">✓</i><a href="#/grammar/${g.id}">${esc(g.title)}</a>${ok ? `<a href="#/lesson/${g.in}">урок ${lessonNo(g.in)}</a>` : `<a href="#/practice/grammar-${g.id}">тренировка</a>`}</div>`; }).join('')}</div></div></section>`; }).join('')}</div>`;
   },
@@ -177,3 +178,13 @@ Object.assign(AFTER, {
     }
   },
 });
+
+/* сверка уровня с официальными требованиями (реестр standards.js) */
+function stdBlock(lv) {
+  if (typeof stdStatus !== 'function' || !STD[lv]) return '';
+  const st = stdStatus(lv); const ok = st.filter(i => i.ok).length; const cats = [...new Set(st.map(i => i.cat))];
+  return `<div class="stdbox"><h4 class="label">Сверка с официальными требованиями · ${ok}/${st.length}</h4><p class="small muted">${esc(STD[lv].src)}</p>
+    ${cats.map(c => { const its = st.filter(i => i.cat === c); const n = its.filter(i => i.ok).length;
+      return `<details${n < its.length ? ' open' : ''}><summary><b>${STD_CAT[c]}</b> <span class="muted">${n}/${its.length}</span></summary>${its.map(i => { const r = i.rs.find(x => x.ok);
+        return `<div class="syl-row"><i class="${i.ok ? 'ok' : 'soon'}">${i.ok ? '✓' : '○'}</i><span>${esc(i.de)} <span class="muted small">— ${esc(i.ru)}</span></span>${r && r.href ? `<a href="${r.href}">${esc(r.label.length > 38 ? r.label.slice(0, 36) + '…' : r.label)}</a>` : '<em>в работе</em>'}</div>`; }).join('')}</details>`; }).join('')}</div>`;
+}

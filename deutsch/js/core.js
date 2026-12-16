@@ -194,8 +194,16 @@ function ask(msg, yes = 'Да', no = 'Отмена') {
 const lessonOrder = () => LEVELS.flatMap(l => l.lessons);
 const levelOf = id => LEVELS.find(l => l.lessons.includes(id));
 function lessonLemmas(id) { const L = LESSONS[id]; return [...new Set(L.text.flatMap(l => lemmasOf(l.t)))]; }
-function newLemmas(id) { // новые слова урока: явный список или всё, чего не было раньше
-  const L = LESSONS[id]; if (L.words) return L.words.filter(w => DICT[w]);
-  const prev = new Set(); for (const x of lessonOrder()) { if (x === id) break; lessonLemmas(x).forEach(w => prev.add(w)); }
-  return lessonLemmas(id).filter(w => !prev.has(w) && !FUNC.has(w) && DICT[w][1] !== 'N');
+const _newCache = {};
+function newLemmas(id) { // новые слова урока: из текста (чего не было раньше) + тематический словарь урока
+  if (_newCache[id]) return _newCache[id];
+  const prev = new Set(); for (const x of lessonOrder()) { if (x === id) break; lessonLemmas(x).forEach(w => prev.add(w)); (WORDS[x] || []).forEach(w => prev.add(w)); }
+  const own = lessonLemmas(id).filter(w => !prev.has(w) && !FUNC.has(w) && DICT[w][1] !== 'N');
+  return _newCache[id] = [...new Set([...own, ...(WORDS[id] || []).filter(w => DICT[w] && !prev.has(w))])];
+}
+function exampleOf(w, id) { // пример к слову: из словаря или фраза урока, где оно встречается
+  const e = DICT[w]; if (e && e[4]) return [e[4], e[5] || ''];
+  const ids = id ? [id, ...lessonOrder()] : lessonOrder();
+  for (const x of ids) { const l = LESSONS[x] && LESSONS[x].text.find(t => lemmasOf(t.t).includes(w)); if (l) return [l.t, l.ru]; }
+  return null;
 }

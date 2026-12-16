@@ -133,14 +133,14 @@ const PAGES = {
       ${lv.lessons.length ? `<section class="vids">${lv.lessons.map((x, k) => vidCard(x, k)).join('')}</section>` : `<section><p class="lead">Уроки этого уровня готовятся. Уже сейчас доступны грамматика уровня, темы и тексты.</p></section>`}
       ${lv.plan ? `<section><h4 class="label">Программа уровня</h4><div class="glist">${lv.plan.map(p => `<div class="gitem ${LESSONS[p[0]] ? '' : 'soon'}">${LESSONS[p[0]] ? `<a href="#/lesson/${p[0]}"><b>${esc(p[1])}</b></a>` : `<b>${esc(p[1])}</b>`}<span>${esc(p[2])}${LESSONS[p[0]] ? '' : ' · скоро'}</span></div>`).join('')}</div></section>` : ''}
       <section><h4 class="label">Грамматика ${lv.id}</h4><div class="glist">${gs.map(g => `<a class="gitem" href="#/grammar/${g.id}"><b>${esc(g.title)}</b><span>${esc(g.struct)}</span></a>`).join('') || '<p class="muted">—</p>'}</div></section>
-      ${lv.lessons.length ? `<section class="row"><a class="btn ghost" href="#/check/level-${lv.id}">Что забылось на уровне?</a><a class="btn red" href="#/exam/${lv.id}">Тест уровня ${lv.id} ${arrow}</a></section>` : ''}</div>`;
+      ${lv.lessons.length ? `<section class="row"><a class="btn ghost" href="#/check/level-${lv.id}">Что забылось на уровне?</a><a class="btn ghost" href="#/dict/${lv.id}">Словарь уровня</a><a class="btn red" href="#/exam/${lv.id}">Тест уровня ${lv.id} ${arrow}</a></section>` : ''}</div>`;
   },
   lesson(id) {
     const L = LESSONS[id]; if (!L) return notFound();
     const st = Store.lessonState(id); st.ts = st.ts || Date.now();
     const nw = newLemmas(id); SRS.addMany(nw.filter(w => !NAMES.test(w)), id); updateBadge();
     const order = lessonOrder(); const k = order.indexOf(id); const m = Memory.status(id);
-    const sec = [['cards', 'Карточки слов', 'Wörter'], ['reading', 'Чтение', 'Lesen'], ['listening', 'Слушание', 'Hören'], ['writing', 'Письмо', 'Schreiben'], ['speaking', 'Говорение', 'Sprechen'], ['test', 'Итоговый тест', 'Test']];
+    const sec = [['cards', 'Карточки слов', 'Wörter'], ['reading', 'Чтение', 'Lesen'], ['listening', 'Слушание', 'Hören'], ['writing', 'Письмо', 'Schreiben'], ['speaking', 'Говорение', 'Sprechen'], ...(L.tasks && L.tasks.length ? [['tasks', 'Задания как на экзамене', 'Prüfung']] : []), ['test', 'Итоговый тест', 'Test']];
     return `<div class="wrap page" data-lesson="${id}">
       <section class="page-head"><span class="eyebrow">${levelOf(id).id} · Урок ${lessonNo(id)} · ${esc(L.topic)}</span><h1>${esc(L.title)}</h1><p class="lead">${esc(L.ru)}</p>
         ${m.k !== 'new' ? `<p class="small muted"><i class="mdot m-${m.k}"></i>Память: ${m.label}${Memory.days(id) != null ? ' · занимались ' + ago(Memory.days(id)) : ''} · <a href="#/check/lessons-${id}">проверить себя</a></p>` : ''}</section>
@@ -152,9 +152,10 @@ const PAGES = {
         <h2 class="n-h"><span>2</span>Грамматика</h2>${L.grammar.map((g, i) => gnoteHtml(g, '2.' + (i + 1))).join('')}
         <h2 class="n-h"><span>3</span>Текст урока</h2><p class="muted">Нажмите на любое слово — перевод, форма и звук. ▶ — прослушать фразу, «перевод» — увидеть перевод фразы.</p>
         ${textHtml(L.text)}
+        ${typeof rmHtml === 'function' ? rmHtml(L) : ''}
         <h2 class="n-h"><span>4</span>Шпаргалка</h2>${L.grammar.map(g => { const G = GRAMMAR.find(x => x.id === g); return G ? `<div class="gitem"><b>${esc(G.title)}</b><span>${esc(G.struct)}</span></div>` : ''; }).join('')}
       </section>
-      <section class="acc">${sec.map(([key, name, de], n) => { const v = key === 'test' ? st.test : st.sections[key]; return `<div class="acc-item" data-mount="${key}" data-lesson="${id}">
+      <section class="acc">${sec.map(([key, name, de], n) => { const v = key === 'test' ? st.test : key === 'tasks' ? (L.tasks.map((t, i) => taskScore(id, i)).filter(x => x != null).length ? Math.round(L.tasks.reduce((a, t, i) => a + (taskScore(id, i) || 0), 0) / L.tasks.length) : null) : st.sections[key]; return `<div class="acc-item" data-mount="${key}" data-lesson="${id}">
         <div class="acc-head" data-acc><span class="num">${pad2(n + 1)}</span><span class="zh">${de}</span><h3>${name}</h3><span class="score">${key === 'cards' ? '' : pctLabel(v)}</span><span class="pm"></span></div>
         <div class="acc-body"><div class="mount"></div></div></div>`; }).join('')}</section>
       <nav class="row" style="justify-content:space-between">${k > 0 ? `<a class="more" href="#/lesson/${order[k - 1]}">← Урок ${lessonNo(order[k - 1])}</a>` : '<span></span>'}<a class="more" href="#/level/${levelOf(id).id}">Все уроки ${levelOf(id).id}</a>${k < order.length - 1 ? `<a class="more" href="#/lesson/${order[k + 1]}">Урок ${lessonNo(order[k + 1])}</a>` : ''}</nav></div>`;
@@ -223,8 +224,10 @@ function notFound() { return '<div class="wrap"><section class="page-head"><h1>�
 const MOUNT = {
   cards(item) {
     const id = item.dataset.lesson; const m = $('.mount', item);
-    m.innerHTML = `<p class="muted">Слово → вспомните перевод → откройте → оцените себя. Оценка решает, когда слово вернётся.</p><div class="cbox"></div>`;
-    flashSession($('.cbox', m), newLemmas(id).filter(w => !NAMES.test(w)));
+    const ws = newLemmas(id).filter(w => !NAMES.test(w));
+    m.innerHTML = `<p class="muted">Слова урока (${ws.length}): нажмите слово — услышите его, ▶ у примера — фразу целиком.</p>${wordTable(ws, id)}
+      <h4 class="label">Карточки</h4><p class="muted">Слово → вспомните перевод → откройте → оцените себя. Оценка решает, когда слово вернётся.</p><div class="cbox"></div>`;
+    flashSession($('.cbox', m), ws, id);
   },
   reading(item) {
     const id = item.dataset.lesson; const L = LESSONS[id]; const m = $('.mount', item);
@@ -269,16 +272,23 @@ function bindPrompt(m, prompt, key, again) {
     Store.save(); toast('Оценка сохранена'); again();
   };
 }
+/* таблица слов: слово, перевод, пример */
+function wordTable(ws, id, opts = {}) {
+  return `<div class="wtab">${ws.map(w => { const e = DICT[w]; const ex = exampleOf(w, id); const c = Store.data.srs[w];
+    return `<div class="wrow${opts.lock ? ' lock' : ''}" data-w="${esc(w)}"><button class="play" data-say="${esc(lemmaLabel(w))}">▶</button>
+      <div class="wl"><b>${esc(lemmaLabel(w))}</b>${c ? `<i class="st st-${['новое', 'изучается', 'закрепляется', 'выучено'].indexOf(SRS.stage(c))}" title="${SRS.stage(c)}"></i>` : ''}<span class="ru">${esc(e[0])}</span>${e[2] ? `<span class="small muted">${esc(e[2])}</span>` : ''}</div>
+      ${ex && !opts.lock ? `<div class="wx"><span class="de">${deHtml(ex[0])}</span>${ex[1] ? `<span class="small muted">${esc(ex[1])}</span>` : ''}</div>` : '<div></div>'}</div>`; }).join('')}</div>`;
+}
 /* карточки: слово → перевод → самооценка */
-function flashSession(box, list) {
+function flashSession(box, list, lessonId) {
   if (!list.length) { box.innerHTML = '<p class="lead">Здесь пока пусто.</p>'; return; }
   let i = 0;
   const show = () => {
     if (i >= list.length) { box.innerHTML = `<div class="quiz"><p class="lead">Готово: ${list.length} ${plural(list.length, 'слово', 'слова', 'слов')}.</p></div>`; updateBadge(); return; }
-    const w = list[i]; const e = DICT[w];
+    const w = list[i]; const e = DICT[w]; const ex = exampleOf(w, lessonId);
     box.innerHTML = `<div class="quiz"><div class="quiz-top"><span class="tag">Карточка</span><span class="muted small">${pad2(i + 1)} / ${pad2(list.length)}</span></div><div class="qbar"><i style="width:${i / list.length * 100}%"></i></div>
       <div class="row"><button class="play big" data-say="${esc(lemmaLabel(w))}">▶</button><div class="q-de" style="font-size:34px">${esc(lemmaLabel(w))}</div></div>
-      <div id="back" class="hidden"><div class="q-ru">${esc(e[0])}</div>${e[2] ? `<div class="muted">${esc(e[2])}</div>` : ''}${e[4] ? `<div class="ex"><button class="play" data-say="${esc(e[4])}">▶</button><div class="de">${deHtml(e[4])}</div></div>` : ''}</div>
+      <div id="back" class="hidden"><div class="q-ru">${esc(e[0])}</div>${e[2] ? `<div class="muted">${esc(e[2])}</div>` : ''}${ex ? `<div class="ex"><button class="play" data-say="${esc(ex[0])}">▶</button><div><div class="de">${deHtml(ex[0])}</div>${ex[1] ? `<div class="ru">${esc(ex[1])}</div>` : ''}</div></div>` : ''}</div>
       <div class="q-actions" id="front"><button class="btn red" id="flip">Показать перевод</button></div>
       <div class="q-actions hidden" id="grade"><button class="btn ghost" data-g="0">Не помню</button><button class="btn ghost" data-g="1">Трудно</button><button class="btn ghost" data-g="2">Хорошо</button><button class="btn ghost" data-g="3">Легко</button></div></div>`;
     Audio.say(lemmaLabel(w));
@@ -333,7 +343,7 @@ function route() {
   let page = p && Object.prototype.hasOwnProperty.call(PAGES, p) ? p : 'home';
   if (!Store.data.profile.name && page !== 'placement') page = 'welcome';
   view().innerHTML = PAGES[page](a, b);
-  const nav = { lesson: 'home', level: 'home', topic: 'topics', check: 'progress', practice: 'progress', exam: 'home' }[page] || page;
+  const nav = { dict: 'dict', lesson: 'home', level: 'home', topic: 'topics', check: 'progress', practice: 'progress', exam: 'home' }[page] || page;
   $$('.nav a').forEach(x => x.classList.toggle('active', x.dataset.p === nav));
   window.scrollTo(0, 0); updateBadge();
   AFTER[page] && AFTER[page](a, b);
@@ -398,4 +408,30 @@ const AFTER = {
     $('#pImport').onchange = e => { const f = e.target.files[0]; if (f) f.text().then(t => { try { Store.data = Object.assign(Store.defaults(), JSON.parse(t)); Store.save(); toast('Прогресс загружен'); route(); } catch (err) { toast('Файл не подходит'); } }); };
     $('#pReset').onclick = async () => { if (await ask('Удалить весь прогресс?', 'Удалить')) { Store.data = Store.defaults(); Store.save(); route(); } };
   },
+};
+
+/* ---------- словарь уровня: заполняется по мере прохождения ---------- */
+const lessonOpened = id => !!(Store.data.lessons[id] && (Store.data.lessons[id].ts || Store.data.lessons[id].done));
+function levelWords(lv) { return lv.lessons.map(id => [id, newLemmas(id).filter(w => !NAMES.test(w))]); }
+function dictLevel(lvId) { return LEVELS.find(l => l.id === lvId) || levelOf(nextLesson()) || LEVELS[0]; }
+Object.assign(PAGES, {
+  dict(lvId) {
+    const lv = dictLevel(lvId);
+    const groups = levelWords(lv); const total = groups.reduce((a, g) => a + g[1].length, 0);
+    const open = groups.filter(([id]) => lessonOpened(id)); const nOpen = open.reduce((a, g) => a + g[1].length, 0);
+    const learned = open.flatMap(g => g[1]).filter(w => Store.data.srs[w] && SRS.stage(Store.data.srs[w]) === 'выучено').length;
+    return `<div class="wrap"><section class="page-head"><span class="eyebrow">Словарь уровня</span><h1>${lv.id} · ${esc(lv.name)}</h1>
+      <p class="lead">Слова открываются, когда вы начинаете урок. Открыто ${nOpen} из ${total}, выучено ${learned}.</p>
+      <div class="qbar" style="max-width:420px"><i style="width:${total ? nOpen / total * 100 : 0}%"></i></div>
+      <div class="row tabs">${LEVELS.filter(l => l.lessons.length).map(l => `<a class="chip${l.id === lv.id ? ' on' : ''}" href="#/dict/${l.id}">${l.id}</a>`).join('')}</div></section>
+      <section><div class="row"><input class="field" id="dq" placeholder="Поиск: слово или перевод" style="max-width:340px">${nOpen ? `<button class="btn red" id="dCards">Карточки: открытые слова ${arrow}</button>` : ''}</div><div class="cbox" id="dBox"></div></section>
+      ${groups.map(([id, ws]) => `<section class="dgroup" data-l="${id}"><h4 class="label"><a href="#/lesson/${id}">Урок ${lessonNo(id)} · ${esc(LESSONS[id].title)}</a> <span class="muted">· ${ws.length} слов</span></h4>
+        ${lessonOpened(id) ? wordTable(ws, id) : `<p class="muted small">🔒 Откроется, когда начнёте урок. <a href="#/lesson/${id}">Начать →</a></p>`}</section>`).join('')}</div>`;
+  },
+});
+AFTER.dict = lvId => {
+  const ws = levelWords(dictLevel(lvId)).filter(([id]) => lessonOpened(id)).flatMap(g => g[1]);
+  const b = $('#dCards'); if (b) b.onclick = () => { const fresh = ws.filter(w => !Store.data.srs[w] || SRS.stage(Store.data.srs[w]) !== 'выучено'); flashSession($('#dBox'), shuffle(fresh.length ? fresh : ws).slice(0, 20)); $('#dBox').scrollIntoView({ behavior: 'smooth' }); };
+  const q = $('#dq'); if (q) q.oninput = () => { const v = q.value.trim().toLowerCase();
+    $$('.wrow').forEach(r => { const w = r.dataset.w; r.style.display = !v || w.toLowerCase().includes(v) || lemmaLabel(w).toLowerCase().includes(v) || DICT[w][0].toLowerCase().includes(v) ? '' : 'none'; }); };
 };

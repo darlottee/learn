@@ -196,6 +196,17 @@ const FUNC = new Set(['der', 'die', 'das', 'ein', 'kein', 'ich', 'mich', 'mir', 
 /* Компактный словарь уроков A2–C1: «слово;перевод;род;формы;пояснение»
    род: m/f/n/pl — der/die/das/мн.ч., v — глагол, N — имя; формы: R — правильный глагол,
    A — прилагательное (A:сравн:превосх), остальное — формы через пробел. */
+const WORDS = {}; // тематический словарь урока: id → [леммы]
+function WS(id, src) { // строки: слово;перевод;род/v;формы;Beispiel|Пример
+  src.trim().split('\n').forEach(line => {
+    const f = line.split(';').map(x => x.trim()); if (!f[0] || !f[1]) return;
+    const ex = f.slice(4).join(';'); VOC(f.slice(0, 4).join(';'));
+    const k = DICT[f[0]] ? f[0] : DICT[f[0][0].toUpperCase() + f[0].slice(1)] ? f[0][0].toUpperCase() + f[0].slice(1) : f[0].toLowerCase();
+    const e = DICT[k]; if (!e) return;
+    if (ex) { const [de, ru] = ex.split('|'); if (!e[4]) { e[4] = de.trim(); e[5] = (ru || '').trim(); } }
+    (WORDS[id] = WORDS[id] || []).includes(k) || WORDS[id].push(k);
+  });
+}
 function VOC(src) {
   const ART = { m: 'der', f: 'die', n: 'das', pl: 'die (Pl.)', v: 'V', N: 'N' };
   src.trim().split('\n').forEach(line => {

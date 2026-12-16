@@ -5,7 +5,7 @@ const root = path.join(__dirname, '..', 'js');
 const files = [...fs.readFileSync(path.join(root, '..', 'index.html'), 'utf8').matchAll(/src="js\/(data\/[^"]+)"/g)].map(m => m[1]);
 const ctx = {}; vm.createContext(ctx);
 let src = files.filter(f => fs.existsSync(path.join(root, f))).map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
-src += '\n;this.LEVELS=LEVELS;this.GRAMMAR=GRAMMAR;this.LESSONS=LESSONS;this.DICT=typeof DICT!=="undefined"?DICT:{};this.FUNC=typeof FUNC!=="undefined"?FUNC:new Set();this.READER=typeof READER!=="undefined"?READER:[];';
+src += '\n;this.LEVELS=LEVELS;this.GRAMMAR=GRAMMAR;this.LESSONS=LESSONS;this.DICT=typeof DICT!=="undefined"?DICT:{};this.FUNC=typeof FUNC!=="undefined"?FUNC:new Set();this.stdStatus=typeof stdStatus!=="undefined"?stdStatus:null;this.STD=typeof STD!=="undefined"?STD:{};this.STD_CAT=typeof STD_CAT!=="undefined"?STD_CAT:{};this.WORDS=typeof WORDS!=="undefined"?WORDS:{};this.READER=typeof READER!=="undefined"?READER:[];';
 vm.runInContext(src, ctx);
 const { LEVELS, GRAMMAR, LESSONS, DICT, FUNC, READER } = ctx;
 const FORMS = {}; Object.entries(DICT).forEach(([l, e]) => [l, ...(e[3] || '').split(/\s+/).filter(Boolean)].forEach(f => (FORMS[f.toLowerCase()] = FORMS[f.toLowerCase()] || []).push(l)));
@@ -31,6 +31,12 @@ Object.entries(LESSONS).forEach(([id, L]) => {
   [...(L.read || []), ...(L.gap || [])].forEach(q => { if (!q.why) errs.push(`${id}: задание без «почему так»: ${q.q}`); if (q.a >= q.o.length) errs.push(`${id}: неверный индекс ответа ${q.q}`); });
   (L.tr || []).forEach(q => { if (!q.why) errs.push(`${id}: перевод без «почему так»: ${q.ru}`); q.de.split('|').forEach(d => scan(d, id)); });
   L.text.forEach(l => { if (!l.ru) errs.push(`${id}: фраза без перевода: ${l.t}`); scan(l.t, id); });
+  (L.rm || []).forEach(r => { if (!r.ru) errs.push(`${id}: Redemittel без перевода: ${r.de}`); scan(r.de, id); });
+  (L.tasks || []).forEach((t, n) => { const w = `${id}.task${n}`; if (!['lesen', 'hoeren', 'schreiben', 'sprechen'].includes(t.k)) errs.push(`${w}: неизвестный тип`);
+    if (!t.title || !t.task) errs.push(`${w}: нет названия или формулировки`);
+    (t.text || []).forEach(l => { if (!l.ru) errs.push(`${w}: фраза без перевода`); scan(l.t, w); }); (t.model || []).forEach(l => { if (!l.ru) errs.push(`${w}: образец без перевода`); scan(l.t, w); });
+    if ((t.k === 'lesen' || t.k === 'hoeren') && !(t.q || []).length) errs.push(`${w}: нет вопросов`); (t.q || []).forEach(q => { if (!q.why) errs.push(`${w}: вопрос без «почему так»`); if (q.a >= q.o.length) errs.push(`${w}: неверный ответ`); });
+    if (t.k !== 'lesen' && t.k !== 'hoeren' && !(t.model || []).length) errs.push(`${w}: нет образца`); (t.cards || []).forEach(c => scan(c, w)); });
   (L.gap || []).forEach(q => { scan(q.q.replace(/[«»][^«»]*[«»]|[А-Яа-яЁё][^]*$/, ''), id); });
 });
 // грамматика
@@ -54,10 +60,33 @@ LEVELS.forEach(l => {
 });
 READER.filter(r => ['A0', 'A1'].includes(r.level)).forEach(r => r.text.forEach(l => scan(l.t, 'r:' + r.id)));
 READER.forEach(r => { if (!LEVELS.find(l => l.id === r.level)) errs.push(`текст ${r.id}: неизвестный уровень`); r.text.forEach(l => { if (!l.ru) errs.push(`текст ${r.id}: нет перевода`); }); (r.q || []).forEach(q => { if (!q.why) errs.push(`текст ${r.id}: вопрос без объяснения`); }); });
+// примеры в тематических словарях уроков
+Object.entries(ctx.WORDS || {}).forEach(([id, ws]) => { if (!LESSONS[id]) errs.push(`словарь для несуществующего урока ${id}`); ws.forEach(w => { const e = DICT[w]; if (e && e[4]) { scan(e[4], 'ws:' + id); if (!e[5]) errs.push(`${w}: пример без перевода`); } else errs.push(`${id}: слово ${w} без примера`); }); });
+// соответствие официальным требованиям
+const std = {}; const gaps = [];
+Object.keys(ctx.STD).forEach(lv => { const st = ctx.stdStatus(lv); const by = {};
+  st.forEach(it => { const c = by[it.cat] = by[it.cat] || [0, 0]; c[1]++; if (it.ok) c[0]++; else gaps.push(`${lv} ${ctx.STD_CAT[it.cat]}: ${it.de} (${it.ru})`);
+    it.bad.forEach(b => { if (it.refs.length && b.why) errs.push(`${lv} ${it.key}: ссылка ${b.label} — ${b.why}`); }); });
+  std[lv] = Object.entries(by).map(([c, [a, b]]) => `${ctx.STD_CAT[c]} ${a}/${b}`).join(' · '); });
+// покрытие официального списка слов: слово считается пройденным, если оно встречается в уроках уровня (и ниже) или в их словаре
+const wlCov = {}; const wlMiss = {}; const taught = new Set(); const lvOrder = LEVELS.map(l => l.id);
+const PFX = ['ab', 'an', 'auf', 'aus', 'ein', 'mit', 'vor', 'zu', 'zurück', 'weg', 'fern', 'los', 'um', 'statt', 'teil', 'kennen', 'spazieren', 'statt', 'her', 'hin', 'nach', 'weiter', 'zusammen'];
+const lemmaSet = s => { const ws = words(s).map(w => w.toLowerCase()); const ls = new Set();
+  ws.forEach(w => { taught.add(w); (FORMS[w] || []).forEach(l => { ls.add(l.toLowerCase()); taught.add(l.toLowerCase()); }); });
+  ws.filter(w => PFX.includes(w)).forEach(p => [...ls].forEach(l => taught.add(p + l))); };
+lvOrder.forEach(lv => { (LEVELS.find(l => l.id === lv).lessons || []).forEach(id => { const L = LESSONS[id]; if (!L) return;
+    [...L.text.map(t => t.t), ...(L.tr || []).map(t => t.de), ...(L.rm || []).map(r => r.de), ...(L.tasks || []).flatMap(t => [...(t.text || []), ...(t.model || [])].map(l => l.t))].forEach(lemmaSet);
+    ((ctx.WORDS || {})[id] || []).forEach(w => taught.add(w.toLowerCase())); });
+  const f = path.join(__dirname, 'wordlists', lv + '.txt'); if (!fs.existsSync(f)) return;
+  const list = fs.readFileSync(f, 'utf8').split('\n').map(x => x.trim()).filter(Boolean);
+  const miss = list.filter(w => !taught.has(w.toLowerCase()) && !(FORMS[w.toLowerCase()] || []).some(l => taught.has(l.toLowerCase())));
+  wlCov[lv] = `${list.length - miss.length}/${list.length}`; wlMiss[lv] = miss; });
 const unk = Object.keys(unknown).sort((a, b) => a.localeCompare(b));
-const report = { уровни: LEVELS.map(l => `${l.id}: уроков ${l.lessons.length}/${l.plan.length}, тем ${(l.syl || []).length}, грамматики ${GRAMMAR.filter(g => g.level === l.id).length}`), грамматика: GRAMMAR.length, слов: Object.keys(DICT).length, неизвестных_слов: unk.length, ошибок: errs.length };
+const report = { соответствие: std, слова_goethe: wlCov, пробелов: gaps.length, уровни: LEVELS.map(l => `${l.id}: уроков ${l.lessons.length}/${l.plan.length}, тем ${(l.syl || []).length}, грамматики ${GRAMMAR.filter(g => g.level === l.id).length}`), грамматика: GRAMMAR.length, слов: Object.keys(DICT).length, неизвестных_слов: unk.length, ошибок: errs.length };
 console.log(JSON.stringify(report, null, 1));
 errs.forEach(e => console.log('✗ ' + e));
+if (process.argv.includes('--wl')) Object.entries(wlMiss).forEach(([lv, m]) => console.log(lv + ' не пройдено (' + m.length + '): ' + m.join(' ')));
+if (process.argv.includes('--gaps')) gaps.forEach(g => console.log('○ ' + g));
 if (process.argv.includes('--unknown')) console.log(unk.map(w => `${w} [${[...unknown[w]].slice(0, 3).join(',')}]`).join('\n'));
 if (process.argv.includes('--words')) { const by = {}; unk.forEach(w => [...unknown[w]].forEach(src => (by[src] = by[src] || new Set()).add(w.toLowerCase()))); Object.entries(by).forEach(([k, v]) => console.log(k + ': ' + [...v].join(' '))); }
 process.exitCode = errs.length || unk.length ? 1 : 0;

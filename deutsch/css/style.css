@@ -316,3 +316,22 @@ textarea.field { border: 1px solid var(--line); padding: 12px; font-size: 13px; 
 .chart { margin: 18px 0; max-width: 620px; } .chart figcaption { font-size: 14px; color: var(--mut); margin-bottom: 8px; } .chart svg { width: 100%; height: auto; }
 @media (max-width: 800px) { .syl { grid-template-columns: 1fr; gap: 8px; } }
 .tbl-g, .tbl { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/* словарь: строки слов */
+.wtab { display: grid; gap: 0; margin: 10px 0 24px; }
+.wrow { display: grid; grid-template-columns: 34px minmax(180px, 1fr) 2fr; gap: 12px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); }
+.wrow .wl { display: flex; flex-direction: column; gap: 2px; } .wrow .wl b { font-size: 17px; font-weight: 600; } .wrow .ru { color: var(--ink); }
+.wrow .wx { display: flex; flex-direction: column; gap: 2px; } .wrow .wx .de { font-size: 15px; }
+.wrow .st { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-left: 6px; vertical-align: middle; background: #ccc; }
+.wrow .st-1 { background: #f0a500; } .wrow .st-2 { background: #6aa84f; } .wrow .st-3 { background: var(--red); }
+.tabs { gap: 8px; margin-top: 14px; }
+@media (max-width: 700px) { .wrow { grid-template-columns: 34px 1fr; } .wrow .wx { grid-column: 2; } }
+
+/* задания как на экзамене */
+.t-h { font-size: 24px; margin: 28px 0 6px; }
+.doc { border: 1px solid var(--line); background: #fafafa; padding: 14px 18px; margin: 12px 0; }
+.pts { padding-left: 0; list-style: none; } .pts li { padding: 4px 0; }
+.form { display: grid; gap: 8px; max-width: 520px; margin: 12px 0; } .frow { display: grid; grid-template-columns: 170px 1fr; gap: 10px; align-items: center; }
+.cards-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; } .kcard { border: 1px solid var(--ink); padding: 14px 18px; font-weight: 600; min-width: 90px; text-align: center; }
+.rm .tag { font-size: 11px; color: var(--mut); border: 1px solid var(--line); padding: 1px 6px; margin-left: 6px; }
+@media (max-width: 700px) { .frow { grid-template-columns: 1fr; } }
+.stdbox { border: 1px solid var(--line); padding: 14px 18px; margin: 10px 0 22px; } .stdbox details { border-top: 1px solid var(--line); padding: 8px 0; } .stdbox summary { cursor: pointer; }

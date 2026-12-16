@@ -301,4 +301,7 @@ Zulassung;зачисление, допуск;f;
 zuvor;раньше, перед этим;;
 zwar;хотя и (zwar … aber);;
 zweimal;дважды;;
+Moskau;Москва;N
+Petrova;Петрова;N
+leid;жаль (es tut mir leid);;
 `);
