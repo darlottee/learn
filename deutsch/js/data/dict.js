@@ -9,7 +9,7 @@ const V_ = (inf, more = '') => { // правильный глагол: все ф
   return [s + 'e', s + (sz ? '' : e + 's') + 't', s + e + 't', inf, s, s + e + 'te', s + e + 'test', s + e + 'ten', s + e + 'tet', pp, 'zu' + inf, more].join(' ');
 };
 const A_ = (a, comp, sup) => { // прилагательное: окончания + степени
-  const f = w => [w, w + 'e', w + 'en', w + 'er', w + 'es', w + 'em'];
+  const f = w => { const b = /e$/.test(w) ? w.slice(0, -1) : w; return [w, b + 'e', b + 'en', b + 'er', b + 'es', b + 'em']; };
   return [...f(a), ...(comp ? f(comp) : []), ...(sup ? [...f(sup), 'am ' + sup + 'en'] : [])].join(' ');
 };
 const N_ = 'N'; // имя собственное

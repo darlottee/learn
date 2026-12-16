@@ -259,6 +259,118 @@ a2x15|ts|Notiz, Mitteilung (SMS)|записка, SMS|task:a2-3.1, task:a2-14.0
 a2x16|ts|kurze einfache Beschreibung|короткое описание|task:a2-1.2
 `);
 
+STDL('B1', 'Deutsch-Test für Zuwanderer (A2–B1) — Prüfungshandbuch Kap. 8 (Themen, Sprachhandlungen, Strukturen); Goethe-Zertifikat B1 — Prüfungsziele, Testbeschreibung; Wortliste B1', `
+# --- Grammatik (DTZ 8.4 Strukturen) ---
+b1g1|gr|Präteritum aller Verben (schriftliches Erzählen)|Претерит всех глаголов|g:praeteritum
+b1g2|gr|Plusquamperfekt|Плюсквамперфект|g:plusquam, b1-1:"Wir hatten gerade gegessen, als"
+b1g3|gr|Futur I (Zukunft, Vermutung)|Futur I|g:futur1, b1-10:"In Zukunft wird es wahrscheinlich"
+b1g4|gr|Konjunktiv II: Wünsche, Ratschläge, irreale Bedingungen|Konjunktiv II|g:konj2, b1-4:"Wenn ich du wäre"
+b1g5|gr|Konjunktiv II höflich / Vorschlag: Könnten Sie …? Wir könnten …|вежливая просьба и предложение|b1-2:"Könnten Sie die Musik", b1-7:"Wir könnten den Zug nehmen"
+b1g6|gr|Passiv Präsens (Vorgangspassiv)|Пассив настоящего времени|g:passiv
+b1g7|gr|Passiv mit Modalverb|Пассив с модальным глаголом|b1-3:"muss bis Freitag geschrieben werden", b1-5:"muss jede Woche geputzt werden"
+b1g8|gr|Passiv Präteritum und Perfekt|Пассив в прошедшем|b1-1:"wurde vor fünf Jahren renoviert", b1-13:"ist noch nicht genehmigt worden"
+b1g9|gr|lassen + Infinitiv|lassen + инфинитив|g:lassen, b1-5:"reparieren zu lassen"
+b1g10|gr|Verben mit Präpositionen, Präpositionaladverbien da(r)-/wo(r)-|глаголы с предлогами, darauf/worauf|g:da-wo, g:verb-praep, b1-8:"Worauf achtest du"
+b1g11|gr|Stellung Dativ-/Akkusativpronomen|порядок местоимений|b1-3:"Ich gebe ihn ihr morgen", b1-14:"ich gebe es dir"
+b1g12|gr|n-Deklination, auch Genitiv|n-склонение|g:n-dekl, b1-11:"Rede des Präsidenten"
+b1g13|gr|Genitiv-Präpositionen wegen, trotz, während, statt, innerhalb, außerhalb|предлоги с родительным|g:genitiv-praep, b1-7:"außerhalb der Stadt"
+b1g14|gr|Artikelwörter derselbe, jeder, einige, manche, ein paar, wenige|местоимённые слова|b1-1:"in derselben Stadt", b1-3:"Jeder Mitarbeiter", b1-6:"Einige Kunden", b1-6:"manche vergleichen", b1-3:"ein paar Monate"
+b1g15|gr|Indefinitpronomen jemand, irgendjemand|неопределённые местоимения|b1-2:"Hat irgendjemand meinen Schlüssel"
+b1g16|gr|Adjektive/Partizipien als Nomen (Teilnehmende)|прилагательные как существительные|g:adj-nomen, b1-9:"Die Teilnehmenden bekommen"
+b1g17|gr|Partizip I/II als Adjektiv|причастия как прилагательные|g:partizip-adj
+b1g18|gr|Wortbildung Adjektiv: un-, -los, -bar, -lich, -ig, -wert|словообразование прилагательных|g:wortbildung-b1, b1-6:"lesenswert", b1-6:"recycelbar", b1-3:"arbeitslos", b1-4:"ungesund"
+b1g19|gr|Wortbildung Nomen: -heit, -keit, -ung, Diminutiv -chen|словообразование существительных|g:wortbildung-b1, b1-12:"Kännchen"
+b1g20|gr|Richtungsadverbien her-/hin-: herein, hinaus, herauf, hinunter|her-/hin-|b1-5:"Kommen Sie doch herein", b1-5:"bring ihn bitte hinaus", b1-14:"hinunter in den Keller"
+b1g21|gr|Konnektoren deshalb, deswegen, darum, daher, trotzdem|союзные наречия|b1-1:"Darum lerne ich Deutsch", b1-3:"deswegen habe ich", b1-4:"daher trinke ich", g:obwohl
+b1g22|gr|Temporalsätze: als, wenn, nachdem, bevor, seitdem, während, bis|временные придаточные|g:als-wenn, g:temporal
+b1g23|gr|Kausalsätze mit da; Konzessivsätze mit obwohl|причина (da), уступка (obwohl)|b1-3:"Da ich Erfahrung im Verkauf habe", g:obwohl
+b1g24|gr|Finalsätze um … zu, damit; (an)statt … zu|цель и замена|g:umzu, b1-5:"Anstatt den Müll", b1-5:"Statt immer zu streiten"
+b1g25|gr|Konsekutivsätze so … dass|следствие|b1-2:"so laut, dass ich nicht schlafen kann", b1-10:"so heiß, dass"
+b1g26|gr|Vergleichssätze genauso … wie, je … desto|сравнение|b1-10:"genauso besorgt wie du", g:je-desto
+b1g27|gr|Indirekte Fragesätze mit ob und W-Wort|косвенные вопросы|g:indirekte-fragen
+b1g28|gr|Relativsätze: der/die/das, mit Präposition, mit wo und was|относительные придаточные|g:relativ, b1-12:"in dem ihr gestern wart", b1-5:"wo ich früher gewohnt habe", b1-1:"alles, was ich noch"
+b1g29|gr|Infinitivsätze mit zu, nicht brauchen zu, haben/sein zu|инфинитив с zu|g:zu-inf, g:brauchen-zu
+b1g30|gr|Zweiteilige Konnektoren entweder … oder, weder … noch, sowohl … als auch, nicht nur … sondern auch|двойные союзы|g:zweiteilig
+# --- Sprachhandlungen (DTZ 8.2) ---
+b1s1|sh|über Herkunft und Migration berichten, Gründe nennen|рассказывать о происхождении и переезде|b1-1:"Meine Eltern kommen aus Kasachstan", b1-1:"weil mein Mann hier eine Stelle gefunden hat"
+b1s2|sh|Erfahrungen im neuen Land beschreiben|опыт жизни в новой стране|b1-1:"Das Leben hier gefällt mir"
+b1s3|sh|Gewohnheiten vergleichen (interkulturelle Begegnung)|сравнивать обычаи разных стран|b1-11:"Bei uns macht man das so", task:b1-4.1
+b1s4|sh|eigene Kompetenzen und Ausbildung darstellen|представлять свои компетенции|b1-3:"Ich habe als Krankenschwester gearbeitet", b1-3:"Da ich Erfahrung im Verkauf habe"
+b1s5|sh|Freude ausdrücken, gratulieren|радость, поздравление|b1-2:"Herzlichen Glückwunsch zur Hochzeit"
+b1s6|sh|Sorge, Unsicherheit ausdrücken|беспокойство, неуверенность|b1-4:"Ich mache mir Sorgen", b1-1:"fühle ich mich unsicher"
+b1s7|sh|Ärger ausdrücken|раздражение|b1-2:"Es ärgert mich"
+b1s8|sh|Mitgefühl ausdrücken|сочувствие|b1-2:"Das tut mir wirklich leid"
+b1s9|sh|Wünsche äußern|выражать желания|b1-12:"Ich wäre jetzt gern im Theater"
+b1s10|sh|Meinung äußern und begründen|высказать и обосновать мнение|b1-8:"Ich halte es für wichtig", task:b1-11.1
+b1s11|sh|zustimmen, widersprechen|согласие, возражение|b1-2:"Das sehe ich anders", task:b1-11.1
+b1s12|sh|Vor- und Nachteile abwägen|взвешивать за и против|task:b1-10.1, task:b1-6.1
+b1s13|sh|sich auf Quellen beziehen|ссылаться на источник|b1-8:"Laut einer Umfrage"
+b1s14|sh|sich beschweren, reklamieren|жаловаться, рекламация|b1-6:"Ich möchte die Jacke umtauschen", task:b1-5.1
+b1s15|sh|Konflikte ansprechen und lösen, Kompromiss finden|решать конфликты|b1-2:"Lass uns in Ruhe darüber reden", task:b1-2.1
+b1s16|sh|sich entschuldigen, rechtfertigen|извиниться, оправдаться|b1-2:"Entschuldige bitte, das war nicht so gemeint", b1-13:"Ich habe die Hausarbeit nicht abgegeben, weil ich krank war"
+b1s17|sh|Kontakt aufnehmen, sich duzen|установить контакт|b1-2:"Wollen wir uns duzen"
+b1s18|sh|einladen, sich verabreden|пригласить, договориться|task:b1-12.1, task:b1-1.1
+b1s19|sh|von Vergangenem erzählen|рассказ о прошлом|b1-1:"Als ich Kind war", task:b1-1.1
+b1s20|sh|nachfragen, Verständnis sichern|переспросить, уточнить|b1-3:"Habe ich Sie richtig verstanden", b1-9:"Können Sie mir das bitte noch einmal erklären"
+b1s21|sh|Informationen erfragen (indirekt, höflich)|запросить информацию|b1-13:"Könnten Sie mir sagen, bis wann"
+b1s22|sh|Abläufe und Funktionen erklären|объяснять порядок действий|b1-14:"Zuerst drücken Sie hier"
+b1s23|sh|Wege beschreiben|объяснить дорогу|b1-7:"Gehen Sie um die Ecke"
+b1s24|sh|Ratschläge geben|давать советы|b1-4:"Wenn ich du wäre"
+b1s25|sh|Vorschläge machen, auf Vorschläge reagieren|предлагать и реагировать|task:b1-7.1
+b1s26|sh|um etwas bitten, auffordern|просить|b1-14:"Gib mir bitte das Ladekabel", task:b1-3.0
+b1s27|sh|Regeln, Verbote, Erlaubnis verstehen|понимать правила и запреты|task:b1-5.0
+b1s28|sh|Hilfe anbieten|предложить помощь|b1-2:"Wenn ich dir helfen kann"
+b1s29|sh|Prognosen und Vermutungen äußern|прогнозы и предположения|b1-10:"In Zukunft wird es wahrscheinlich"
+b1s30|sh|Anliegen bei Behörden, Bank, Polizei vorbringen|дела в ведомствах, банке, полиции|b1-11:"Ich möchte meinen Aufenthaltstitel verlängern", b1-11:"bei der Polizei anzeigen", task:b1-11.2
+b1s31|sh|eine Präsentation halten und Rückfragen beantworten|презентация и ответы на вопросы|task:b1-4.1, task:b1-9.1
+# --- Themen (DTZ 8.1, Goethe B1) ---
+b1t1|th|Person, Herkunft, Migration|личность, происхождение, миграция|l:b1-1
+b1t2|th|persönliche Beziehungen|личные отношения|l:b1-2
+b1t3|th|Arbeit und Beruf|работа и профессия|l:b1-3
+b1t4|th|Gesundheit und Körper|здоровье|l:b1-4
+b1t5|th|Wohnen und Nachbarschaft|жильё и соседи|l:b1-5
+b1t6|th|Einkaufen und Konsum|покупки и потребление|l:b1-6
+b1t7|th|Reisen und Verkehr|путешествия и транспорт|l:b1-7
+b1t8|th|Medien und Kommunikation|медиа|l:b1-8
+b1t9|th|Aus- und Weiterbildung, Schule, Sprachen lernen|образование|l:b1-9
+b1t10|th|Umwelt|экология|l:b1-10
+b1t11|th|Gesellschaft, Staat, Ämter und Behörden|общество и государство|l:b1-11
+b1t12|th|Freizeit, Kultur, Essen und Trinken|досуг, культура, еда|l:b1-12
+b1t13|th|Studium|учёба в вузе|l:b1-13
+b1t14|th|Technik, Dienstleistungen|техника и услуги|l:b1-14, task:b1-11.2
+# --- Kann-Beschreibungen (Goethe-Zertifikat B1) ---
+b1k1|kl|Blogs und persönliche Texte über Erlebnisse verstehen|понимать блоги и личные тексты|task:b1-1.0
+b1k2|kl|Hauptaussagen in Zeitungsartikeln verstehen|понимать главное в газетной статье|task:b1-8.0, task:b1-10.0
+b1k3|kl|in Anzeigen gezielt Informationen finden|находить информацию в объявлениях|task:b1-6.0, task:b1-12.0
+b1k4|kl|Meinungen in Leserbriefen erkennen|распознавать мнения|task:b1-2.0
+b1k5|kl|Regeln, Hausordnungen, Anleitungen verstehen|понимать правила и инструкции|task:b1-5.0, task:b1-14.0
+b1k6|kh|Durchsagen und Ansagen verstehen|понимать объявления|task:b1-7.0, task:b1-3.1, task:b1-4.0
+b1k7|kh|Führungen und Vorträgen folgen|понимать экскурсию, доклад|task:b1-9.0
+b1k8|kh|Alltagsgesprächen Detailinformationen entnehmen|детали в разговоре|task:b1-14.1, task:b1-11.2
+b1k9|kh|Meinungen in einer Radiodiskussion verstehen|мнения в радиодискуссии|task:b1-8.1, task:b1-11.0
+b1k10|ks|persönliche E-Mail über Erlebnisse schreiben|личное письмо|task:b1-1.1, task:b1-12.1
+b1k11|ks|Meinung in einem Forumsbeitrag äußern|мнение на форуме|task:b1-6.1, task:b1-10.1
+b1k12|ks|formelle E-Mail: Bitte, Entschuldigung, Beschwerde|формальное письмо|task:b1-3.0, task:b1-5.1, task:b1-13.0
+b1k13|km|gemeinsam etwas planen|планировать вместе|task:b1-7.1
+b1k14|km|ein Thema präsentieren|представить тему|task:b1-4.1
+b1k15|km|auf Fragen zur Präsentation reagieren, Rückmeldung geben|отвечать на вопросы, давать отзыв|task:b1-9.1
+b1k16|km|diskutieren, Konflikte lösen|дискутировать, решать конфликты|task:b1-11.1, task:b1-2.1
+# --- Textsorten ---
+b1x1|tl|Blogeintrag|запись в блоге|task:b1-1.0
+b1x2|tl|Zeitungsartikel, Zeitungsmeldung|газетная статья, заметка|task:b1-8.0, task:b1-10.0
+b1x3|tl|Anzeigen|объявления|task:b1-6.0, task:b1-12.0
+b1x4|tl|Meinungsäußerungen, Leserbriefe|мнения|task:b1-2.0
+b1x5|tl|Hausordnung, Regeln|правила дома|task:b1-5.0
+b1x6|tl|Gebrauchsanweisung|инструкция|task:b1-14.0
+b1x7|tt|Durchsagen, Ansagen, Telefonansage|объявления, автоответчик|task:b1-7.0, task:b1-4.0
+b1x8|tt|Führung|экскурсия|task:b1-9.0
+b1x9|tt|Alltagsgespräch, Beratungsgespräch|бытовой разговор|task:b1-14.1, task:b1-11.2
+b1x10|tt|Radiodiskussion, Radiobericht|радиодискуссия, радиосообщение|task:b1-8.1, task:b1-11.0
+b1x11|ts|persönliche E-Mail|личное письмо|task:b1-1.1
+b1x12|ts|Forumsbeitrag|сообщение на форуме|task:b1-6.1
+b1x13|ts|formelle E-Mail, Beschwerde|формальное письмо, жалоба|task:b1-3.0, task:b1-5.1
+`);
+
 /* проверка ссылки: закрыт ли пункт реальным материалом */
 function stdLessonText(id) { const L = LESSONS[id]; if (!L) return ''; return [...L.text.map(t => t.t), ...(L.tr || []).map(t => t.de), ...(L.gap || []).map(g => g.q.replace('___', g.o[g.a])), ...(L.rm || []).map(r => r.de), ...(L.tasks || []).flatMap(t => [...(t.model || []), ...(t.text || [])].map(l => l.t))].join(' \n '); }
 function stdResolve(ref) {
