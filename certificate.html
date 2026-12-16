@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate — ZHI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Noto+Sans+SC:wght@300;500;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #1a1a1a; font-family: 'Poppins', Arial, sans-serif; color: #111; }
+  .bar { display: flex; gap: 10px; justify-content: center; padding: 16px; }
+  .bar button, .bar a { font: 400 12px Poppins, sans-serif; text-transform: uppercase; letter-spacing: .05em; padding: 10px 18px; border-radius: 30px; border: 1px solid #f4f1ea; background: transparent; color: #f4f1ea; cursor: pointer; text-decoration: none; }
+  .bar .main { background: #e0473a; border-color: #e0473a; color: #fff; }
+
+  .sheet { width: 210mm; height: 297mm; margin: 0 auto 30px; background: #f4f1ea; position: relative; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.5); padding: 15mm 16mm 13mm; display: flex; flex-direction: column; }
+  .glow { position: absolute; width: 170mm; height: 170mm; right: -40mm; top: 90mm; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(224,71,58,.55), rgba(224,71,58,.22) 55%, rgba(224,71,58,0) 100%); }
+  .hz { position: absolute; right: -18mm; top: 88mm; font: 900 190mm/1 'Noto Sans SC', sans-serif; color: rgba(17,17,17,.09); }
+  .content { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%; }
+
+  .head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 5mm; border-bottom: .3mm solid #111; }
+  .logo { display: flex; align-items: center; gap: 3mm; }
+  .logo b { font: 500 10mm/1 'Noto Sans SC', sans-serif; }
+  .logo span { font-size: 4.2mm; letter-spacing: .4em; font-weight: 600; }
+  .head small { font-size: 2.7mm; letter-spacing: .14em; text-transform: uppercase; color: #555; }
+
+  .eyebrow { margin-top: 26mm; font-size: 3mm; letter-spacing: .3em; text-transform: uppercase; font-weight: 500; }
+  h1 { font: 200 21mm/0.95 Poppins, sans-serif; text-transform: uppercase; margin: 4mm 0 0; letter-spacing: -.01em; position: relative; }
+  .circled { position: relative; display: inline-block; }
+  .ell { position: absolute; left: -5%; top: -10%; width: 110%; height: 118%; border: .35mm solid #9cc23a; border-radius: 50%; transform: rotate(-4deg); }
+
+  .certify { margin-top: 18mm; font-size: 3.4mm; color: #444; }
+  .name { font: 300 13mm/1.05 Poppins, sans-serif; margin: 2mm 0 0; letter-spacing: -.01em; }
+  .done { margin-top: 6mm; font-size: 3.4mm; color: #444; max-width: 120mm; line-height: 1.6; }
+  .level { font: 400 7.5mm/1.1 Poppins, sans-serif; margin-top: 2mm; }
+  .program { margin-top: 3mm; font-size: 3.1mm; color: #444; line-height: 1.6; }
+
+  .skills { margin-top: auto; display: grid; grid-template-columns: repeat(5, 1fr); border-top: .3mm solid #111; }
+  .skills div { padding: 4mm 3mm 5mm 0; border-right: .2mm solid #c9c4ba; }
+  .skills div:last-child { border-right: 0; padding-left: 3mm; }
+  .skills div + div { padding-left: 3mm; }
+  .skills span { display: block; font-size: 2.6mm; letter-spacing: .16em; text-transform: uppercase; color: #555; }
+  .skills i { font-style: normal; font-family: 'Noto Sans SC', sans-serif; font-size: 3mm; color: #e0473a; margin-left: 1mm; letter-spacing: 0; }
+  .skills b { display: block; font: 200 11mm/1 Poppins, sans-serif; margin-top: 2mm; letter-spacing: -.02em; }
+  .skills .exam b { font-weight: 500; }
+
+  .foot { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 5mm; border-top: .3mm solid #111; }
+  .foot .col { font-size: 2.7mm; letter-spacing: .12em; text-transform: uppercase; color: #555; line-height: 1.7; }
+  .foot .col b { color: #111; font-weight: 500; letter-spacing: .06em; font-size: 3.2mm; text-transform: none; display: block; }
+  .foot .right { text-align: right; }
+  .stamp { width: 17mm; height: 17mm; background: #e0473a; color: #f4f1ea; display: grid; place-items: center; font: 900 11mm/1 'Noto Sans SC', sans-serif; border-radius: 1.5mm; }
+
+  .locked { color: #f4f1ea; text-align: center; padding: 80px 20px; font-size: 18px; }
+  .locked a { color: #c8f065; }
+  @media print { body { background: none; } .bar { display: none; } .sheet { margin: 0; box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <button class="main" id="dl">Скачать PDF</button>
+  <button id="pr">Печать / Сохранить как PDF</button>
+  <a href="index.html#/profile">← На платформу</a>
+</div>
+<div id="root"></div>
+
+<script src="js/data.js"></script>
+<script src="js/content.js"></script>
+<script src="js/hsk.js"></script>
+<script src="js/core.js"></script>
+<script src="js/cloud.js"></script>
+<script src="vendor/html2pdf.bundle.min.js"></script>
+<script>
+  Store.load();
+  const params = new URLSearchParams(location.search);
+  const level = +(params.get('level') || 1);
+  const preview = params.get('preview') === '1';
+  const lv = LEVELS.find(l => l.id === level) || LEVELS[0];
+  function render() {
+  const exam = Store.data.exams[level];
+  const earned = exam && exam.score >= 75;
+  const LEVEL_EN = { 1: 'Beginner', 2: 'Elementary', 3: 'Pre-Intermediate', 4: 'Intermediate', 5: 'Advanced', 6: 'Professional' };
+  const FIELD_EN = { 'Жизнь': 'Everyday Life', 'Медицина': 'Medicine', 'Нейробиология': 'Neuroscience', 'Бизнес': 'Business', 'Госуправление': 'Public Administration' };
+
+  if (!earned && !preview) {
+    document.querySelector('.bar').style.display = 'none';
+    document.getElementById('root').innerHTML = `<div class="locked">Сертификат ${lv.code} откроется после сдачи экзамена уровня на 75% и выше.<br><br>
+      <a href="index.html#/exam/${level}">Перейти к экзамену</a> · <a href="certificate.html?level=${level}&preview=1">Посмотреть, как он выглядит</a></div>`;
+  } else {
+    document.querySelector('.bar').style.display = '';
+    const ids = lv.lessons;
+    const tot = Store.skillTotals(lid => ids.includes(lid));
+    const sk = k => { const p = pct(tot[k].c, tot[k].t); return p == null ? '—' : p + '%'; };
+    const studied = HSK[level].filter(w => Store.data.srs[w]).length;
+    const gram = new Set(); ids.forEach(id => LESSONS[id].grammar.forEach(g => gram.add(g)));
+    const fields = [...new Set(ids.map(id => LESSONS[id].topic.split(' · ')[0]))].map(f => FIELD_EN[f] || f).join(', ');
+    const date = new Date(earned ? exam.date : Date.now()).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    const name = Store.data.profile.nameEn || Store.data.profile.name || 'Student';
+    const certNo = earned ? exam.certNo.replace(/^HL-/, 'ZHI-') : `ZHI-${level}-${new Date().getFullYear()}`;
+
+    document.getElementById('root').innerHTML = `
+    <div class="sheet" id="cert">
+      <div class="glow"></div>
+      <div class="hz">中</div>
+      <div class="content">
+        <div class="head">
+          <div class="logo"><span>ZHI</span></div>
+          <small>Nº ${esc(certNo)}</small>
+        </div>
+
+        <div class="eyebrow">Certificate of</div>
+        <h1><span class="circled">Completion<i class="ell"></i></span></h1>
+
+        <div class="certify">This is to certify that</div>
+        <div class="name">${esc(name)}</div>
+        <div class="done">has successfully completed all lessons and passed the final examination of</div>
+        <div class="level">${lv.code} — ${LEVEL_EN[lv.id]}</div>
+        <div class="program">${ids.length} lessons · ${gram.size} grammar topics · HSK ${level} vocabulary: ${studied} of ${HSK[level].length} words studied<br>Subject areas: ${esc(fields)}</div>
+
+        <div class="skills">
+          <div><span>Reading</span><b>${sk('reading')}</b></div>
+          <div><span>Listening</span><b>${sk('listening')}</b></div>
+          <div><span>Writing</span><b>${sk('writing')}</b></div>
+          <div><span>Speaking</span><b>${sk('speaking')}</b></div>
+          <div class="exam"><span>Final exam</span><b>${earned ? exam.score + '%' : '—'}</b></div>
+        </div>
+
+        <div class="foot">
+          <div class="col">Issued<b>${date}</b></div>
+          <div class="col">Verified by<b>ZHI Learning Platform</b></div>
+          <div class="col right">Programme<b>Chinese for Professionals</b></div>
+        </div>
+      </div>
+    </div>`;
+    document.title = `ZHI Certificate ${lv.code} — ${name}`;
+  }
+
+  }
+  render();
+  // в claude.ai прогресс приходит из аккаунта чуть позже — перерисовываем
+  Cloud.onLoad = () => render();
+  Cloud.init().then(() => { if (Cloud.on) document.getElementById('pr').style.display = 'none'; });
+
+  document.getElementById('pr').onclick = () => window.print();
+  document.getElementById('dl').onclick = async () => {
+    const el = document.getElementById('cert');
+    if (!el) return;
+    if (!window.html2pdf) return window.print();
+    await document.fonts.ready;
+    const shadow = el.style.boxShadow; el.style.boxShadow = 'none';
+    await html2pdf().set({
+      margin: 0, filename: `ZHI-${lv.code.replace(' ', '')}-certificate.pdf`,
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: '#f4f1ea' },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+    }).from(el).toPdf().get('pdf').then(pdf => { while (pdf.getNumberOfPages() > 1) pdf.deletePage(pdf.getNumberOfPages()); })
+      .outputPdf('blob').then(blob => Cloud.saveFile(`ZHI-${lv.code.replace(' ', '')}-certificate.pdf`, blob));
+    el.style.boxShadow = shadow;
+  };
+</script>
+</body>
+</html>

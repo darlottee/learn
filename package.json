@@ -1,0 +1,11 @@
+{
+  "name": "zhi-chinese",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ZHI 中 — платформа для изучения китайского HSK 1–6",
+  "scripts": {
+    "start": "node server/server.js",
+    "build": "python3 tools/build_content.py && python3 tools/build_hsk.py"
+  },
+  "engines": { "node": ">=18" }
+}
