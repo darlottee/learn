@@ -3,6 +3,7 @@
    Каждый блок закрывает пункты реестра standards.js (навыки, типы текстов, речевые действия).
    ===================================================================== */
 const _T = (id, o) => Object.assign(LESSONS[id], o);
+const _RMP = (id, ...a) => (LESSONS[id].rm = LESSONS[id].rm || []).push(...a);
 
 _T('a1-1', {
   rm: [
@@ -211,3 +212,20 @@ _T('a1-13', {
       ], why: 'Открытка: Liebe/Lieber + имя, «viele Grüße aus …», 2–3 предложения, «Bis bald, dein(e) …».' },
   ],
 });
+
+/* --- дополнение по программе VHS-Lernportal A1 (Themen und Grammatik) --- */
+_RMP('a1-3', 
+  { de: 'Mittags esse ich in der Kantine.', ru: 'В обед я ем в столовой.', f: 'время суток: mittags' },
+  { de: 'Vorgestern war ich krank, übermorgen habe ich frei.', ru: 'Позавчера я болела, послезавтра у меня выходной.', f: 'vorgestern, übermorgen' },
+);
+_RMP('a1-5', 
+  { de: 'Welche Jacke ist größer? — Die blaue.', ru: 'Какая куртка больше? — Синяя.', f: 'welch-, сравнение' },
+  { de: 'Der Mantel ist teurer, aber die Jacke gefällt mir am besten.', ru: 'Пальто дороже, но куртка нравится мне больше всего.', f: 'Komparativ, Superlativ' },
+);
+_RMP('a1-9', 
+  { de: 'Kinder, wo sind eure Jacken? Zieht sie bitte an!', ru: 'Дети, где ваши куртки? Наденьте их, пожалуйста!', f: 'euer/eure, Imperativ ihr' },
+);
+_RMP('a1-10', 
+  { de: 'Gestern habe ich lange gearbeitet. — Und was hast du am Wochenende gemacht?', ru: 'Вчера я долго работала. — А что ты делала на выходных?', f: 'первое знакомство с Perfekt' },
+  { de: 'Wir sind nach Hamburg gefahren.', ru: 'Мы ездили в Гамбург.', f: 'Perfekt с sein' },
+);

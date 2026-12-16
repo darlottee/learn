@@ -19,6 +19,10 @@ function STDL(lv, src, text) {
     return { key, cat, de, ru, refs: refs ? refs.split(/\s*,\s*(?=(?:[^"]*"[^"]*")*[^"]*$)/).filter(Boolean) : [] };
   }) };
 }
+function STDX(lv, src, text) { // добавочный источник: пункты дописываются к реестру уровня
+  const add = { items: [] }; const keep = STD[lv]; STDL(lv, src, text); add.items = STD[lv].items;
+  STD[lv] = keep ? { src: keep.src + ' + ' + src, items: [...keep.items, ...add.items] } : STD[lv];
+}
 const STD_CAT = { gr: 'Грамматика', sh: 'Речевые действия', th: 'Темы', kl: 'Навыки: чтение', kh: 'Навыки: слушание', ks: 'Навыки: письмо', km: 'Навыки: говорение', tl: 'Тексты: читать', tt: 'Тексты: слушать', ts: 'Тексты: писать' };
 
 STDL('A1', 'Goethe-Zertifikat A1 · Start Deutsch 1 / Fit in Deutsch 1 — Prüfungsziele, Inventare', `
@@ -369,6 +373,91 @@ b1x10|tt|Radiodiskussion, Radiobericht|радиодискуссия, радио�
 b1x11|ts|persönliche E-Mail|личное письмо|task:b1-1.1
 b1x12|ts|Forumsbeitrag|сообщение на форуме|task:b1-6.1
 b1x13|ts|formelle E-Mail, Beschwerde|формальное письмо, жалоба|task:b1-3.0, task:b1-5.1
+`);
+
+/* --- второй независимый источник: программа курсов VHS-Lernportal (DVV), Themen und Grammatik A1–B1 --- */
+STDX('A1', 'VHS-Lernportal A1 — Themen und Grammatik (DVV)', `
+a1v1|gr|Präsens, Vokalwechsel (sprechen, nehmen, essen, schlafen, lesen)|настоящее время, смена гласной|g:praesens
+a1v2|gr|Personalpronomen ich … sie, du/Sie, dir/Ihnen|личные местоимения|g:pronomen, g:anrede
+a1v3|gr|Satzbau: Verbstellung, Inversion, W-Fragen, Ja/Nein-Fragen|порядок слов, вопросы|g:verbzweit, g:fragen
+a1v4|gr|Possessivartikel mein, dein, Ihr, sein, ihr, unser, euer|притяжательные|g:possessiv, a1-9:"wo sind eure Jacken"
+a1v5|gr|Artikel definit, indefinit, Negationsartikel; nicht/kein|артикли, отрицание|g:artikel, g:negation
+a1v6|gr|Adjektive prädikativ|прилагательное после sein|g:adj-praed
+a1v7|gr|Komposita Nomen + Nomen, Verb + Nomen|сложные слова|g:wortbildung-a1, a1-3:"Kantine"
+a1v8|gr|Temporalangaben: heute, morgen, übermorgen, gestern, vorgestern, mittags, immer … nie|указания времени|g:praep-zeit, a1-3:"Vorgestern war ich krank, übermorgen", a1-3:"Mittags esse ich"
+a1v9|gr|Plural, Nullartikel|множественное число|g:plural
+a1v10|gr|Akkusativ|винительный падеж|g:akkusativ
+a1v11|gr|Demonstrativpronomen der/das/die, dies-; Fragepronomen welch-|указательные, welch-|g:demonstrativ, a1-5:"Welche Jacke ist größer"
+a1v12|gr|trennbare Verben|отделяемые приставки|g:trennbar
+a1v13|gr|Dativ nach Präpositionen; Personalpronomen Dativ (gefallen, passen, helfen)|дательный падеж|g:dativ, g:praep-ort
+a1v14|gr|Imperativ Sie, du, ihr|повелительное наклонение|g:imperativ, a1-9:"Zieht sie bitte an"
+a1v15|gr|Modalverben können, müssen, möchten, wollen, sollen, dürfen|модальные глаголы|g:modal, g:moechte
+a1v16|gr|haben/sein Präteritum|прошедшее haben/sein|g:praet-sein
+a1v17|gr|Perfekt (erstes Kennenlernen)|первое знакомство с перфектом|a1-10:"Gestern habe ich lange gearbeitet", a1-10:"Wir sind nach Hamburg gefahren"
+a1v18|gr|Komparativ / Superlativ|сравнение|g:adj-praed, a1-5:"Der Mantel ist teurer", a1-5:"am besten"
+a1v19|gr|Ordinalzahlen, Datum|порядковые числа|g:ordinal
+`);
+STDX('A2', 'VHS-Lernportal A2 — Themen und Grammatik (DVV)', `
+a2v1|gr|Pronomen man; Indefinitpronomen ein-, alles, etwas, nichts, jed-|man, einer, alles, nichts, jeder|g:man-etwas, g:indefinit, a2-12:"ich habe nichts verstanden"
+a2v2|gr|Personalpronomen Akkusativ/Dativ|местоимения в Akk/Dat|g:pronomen, g:dativ
+a2v3|gr|Sätze mit deshalb, aber, denn, trotzdem|сочинительные связи|g:konnektoren, a2-4:"trotzdem gehe ich zur Arbeit", a2-2:"denn Kuchen gefällt ihr"
+a2v4|gr|Wechselpräpositionen, liegen/legen, stehen/stellen|предлоги места|g:wechselpraep, g:stellen-stehen
+a2v5|gr|Temporalangaben zuerst, dann, danach, schließlich, zuletzt|порядок действий|a2-3:"Zuerst streichen wir die Wände"
+a2v6|gr|Nebensätze mit wenn, weil, dass, damit|придаточные|g:nebensatz, g:wenn-ob, a2-4:"damit ich schnell gesund werde"
+a2v7|gr|Genitiv bei Namen|родительный у имён|g:genitiv-namen, a2-1:"Annas Bruder"
+a2v8|gr|Präpositionen temporal vor, seit, von … bis, ab, für|предлоги времени|g:zeitangaben
+a2v9|gr|Perfekt: Mischverben, trennbare und untrennbare Verben|перфект всех типов глаголов|g:perfekt, a2-1:"habe an dich gedacht", a2-1:"mitgebracht"
+a2v10|gr|Reflexive Verben (mit Präpositionen)|возвратные глаголы с предлогами|g:reflexiv, g:verb-praep, a2-10:"Ich freue mich schon auf"
+a2v11|gr|Adjektivdeklination|окончания прилагательных|g:adjdekl
+a2v12|gr|Konjunktiv II: Ich hätte gern, Ratschläge, Bitten|вежливые формы|g:konj2-hoeflich
+a2v13|gr|Verbergänzungen Dativ und Akkusativ|глаголы с Dat и Akk|g:dat-akk
+a2v14|gr|Modalverben Präteritum; dürfen vs. müssen|модальные в прошедшем|g:praet-modal, g:duerfen-sollen
+a2v15|gr|Relativsätze (erstes Kennenlernen)|первое знакомство с относительными|a2-11:"die ich im Internet kennengelernt habe"
+a2v16|gr|Indirekte W-Fragen|косвенные вопросы|g:wenn-ob
+a2v17|gr|Passiv Präsens|пассив настоящего времени|g:passiv-a2
+a2v18|gr|Komparativ / Superlativ|сравнение|g:komparation
+`);
+STDX('B1', 'VHS-Lernportal B1 — Themen und Grammatik (DVV)', `
+b1v1|gr|Adjektivdeklination im Dativ; Genitiv der Artikel|окончания в Dat, Genitiv|g:adjdekl, g:genitiv-praep
+b1v2|gr|zweiteilige Konjunktionen entweder … oder, zwar … aber, sowohl … als auch, weder … noch, nicht nur … sondern auch|двойные союзы|g:zweiteilig, b1-1:"Zwar war das Leben auf dem Land einfach"
+b1v3|gr|Infinitiv mit zu; um … zu, ohne … zu, (an)statt … zu|инфинитивные обороты|g:zu-inf, g:umzu, g:indem
+b1v4|gr|Gradpartikeln (ziemlich, ganz, besonders)|усилительные частицы|b1-12:"ziemlich laut, aber ganz besonders"
+b1v5|gr|Nebensätze mit obwohl, da, falls, als, wenn, bevor, während, seitdem, nachdem, indem|придаточные B1|g:obwohl, g:als-wenn, g:temporal, g:indem, b1-7:"Falls der Zug Verspätung hat", b1-3:"Da ich Erfahrung"
+b1v6|gr|Futur|будущее время|g:futur1
+b1v7|gr|Stellung der Personalpronomen als Verbergänzungen|порядок местоимений|b1-3:"Ich gebe ihn ihr morgen"
+b1v8|gr|Passiv Präsens mit Modalverben, Passiv Präteritum|пассив с модальными и в прошедшем|g:passiv, g:passiv-perfekt
+b1v9|gr|Wortbildung Adjektiv + Nomen, Nomen + Adjektiv; un-, -lich, -reich|словообразование|g:wortbildung-b1, b1-10:"umweltfreundlich", b1-3:"erfolgreich"
+b1v10|gr|Relativsätze mit was, mit Präpositionen|относительные с was и предлогами|g:relativ
+b1v11|gr|Präteritum aller Verben|претерит|g:praeteritum
+b1v12|gr|indirekte Ja/Nein- und W-Fragen|косвенные вопросы|g:indirekte-fragen
+b1v13|gr|Verb lassen|lassen|g:lassen
+b1v14|gr|Konjunktiv II: Wünsche, Ratschläge, irreale Bedingungen, wissen und müssen|Konjunktiv II|g:konj2, b1-4:"Ich wüsste gern", b1-4:"müssten mehr trinken"
+b1v15|gr|Präpositionen trotz, statt, wegen|предлоги с Genitiv|g:genitiv-praep
+b1v16|gr|Verben mit Präpositionen, Präpositionaladverbien (wofür)|глаголы с предлогами|g:verb-praep, g:da-wo
+b1v17|gr|nicht / nur brauchen zu|brauchen zu|g:brauchen-zu
+b1v18|gr|Konjunktiv II Vergangenheit, irreale Wunschsätze mit Verberststellung|Konjunktiv II в прошлом|g:konj2-verg, b1-4:"Hätte ich doch mehr geschlafen"
+b1v19|gr|Indefinitpronomen jemand, niemand, irgend-|неопределённые местоимения|g:indefinit, b1-2:"irgendjemand"
+b1v20|gr|Partizip Perfekt als Adjektiv|причастие как прилагательное|g:partizip-adj
+b1v21|gr|je … desto / umso|je … desto|g:je-desto
+b1v22|gr|Plusquamperfekt|плюсквамперфект|g:plusquam
+`);
+
+STDX('A2', 'VHS-Lernportal A2 — Themen', `
+a2v19|th|Bankgeschäfte, Geld, Konto|банк, счёт|task:a2-12.2
+a2v20|th|Gesundheit: Krankenkasse, Medikamente|больничная касса|a2-4:"Versichertenkarte"
+a2v21|th|Kinderbetreuung|присмотр за детьми|a2-8:"Kita"
+a2v22|th|Ämter und Behörden, Formulare|ведомства и формуляры|l:a2-12
+a2v23|th|Jobsuche, Bewerbung, Lebenslauf|поиск работы, резюме|l:a2-9, l:a2-1
+`);
+STDX('B1', 'VHS-Lernportal B1 — Themen', `
+b1v23|th|Bewerbung, Vorstellungsgespräch, Arbeitsvertrag, Kündigungsfrist|собеседование, трудовой договор|task:b1-3.2
+b1v24|th|Versicherungen, Verkehrsunfälle|страховки, аварии|task:b1-7.2
+b1v25|th|ehrenamtlich arbeiten|волонтёрство|b1-12:"ehrenamtlich"
+b1v26|th|Ernährung und Bewegung|питание и движение|b1-4:"gesunde Ernährung", l:b1-4
+b1v27|th|Migrationsbiografien, Anerkennung von Ausbildungen|миграция, признание дипломов|l:b1-1, b1-9:"anerkannt werden"
+b1v28|th|Zur Miete wohnen, Konflikte mit Nachbarn|аренда, соседи|l:b1-5, task:b1-2.1
+b1v29|th|Energie sparen, Arbeitnehmerrechte|экономия энергии, права работника|b1-14:"Man spart Energie", task:b1-3.2
+b1v30|th|Bankkonto kündigen|закрыть счёт|b1-11:"mein Konto kündigen"
 `);
 
 /* проверка ссылки: закрыт ли пункт реальным материалом */

@@ -470,3 +470,56 @@ _T('a2-14', {
       ], why: 'Наречия частоты (meistens, immer), усиление (besonders, sogar), прошлое — Präteritum kam.' },
   ],
 });
+
+/* --- дополнение по программе VHS-Lernportal A2 (Themen und Grammatik) --- */
+LESSONS['a2-2'].grammar.unshift('dat-akk');
+LESSONS['a2-2'].gap.push(
+  { q: 'Mein Cousin schickt ___ Oma eine Videobotschaft.', o: ['der', 'die', 'den'], a: 0, g: 'dat-akk', why: 'Кому → Dativ: der Oma; что → Akk: eine Videobotschaft.' },
+  { q: 'Mein Bruder schenkt ___ ein Fotoalbum. (она)', o: ['ihr', 'sie', 'ihm'], a: 0, g: 'dat-akk', why: 'Кому → Dativ: ihr.' },
+);
+LESSONS['a2-14'].grammar.unshift('passiv-a2');
+LESSONS['a2-14'].text.push(
+  { t: 'Am Heiligabend wird in vielen Familien zusammen gegessen.', ru: 'В сочельник во многих семьях едят все вместе.' },
+  { t: 'Die Geschenke werden am Abend geöffnet.', ru: 'Подарки открывают вечером.' },
+);
+LESSONS['a2-14'].gap.push(
+  { q: 'Weihnachten ___ in Deutschland drei Tage gefeiert.', o: ['wird', 'werden', 'ist'], a: 0, g: 'passiv-a2', why: 'Пассив: wird + Partizip II.' },
+  { q: 'Die Geschenke ___ am Abend geöffnet.', o: ['werden', 'wird', 'sind'], a: 0, g: 'passiv-a2', why: 'Мн.ч. → werden + geöffnet.' },
+);
+_RMP('a2-1', 
+  { de: 'Annas Bruder hat das nicht gewusst.', ru: 'Брат Анны этого не знал.', f: 'Genitiv bei Namen, Perfekt: gewusst' },
+  { de: 'Ich habe an dich gedacht und dir etwas mitgebracht.', ru: 'Я думала о тебе и кое-что тебе привезла.', f: 'Perfekt: Mischverben, trennbar' },
+);
+_RMP('a2-3', 
+  { de: 'Zuerst streichen wir die Wände, danach kommen die Möbel und schließlich die Lampen.', ru: 'Сначала покрасим стены, потом мебель, а под конец лампы.', f: 'порядок: zuerst, danach, schließlich' },
+);
+_RMP('a2-4', 
+  { de: 'Ich nehme die Tabletten, damit ich schnell gesund werde.', ru: 'Я принимаю таблетки, чтобы быстро выздороветь.', f: 'цель: damit' },
+  { de: 'Ich bin erkältet, trotzdem gehe ich zur Arbeit.', ru: 'Я простужена, но всё равно иду на работу.', f: 'trotzdem' },
+);
+_RMP('a2-10', 
+  { de: 'Ich freue mich schon auf das Wochenende.', ru: 'Я уже радуюсь предстоящим выходным.', f: 'reflexive Verben mit Präposition' },
+);
+_RMP('a2-11', 
+  { de: 'Das ist die Freundin, die ich im Internet kennengelernt habe.', ru: 'Это подруга, с которой я познакомилась в интернете.', f: 'первое знакомство с Relativsatz' },
+);
+_RMP('a2-12', 
+  { de: 'Entschuldigung, ich habe nichts verstanden. Können Sie das wiederholen?', ru: 'Извините, я ничего не поняла. Можете повторить?', f: 'nichts, переспросить' },
+);
+LESSONS['a2-12'].tasks.push(
+  { k: 'lesen', title: 'Ein Konto eröffnen', ts: 'Prüfung Lesen: Informationsblatt',
+    task: 'Прочитайте информацию банка. Правильно или неправильно?',
+    text: [
+      { t: 'Sie möchten ein Girokonto eröffnen? Bringen Sie bitte Ihren Pass und Ihre Meldebescheinigung mit.', ru: 'Хотите открыть текущий счёт? Принесите, пожалуйста, паспорт и справку о регистрации.' },
+      { t: 'Für Schüler, Azubis und Studierende ist das Konto kostenlos.', ru: 'Для школьников, учеников и студентов счёт бесплатный.' },
+      { t: 'Ihre Bankkarte bekommen Sie nach etwa einer Woche mit der Post.', ru: 'Банковскую карту вы получите примерно через неделю по почте.' },
+      { t: 'Online-Banking können Sie sofort nutzen.', ru: 'Онлайн-банком можно пользоваться сразу.' },
+    ],
+    q: [
+      { q: 'Для открытия счёта нужен паспорт.', o: ['Richtig', 'Falsch'], a: 0, why: '«Bringen Sie bitte Ihren Pass … mit».' },
+      { q: 'Карту выдают сразу в банке.', o: ['Richtig', 'Falsch'], a: 1, why: '«nach etwa einer Woche mit der Post».' },
+      { q: 'Студенты не платят за счёт.', o: ['Richtig', 'Falsch'], a: 0, why: '«Für … Studierende ist das Konto kostenlos».' },
+    ] },
+);
+_RMP('a2-4', { de: 'Ich bin bei der AOK versichert. Hier ist meine Versichertenkarte.', ru: 'У меня страховка в AOK. Вот моя карточка медицинского страхования.', f: 'Krankenkasse' });
+_RMP('a2-8', { de: 'Meine Tochter geht in die Kita. Ich hole sie um vier Uhr ab.', ru: 'Моя дочь ходит в детский сад. Я забираю её в четыре.', f: 'Kinderbetreuung' });

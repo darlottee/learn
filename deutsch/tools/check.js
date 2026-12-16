@@ -11,6 +11,7 @@ const { LEVELS, GRAMMAR, LESSONS, DICT, FUNC, READER } = ctx;
 const FORMS = {}; Object.entries(DICT).forEach(([l, e]) => [l, ...(e[3] || '').split(/\s+/).filter(Boolean)].forEach(f => (FORMS[f.toLowerCase()] = FORMS[f.toLowerCase()] || []).push(l)));
 const WORD_RE = /([A-Za-zÄÖÜäöüßéÉ]+(?:-[A-Za-zÄÖÜäöüßéÉ]+)*|\d+(?:[.,:]\d+)*)/g;
 const words = s => (String(s).match(WORD_RE) || []).filter(w => !/^\d/.test(w));
+const lvOf = id => LEVELS.findIndex(l => l.lessons.includes(id) || l.plan.some(p => p[0] === id));
 const errs = []; const unknown = {};
 const scan = (s, where) => words(s).forEach(w => { if (!FORMS[w.toLowerCase()]) (unknown[w] = unknown[w] || new Set()).add(where); });
 const braces = s => (String(s || '').match(/\{([^}]+)\}/g) || []).map(x => x.slice(1, -1)).filter(b => !/^-|-$/.test(b));
@@ -20,7 +21,8 @@ LEVELS.forEach(l => l.lessons.forEach(id => { if (!LESSONS[id]) errs.push(`${l.i
 Object.entries(LESSONS).forEach(([id, L]) => {
   if (!planIds.has(id)) errs.push(`урок ${id} не входит в программу`);
   if (!LEVELS.some(l => l.lessons.includes(id))) errs.push(`урок ${id} не подключён к уровню`);
-  L.grammar.forEach(g => { if (!GRAMMAR.find(x => x.id === g)) errs.push(`${id}: нет грамматики ${g}`); });
+  L.grammar.forEach(g => { const G = GRAMMAR.find(x => x.id === g); if (!G) errs.push(`${id}: нет грамматики ${g}`); else if (G.in && LESSONS[G.in] && lvOf(G.in) > lvOf(id)) errs.push(`${id}: тема ${g} используется раньше, чем вводится (${G.in})`); });
+  if (L.grammar.length && L.grammar.every(g => { const G = GRAMMAR.find(x => x.id === g); return G && G.in !== id; })) errs.push(`${id}: в уроке нет новой грамматики — только повторение`);
   [...(L.gap || []), ...(L.tr || [])].forEach(q => { if (q.g && !GRAMMAR.find(x => x.id === q.g)) errs.push(`${id}: задание ссылается на неизвестную тему ${q.g}`); });
   const lvIdx = l => LEVELS.findIndex(x => x.id === l); const myLv = (LEVELS.find(l => l.lessons.includes(id)) || {}).id;
   L.grammar.forEach(g => { const G = GRAMMAR.find(x => x.id === g); if (G && lvIdx(G.level) > lvIdx(myLv)) errs.push(`${id}: грамматика ${g} (${G.level}) выше уровня урока ${myLv}`);
@@ -82,7 +84,8 @@ lvOrder.forEach(lv => { (LEVELS.find(l => l.id === lv).lessons || []).forEach(id
   const miss = list.filter(w => !taught.has(w.toLowerCase()) && !(FORMS[w.toLowerCase()] || []).some(l => taught.has(l.toLowerCase())));
   wlCov[lv] = `${list.length - miss.length}/${list.length}`; wlMiss[lv] = miss; });
 const unk = Object.keys(unknown).sort((a, b) => a.localeCompare(b));
-const report = { соответствие: std, слова_goethe: wlCov, пробелов: gaps.length, уровни: LEVELS.map(l => `${l.id}: уроков ${l.lessons.length}/${l.plan.length}, тем ${(l.syl || []).length}, грамматики ${GRAMMAR.filter(g => g.level === l.id).length}`), грамматика: GRAMMAR.length, слов: Object.keys(DICT).length, неизвестных_слов: unk.length, ошибок: errs.length };
+const gramLv = LEVELS.map(l => { const nw = GRAMMAR.filter(g => l.lessons.includes(g.in)).length; const rep = new Set(l.lessons.flatMap(id => LESSONS[id].grammar.filter(g => { const G = GRAMMAR.find(x => x.id === g); return G && !l.lessons.includes(G.in); }))); return l.lessons.length ? `${l.id}: новых тем ${nw}, повторений с прошлых уровней ${rep.size}${rep.size ? ' (' + [...rep].join(', ') + ')' : ''}` : null; }).filter(Boolean);
+const report = { грамматика_по_уровням: gramLv, соответствие: std, слова_goethe: wlCov, пробелов: gaps.length, уровни: LEVELS.map(l => `${l.id}: уроков ${l.lessons.length}/${l.plan.length}, тем ${(l.syl || []).length}, грамматики ${GRAMMAR.filter(g => g.level === l.id).length}`), грамматика: GRAMMAR.length, слов: Object.keys(DICT).length, неизвестных_слов: unk.length, ошибок: errs.length };
 console.log(JSON.stringify(report, null, 1));
 errs.forEach(e => console.log('✗ ' + e));
 if (process.argv.includes('--wl')) Object.entries(wlMiss).forEach(([lv, m]) => console.log(lv + ' не пройдено (' + m.length + '): ' + m.join(' ')));

@@ -62,6 +62,19 @@ function nextLesson() {
   return order.find(id => !Store.lessonState(id).done) || order[0] || lessonOrder()[0];
 }
 function lessonPct(id) { const st = Store.lessonState(id); if (st.done) return 100; return Math.round((['reading', 'listening', 'writing', 'speaking'].filter(x => st.sections[x] != null).length + (st.test != null ? 1 : 0)) / 5 * 100); }
+function ckptOf(id) { // контрольная точка после каждых двух уроков и в конце уровня
+  const lv = levelOf(id), i = lv.lessons.indexOf(id), last = i === lv.lessons.length - 1;
+  if (i % 2 === 0 && !last) return null;
+  const ids = i % 2 === 1 ? lv.lessons.slice(i - 1, i + 1) : [id];
+  const res = ids.map(x => (Store.data.checks[x] || []).slice(-1)[0]).filter(Boolean);
+  const pct = res.length === ids.length ? Math.min(...res.map(r => r.pct)) : null;
+  return { ids, last, lv, pct, href: '#/check/lessons-' + ids.join(','), label: ids.length > 1 ? `уроки ${lessonNo(ids[0])}–${lessonNo(ids[1])}` : `урок ${lessonNo(ids[0])}` };
+}
+function ckptCard(c) {
+  const st = c.pct == null ? '' : c.pct >= 80 ? '<span class="vtag ok">✓ ' + c.pct + '%</span>' : '<span class="vtag warn">↺ ' + c.pct + '%</span>';
+  return `<a class="ckpt" href="${c.href}"><small>Контрольная точка</small><b>Повторение: ${c.label}</b><span>Слова, грамматика и все четыре навыка этих уроков — чтобы ничего не забылось.</span>${st}</a>`
+    + (c.last ? `<a class="ckpt fin" href="#/exam/${c.lv.id}"><small>Конец уровня</small><b>Итоговый тест ${c.lv.id}</b><span>Все темы уровня. Затем — «Что забылось на уровне?» для точечного повторения.</span></a>` : '');
+}
 function vidCard(id, k) {
   const L = LESSONS[id], st = Store.lessonState(id), p = lessonPct(id), m = Memory.status(id).k;
   const longest = Math.max(...L.ru.split(/[\s:—-]+/).map(w => w.length));
@@ -73,9 +86,10 @@ function vidCard(id, k) {
     <div class="vmeta"><span class="vava">${levelOf(id).id}</span><div><b>${esc(L.title)} — ${esc(L.ru)}</b><span>Урок ${lessonNo(id)} · ${esc(L.topic)}</span><span>${newLemmas(id).length} новых слов · ${p ? 'пройдено ' + p + '%' : 'не начат'}</span></div></div></a>`;
 }
 function gtitle(g) { const G = GRAMMAR.find(x => x.id === g); return G ? G.title : g; }
-function gnoteHtml(id, num) {
+function gnoteHtml(id, num, lid) {
   const G = GRAMMAR.find(x => x.id === id); if (!G) return '';
-  return `<article class="gnote" id="gn-${id}">${num ? `<span class="gnum">${num} · ${G.level}</span>` : `<span class="gnum">${G.level}</span>`}<h3>${esc(G.title)}</h3><div class="struct">${esc(G.struct)}</div>
+  const rep = lid && G.in && G.in !== lid ? ` · повторение, впервые в уроке ${lessonNo(G.in)}` : '';
+  return `<article class="gnote${rep ? ' g-rep' : ''}" id="gn-${id}">${num ? `<span class="gnum">${num} · ${G.level}${rep}</span>` : `<span class="gnum">${G.level}${rep}</span>`}<h3>${esc(G.title)}</h3><div class="struct">${esc(G.struct)}</div>
     <p>${inl(G.what || G.ru)}</p>
     ${G.why ? `<h4>Почему так</h4><p>${inl(G.why)}</p>` : ''}
     ${G.table ? `<table class="tbl-g">${G.table.map((r, k) => `<tr>${r.map(c => k ? `<td>${inl(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table>` : ''}
@@ -130,7 +144,7 @@ const PAGES = {
     const lv = LEVELS.find(l => l.id === id); if (!lv) return notFound();
     const gs = GRAMMAR.filter(g => g.level === id);
     return `<div class="wrap"><section class="page-head"><span class="eyebrow">Уровень ${lv.id}</span><h1>${esc(lv.name)}</h1><p class="lead">${esc(lv.desc)}</p></section>
-      ${lv.lessons.length ? `<section class="vids">${lv.lessons.map((x, k) => vidCard(x, k)).join('')}</section>` : `<section><p class="lead">Уроки этого уровня готовятся. Уже сейчас доступны грамматика уровня, темы и тексты.</p></section>`}
+      ${lv.lessons.length ? `<section class="vids">${lv.lessons.map((x, k) => { const c = ckptOf(x); return vidCard(x, k) + (c ? ckptCard(c) : ''); }).join('')}</section>` : `<section><p class="lead">Уроки этого уровня готовятся. Уже сейчас доступны грамматика уровня, темы и тексты.</p></section>`}
       ${lv.plan ? `<section><h4 class="label">Программа уровня</h4><div class="glist">${lv.plan.map(p => `<div class="gitem ${LESSONS[p[0]] ? '' : 'soon'}">${LESSONS[p[0]] ? `<a href="#/lesson/${p[0]}"><b>${esc(p[1])}</b></a>` : `<b>${esc(p[1])}</b>`}<span>${esc(p[2])}${LESSONS[p[0]] ? '' : ' · скоро'}</span></div>`).join('')}</div></section>` : ''}
       <section><h4 class="label">Грамматика ${lv.id}</h4><div class="glist">${gs.map(g => `<a class="gitem" href="#/grammar/${g.id}"><b>${esc(g.title)}</b><span>${esc(g.struct)}</span></a>`).join('') || '<p class="muted">—</p>'}</div></section>
       ${lv.lessons.length ? `<section class="row"><a class="btn ghost" href="#/check/level-${lv.id}">Что забылось на уровне?</a><a class="btn ghost" href="#/dict/${lv.id}">Словарь уровня</a><a class="btn red" href="#/exam/${lv.id}">Тест уровня ${lv.id} ${arrow}</a></section>` : ''}</div>`;
@@ -146,10 +160,10 @@ const PAGES = {
         ${m.k !== 'new' ? `<p class="small muted"><i class="mdot m-${m.k}"></i>Память: ${m.label}${Memory.days(id) != null ? ' · занимались ' + ago(Memory.days(id)) : ''} · <a href="#/check/lessons-${id}">проверить себя</a></p>` : ''}</section>
       <section class="notes">
         <h4 class="label">00 · Конспект урока</h4><p class="lead">${esc(L.scene)}</p>
-        <p>В этом уроке: ${L.grammar.map(g => `<a href="#gn-${g}" data-jump="gn-${g}">${esc(gtitle(g))}</a>`).join(' · ')} и ${nw.length} новых слов. Прочитайте конспект сверху вниз — здесь объяснено всё, что встретится в тексте и заданиях.</p>
+        <p>В этом уроке: ${L.grammar.map(g => { const G = GRAMMAR.find(x => x.id === g); return `<a href="#gn-${g}" data-jump="gn-${g}">${esc(gtitle(g))}</a>${G && G.in && G.in !== id ? ' (повторение)' : ''}`; }).join(' · ')} и ${nw.length} новых слов. Прочитайте конспект сверху вниз — здесь объяснено всё, что встретится в тексте и заданиях.</p>
         <h2 class="n-h"><span>1</span>Новые слова</h2>
         <div class="vocab">${nw.map(w => `<div class="v-row"><button class="play" data-say="${esc(lemmaLabel(w))}">▶</button><div><b class="w" data-w="${esc(w)}">${esc(lemmaLabel(w))}</b><i>${esc(ru(w))}${DICT[w][2] ? ' · ' + esc(DICT[w][2]) : ''}</i></div></div>`).join('')}</div>
-        <h2 class="n-h"><span>2</span>Грамматика</h2>${L.grammar.map((g, i) => gnoteHtml(g, '2.' + (i + 1))).join('')}
+        <h2 class="n-h"><span>2</span>Грамматика</h2>${L.grammar.map((g, i) => gnoteHtml(g, '2.' + (i + 1), id)).join('')}
         <h2 class="n-h"><span>3</span>Текст урока</h2><p class="muted">Нажмите на любое слово — перевод, форма и звук. ▶ — прослушать фразу, «перевод» — увидеть перевод фразы.</p>
         ${textHtml(L.text)}
         ${typeof rmHtml === 'function' ? rmHtml(L) : ''}
@@ -158,6 +172,7 @@ const PAGES = {
       <section class="acc">${sec.map(([key, name, de], n) => { const v = key === 'test' ? st.test : key === 'tasks' ? (L.tasks.map((t, i) => taskScore(id, i)).filter(x => x != null).length ? Math.round(L.tasks.reduce((a, t, i) => a + (taskScore(id, i) || 0), 0) / L.tasks.length) : null) : st.sections[key]; return `<div class="acc-item" data-mount="${key}" data-lesson="${id}">
         <div class="acc-head" data-acc><span class="num">${pad2(n + 1)}</span><span class="zh">${de}</span><h3>${name}</h3><span class="score">${key === 'cards' ? '' : pctLabel(v)}</span><span class="pm"></span></div>
         <div class="acc-body"><div class="mount"></div></div></div>`; }).join('')}</section>
+      ${ckptOf(id) ? `<section class="ckpt-box"><h4 class="label">Контрольная точка</h4>${ckptCard(ckptOf(id))}</section>` : ''}
       <nav class="row" style="justify-content:space-between">${k > 0 ? `<a class="more" href="#/lesson/${order[k - 1]}">← Урок ${lessonNo(order[k - 1])}</a>` : '<span></span>'}<a class="more" href="#/level/${levelOf(id).id}">Все уроки ${levelOf(id).id}</a>${k < order.length - 1 ? `<a class="more" href="#/lesson/${order[k + 1]}">Урок ${lessonNo(order[k + 1])}</a>` : ''}</nav></div>`;
   },
   grammar(id) {

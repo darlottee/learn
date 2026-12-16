@@ -133,4 +133,11 @@ GRAMMAR.push(
     ex: [['Die Sicherheit der Daten ist wichtig.', 'Безопасность данных важна.'], ['Beim Autofahren telefoniert man nicht.', 'За рулём по телефону не разговаривают.']],
     wrong: [['der Freiheit', 'die Freiheit', '-heit — всегда die.']],
     drill: [{ q: 'Das kann man waschen. Es ist ___ .', o: ['waschbar', 'waschlich', 'waschig'], a: 0, why: '«можно сделать» → -bar.' }] },
+  { id: 'indem', level: 'B1', in: 'b1-14', title: 'Как? indem, ohne … zu, ohne dass', struct: 'Man spart Energie, indem man Geräte ausschaltet. · Er geht, ohne zu fragen.',
+    what: '{indem} отвечает на вопрос «каким образом?»: {Ich lerne Wörter, indem ich Karten schreibe} — глагол в конце. {ohne … zu} — действие, которого **не** было: {Sie geht, ohne die Tür zu schließen}. Если подлежащие разные — {ohne dass}: {Er geht, ohne dass ich es merke}.',
+    why: 'В русском это деепричастие: «выключая приборы», «не спрашивая». В немецком деепричастий нет — их заменяют {indem} и {ohne … zu}.',
+    table: [['Союз', 'Значение', 'Пример'], ['{indem}', 'способ («тем, что…»)', '{…, indem man Geräte ausschaltet.}'], ['{ohne … zu}', 'не сделав (тот же субъект)', '{…, ohne die Bedingungen zu lesen.}'], ['{ohne dass}', 'не сделав (другой субъект)', '{…, ohne dass es jemand merkt.}']],
+    ex: [['Man spart Energie, indem man Geräte ganz ausschaltet.', 'Энергию экономят, полностью выключая приборы.'], ['Viele laden Apps herunter, ohne die Bedingungen zu lesen.', 'Многие скачивают приложения, не читая условий.']],
+    wrong: [['indem man schaltet Geräte aus', 'indem man Geräte ausschaltet', 'indem — придаточное: глагол в конце, приставка не отделяется.']],
+    drill: [{ q: 'Ich lerne Wörter, ___ ich Karten schreibe.', o: ['indem', 'ohne', 'damit'], a: 0, why: 'Способ → indem.' }, { q: 'Er ist gegangen, ohne ein Wort ___ .', o: ['zu sagen', 'sagen', 'gesagt'], a: 0, why: 'ohne … zu + инфинитив.' }] },
 );

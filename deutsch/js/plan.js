@@ -83,7 +83,7 @@ function checkScope(scope) {
   if (scope === 'all') return { ids: lessonOrder(), title: 'Весь курс', sub: 'По одному-два задания из каждого урока.' };
   let m = scope.match(/^level-(\w+)$/); if (m) { const lv = LEVELS.find(l => l.id === m[1]); return lv ? { ids: lv.lessons, title: `${lv.id} · ${lv.name}`, sub: 'Все уроки уровня.' } : null; }
   m = scope.match(/^topic-(\w+)$/); if (m) { const T = themeOf(m[1]); return T ? { ids: themeLessons(T), title: `Тема «${T.name}»`, sub: T.ru } : null; }
-  m = scope.match(/^lessons-([\w,-]+)$/); if (m) { const ids = m[1].split(',').filter(id => LESSONS[id]); return ids.length ? { ids, title: ids.length === 1 ? `Урок ${lessonNo(ids[0])}` : 'Выбранные уроки', sub: '' } : null; }
+  m = scope.match(/^lessons-([\w,-]+)$/); if (m) { const ids = m[1].split(',').filter(id => LESSONS[id]); return ids.length ? { ids, title: ids.length === 1 ? `Урок ${lessonNo(ids[0])}` : `Повторение: уроки ${lessonNo(ids[0])}–${lessonNo(ids[ids.length - 1])}`, sub: ids.length > 1 ? 'Контрольная точка: слова, грамматика, чтение, слушание и письмо из этих уроков.' : '' } : null; }
   return null;
 }
 

@@ -3,7 +3,7 @@
    ===================================================================== */
 GRAMMAR.push(
   /* ---------------- B2 ---------------- */
-  { id: 'passiv-perfekt', level: 'B2', in: 'b2-1', title: 'Пассив во всех временах и с модальными', struct: 'ist … worden · war … worden · hat … werden müssen · soll … worden sein',
+  { id: 'passiv-perfekt', level: 'B1', in: 'b1-13', title: 'Пассив во всех временах и с модальными', struct: 'ist … worden · war … worden · hat … werden müssen · soll … worden sein',
     what: 'Perfekt пассива: {ist + P II + worden} (не «geworden»!). Plusquamperfekt: {war … worden}. Модальный в прошлом: {musste … werden}. В придаточном: {…, dass das Gesetz geändert worden ist}.',
     why: '{worden} — особая форма {werden} именно для пассива. Она показывает, что процесс завершён. Встречается во всех новостях и отчётах.',
     table: [['Время', 'Форма'], ['Präsens', '{Die Daten werden gespeichert.}'], ['Präteritum', '{Die Daten wurden gespeichert.}'], ['Perfekt', '{Die Daten sind gespeichert worden.}'], ['Plusquamperfekt', '{Die Daten waren gespeichert worden.}'], ['Modal Präsens', '{Die Daten müssen gespeichert werden.}'], ['Modal Präteritum', '{Die Daten mussten gespeichert werden.}']],
@@ -37,7 +37,7 @@ GRAMMAR.push(
     ex: [['Die Aufgabe ist bis Montag zu erledigen.', 'Задание нужно выполнить до понедельника.'], ['Der Fehler lässt sich leicht beheben.', 'Ошибку легко исправить.'], ['Diese Energie ist erneuerbar.', 'Эта энергия возобновляема.']],
     wrong: [['Das lässt sich zu machen.', 'Das lässt sich machen.', 'После lassen — без zu.']],
     drill: [{ q: 'Das Formular muss ausgefüllt werden. = Das Formular ist ___ .', o: ['auszufüllen', 'ausfüllbar zu', 'zu ausfüllen'], a: 0, why: 'sein + zu; zu внутри отделяемого.' }, { q: 'Das kann man nicht erklären. = Das ist ___ .', o: ['unerklärlich', 'unerklärbar zu', 'nicht zu erklärt'], a: 0, why: '«нельзя объяснить» → unerklärlich.' }] },
-  { id: 'konj2-verg', level: 'B2', in: 'b2-5', title: 'Konjunktiv II в прошлом', struct: 'hätte/wäre + Partizip II: Wenn ich das gewusst hätte, wäre ich gekommen.',
+  { id: 'konj2-verg', level: 'B1', in: 'b1-4', title: 'Konjunktiv II в прошлом', struct: 'hätte/wäre + Partizip II: Wenn ich das gewusst hätte, wäre ich gekommen.',
     what: 'Нереальное в прошлом (сожаление, упрёк, альтернатива): {hätte / wäre + P II}. С модальным: {hätte … machen müssen/können/sollen} — двойной инфинитив в конце.',
     why: 'Нужно для рассуждений «что было бы, если…» — типичное задание TestDaF Sprechen (гипотеза) и Schreiben (аргумент).',
     ex: [['Wenn ich früher angefangen hätte, hätte ich die Prüfung bestanden.', 'Если бы я начал раньше, я бы сдал экзамен.'], ['Du hättest mich anrufen sollen.', 'Тебе следовало мне позвонить.'], ['Ohne deine Hilfe wäre ich nicht so weit gekommen.', 'Без твоей помощи я бы так далеко не продвинулся.']],
@@ -139,7 +139,7 @@ GRAMMAR.push(
     ex: [['Es handelt sich um eine neue Methode.', 'Речь идёт о новом методе.'], ['Es wurde lange diskutiert.', 'Долго обсуждали.']],
     wrong: [['Es kam viele Gäste.', 'Es kamen viele Gäste.', 'Глагол согласуется с Gäste.']],
     drill: [{ q: 'Es ___ heute viele Studierende in der Vorlesung.', o: ['sind', 'ist', 'wird'], a: 0, why: 'Подлежащее — Studierende (мн.ч.).' }] },
-  { id: 'zustandspassiv', level: 'C1', in: 'c1-8', title: 'Пассив состояния и безличный пассив', struct: 'Die Tür ist geschlossen. (состояние) ≠ Die Tür wird geschlossen. (процесс) · Hier wird nicht geraucht.',
+  { id: 'zustandspassiv', level: 'B2', in: 'b2-1', title: 'Пассив состояния и безличный пассив', struct: 'Die Tür ist geschlossen. (состояние) ≠ Die Tür wird geschlossen. (процесс) · Hier wird nicht geraucht.',
     what: '{sein + P II} — результат, состояние: {Das Fenster ist geöffnet}. {werden + P II} — процесс. Безличный пассив без подлежащего описывает деятельность как таковую: {Am Samstag wird gearbeitet}.',
     why: 'В медицинских, правовых и технических текстах разница принципиальна: «пациент прооперирован» (состояние) и «пациента оперируют» (процесс).',
     ex: [['Der Patient ist bereits operiert.', 'Пациент уже прооперирован.'], ['In der Klinik wird rund um die Uhr gearbeitet.', 'В клинике работают круглосуточно.']],

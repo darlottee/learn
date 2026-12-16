@@ -1713,6 +1713,25 @@ Lindenstraße;Линденштрассе;N
 LH;Lufthansa (код рейса);N
 Mo;пн (понедельник);N
 fürs;= für das;;
+anfahren;наезжать, задевать (машиной);v;fahre an fährt an fahren an fuhr an angefahren anfahren
+Anhang;приложение (к письму);m;anhänge
+Arbeitsvertrag;трудовой договор;m;arbeitsverträge
+befristet;срочный, ограниченный по времени;;A
+ehrenamtlich;на общественных началах, волонтёрски;;A
+Kündigungsfrist;срок уведомления об увольнении;f;kündigungsfristen
+Personalchef;начальник отдела кадров;m;personalchefin personalchefs
+Probezeit;испытательный срок;f;
+Bericht;отчёт, протокол;m;berichte berichts berichtes
+Hauptstraße;Хауптштрассе;N
+Parkweg;Парквег;N
+ausschalten;+;;ausschaltet ausschalte schalte aus schaltet aus schalten aus schaltete aus ausgeschaltet ausschalten auszuschalten
+wissen;+;;wüsste wüsstest wüssten
+müssen;+;;müssten müsstest
+Bewerbungsfrist;срок подачи заявлений;f;bewerbungsfristen
+kinderreich;многодетный, с множеством детей;;A
+Stadtteil;район города;m;stadtteile
+Rückenproblem;проблема со спиной;n;rückenprobleme
+umweltfreundlich;экологичный;;A
 darum;поэтому;;
 daher;поэтому, оттуда;;
 deswegen;поэтому;;

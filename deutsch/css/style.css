@@ -335,3 +335,10 @@ textarea.field { border: 1px solid var(--line); padding: 12px; font-size: 13px; 
 .rm .tag { font-size: 11px; color: var(--mut); border: 1px solid var(--line); padding: 1px 6px; margin-left: 6px; }
 @media (max-width: 700px) { .frow { grid-template-columns: 1fr; } }
 .stdbox { border: 1px solid var(--line); padding: 14px 18px; margin: 10px 0 22px; } .stdbox details { border-top: 1px solid var(--line); padding: 8px 0; } .stdbox summary { cursor: pointer; }
+.gnote.g-rep{opacity:.85;border-left-style:dashed}
+.ckpt { display: flex; flex-direction: column; gap: 6px; justify-content: center; padding: 22px; border: 2px dashed var(--red, #e30613); text-decoration: none; color: inherit; min-height: 160px; position: relative; }
+.ckpt small { text-transform: uppercase; letter-spacing: .08em; font-size: 11px; color: var(--red, #e30613); }
+.ckpt b { font-size: 20px; } .ckpt span { color: #666; font-size: 14px; }
+.ckpt.fin { background: var(--red, #e30613); border-style: solid; color: #fff; } .ckpt.fin small, .ckpt.fin span { color: #fff; }
+.ckpt .vtag { position: absolute; top: 14px; right: 14px; }
+.ckpt-box { margin: 30px 0; } .ckpt-box .ckpt { max-width: 560px; }

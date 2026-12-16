@@ -450,30 +450,30 @@ _T('b1-14', {
 });
 
 /* --- дополнительные Redemittel B1: чувства, контакты, службы, недостающие структуры DTZ 8.4 --- */
-LESSONS['b1-1'].rm.push(
+_RMP('b1-1', 
   { de: 'Ich wohne noch in derselben Stadt, in der ich geboren bin.', ru: 'Я живу всё в том же городе, где родилась.', f: 'derselbe' },
   { de: 'Ich bin nach Deutschland gekommen, weil mein Mann hier eine Stelle gefunden hat. Darum lerne ich Deutsch.', ru: 'Я приехала в Германию, потому что муж нашёл здесь работу. Поэтому я учу немецкий.', f: 'причины миграции (darum)' },
 );
-LESSONS['b1-2'].rm.push(
+_RMP('b1-2', 
   { de: 'Herzlichen Glückwunsch zur Hochzeit! Ich freue mich sehr für euch.', ru: 'Поздравляю со свадьбой! Я очень за вас рада.', f: 'поздравить, радость' },
   { de: 'Das tut mir wirklich leid. Wenn ich dir helfen kann, sag es mir.', ru: 'Мне очень жаль. Если могу помочь — скажи.', f: 'сочувствие' },
   { de: 'Es ärgert mich, dass er nie pünktlich ist.', ru: 'Меня злит, что он никогда не приходит вовремя.', f: 'раздражение' },
   { de: 'Entschuldige bitte, das war nicht so gemeint.', ru: 'Извини, пожалуйста, я не это имела в виду.', f: 'извиниться' },
 );
-LESSONS['b1-3'].rm.push(
+_RMP('b1-3', 
   { de: 'Ich war ein paar Monate arbeitslos, deswegen habe ich eine Weiterbildung gemacht.', ru: 'Я несколько месяцев была без работы, поэтому прошла повышение квалификации.', f: 'ein paar, -los, deswegen' },
   { de: 'Jeder Mitarbeiter bekommt einen eigenen Schlüssel.', ru: 'Каждый сотрудник получает свой ключ.', f: 'jeder' },
 );
-LESSONS['b1-4'].rm.push(
+_RMP('b1-4', 
   { de: 'Zu viel Zucker ist ungesund, daher trinke ich lieber Wasser.', ru: 'Слишком много сахара вредно, поэтому я лучше пью воду.', f: 'un-, daher' },
 );
-LESSONS['b1-5'].rm.push(
+_RMP('b1-5', 
   { de: 'Anstatt den Müll in den Keller zu stellen, bring ihn bitte hinaus.', ru: 'Вместо того чтобы ставить мусор в подвал, вынеси его, пожалуйста, на улицу.', f: 'anstatt … zu, hinaus' },
 );
-LESSONS['b1-7'].rm.push(
+_RMP('b1-7', 
   { de: 'Das Hotel liegt außerhalb der Stadt, ist aber mit dem Bus gut erreichbar.', ru: 'Отель находится за городом, но до него легко добраться на автобусе.', f: 'außerhalb + Gen.' },
 );
-LESSONS['b1-11'].rm.push(
+_RMP('b1-11', 
   { de: 'Ich möchte meinen Aufenthaltstitel verlängern. Welche Unterlagen brauche ich?', ru: 'Я хочу продлить вид на жительство. Какие документы мне нужны?', f: 'в ведомстве' },
   { de: 'Ich möchte einen Diebstahl bei der Polizei anzeigen.', ru: 'Я хочу заявить в полицию о краже.', f: 'в полиции' },
 );
@@ -492,3 +492,67 @@ LESSONS['b1-11'].tasks.push(
       { q: 'Карту выдают сразу.', o: ['Richtig', 'Falsch'], a: 1, why: '«wird … in etwa einer Woche zugeschickt» — пассив.' },
     ] },
 );
+
+/* --- дополнение по программе VHS-Lernportal B1 (Themen und Grammatik) --- */
+LESSONS['b1-4'].grammar.push('konj2-verg');
+LESSONS['b1-4'].text.push(
+  { t: 'Wenn ich früher Sport gemacht hätte, hätte ich jetzt keine Rückenprobleme.', ru: 'Если бы я раньше занималась спортом, сейчас у меня не было бы проблем со спиной.' },
+  { t: 'Hätte ich doch mehr geschlafen!', ru: 'Ах, если бы я больше спала!' },
+);
+LESSONS['b1-4'].gap.push(
+  { q: 'Wenn ich das gewusst ___ , wäre ich früher zum Arzt gegangen.', o: ['hätte', 'habe', 'wäre'], a: 0, g: 'konj2-verg', why: 'Нереальное прошлое: hätte + gewusst.' },
+  { q: '___ ich doch mehr geschlafen!', o: ['Hätte', 'Wäre', 'Habe'], a: 0, g: 'konj2-verg', why: 'Сожаление без wenn: глагол на первом месте, schlafen → hätte.' },
+);
+_RMP('b1-4', 
+  { de: 'Ich wüsste gern, wie lange die Therapie dauert. Sie müssten mehr trinken.', ru: 'Я бы хотела знать, сколько длится лечение. Вам стоило бы больше пить.', f: 'Konjunktiv II: wüsste, müsste' },
+);
+LESSONS['b1-13'].grammar = ['passiv-perfekt', 'relativ', 'zu-inf'];
+LESSONS['b1-13'].text.push({ t: 'Die Bewerbungsfrist ist letztes Jahr um zwei Wochen verlängert worden.', ru: 'В прошлом году срок подачи продлили на две недели.' });
+LESSONS['b1-13'].gap.push(
+  { q: 'Die Frist ist letztes Jahr verlängert ___ .', o: ['worden', 'geworden', 'werden'], a: 0, g: 'passiv-perfekt', why: 'Perfekt пассива: ist + Partizip II + worden.' },
+  { q: 'Die Unterlagen müssen bis Juli geschickt ___ .', o: ['werden', 'worden', 'wird'], a: 0, g: 'passiv-perfekt', why: 'Модальный + Partizip II + werden.' },
+);
+LESSONS['b1-14'].grammar.unshift('indem');
+LESSONS['b1-14'].text.push(
+  { t: 'Man spart Energie, indem man Geräte ganz ausschaltet.', ru: 'Энергию экономят, полностью выключая приборы.' },
+  { t: 'Viele laden Apps herunter, ohne die Bedingungen zu lesen.', ru: 'Многие скачивают приложения, не читая условий.' },
+);
+LESSONS['b1-14'].gap.push(
+  { q: 'Man spart Energie, ___ man Geräte ganz ausschaltet.', o: ['indem', 'damit', 'ohne'], a: 0, g: 'indem', why: 'Способ → indem, глагол в конце.' },
+  { q: 'Viele laden Apps herunter, ohne die Bedingungen ___ .', o: ['zu lesen', 'lesen', 'gelesen'], a: 0, g: 'indem', why: 'ohne … zu + инфинитив.' },
+);
+_RMP('b1-7', { de: 'Falls der Zug Verspätung hat, rufe ich dich an.', ru: 'Если поезд опоздает, я тебе позвоню.', f: 'условие: falls' });
+_RMP('b1-12', { de: 'Das Konzert war ziemlich laut, aber ganz besonders schön.', ru: 'Концерт был довольно громким, но совершенно особенно красивым.', f: 'Gradpartikeln: ziemlich, ganz, besonders' });
+_RMP('b1-3', { de: 'Sie ist sehr erfolgreich und arbeitet in einem kinderreichen Stadtteil.', ru: 'Она очень успешна и работает в районе, где много детей.', f: 'Wortbildung: -reich' });
+_RMP('b1-10', { de: 'Der Bus ist umweltfreundlich, und für Kinder ist die Fahrt kostenlos.', ru: 'Автобус экологичен, а для детей проезд бесплатный.', f: 'Wortbildung: Nomen + Adjektiv' });
+_RMP('b1-1', { de: 'Zwar war das Leben auf dem Land einfach, aber wir waren glücklich.', ru: 'Жизнь в деревне, правда, была простой, но мы были счастливы.', f: 'zwar … aber' });
+LESSONS['b1-3'].tasks.push(
+  { k: 'hoeren', title: 'Ein Vorstellungsgespräch', ts: 'Prüfung Hören, Teil 3 (Gespräch) / DTZ: Arbeit',
+    task: 'Прослушайте фрагмент собеседования. Правильно или неправильно?',
+    text: [
+      { t: 'Personalchefin: Erzählen Sie doch kurz, warum Sie sich bei uns beworben haben.', ru: 'Начальница отдела кадров: Расскажите коротко, почему вы подали заявку к нам.' },
+      { t: 'Bewerber: Ich habe fünf Jahre als Koch gearbeitet und möchte jetzt in einer größeren Küche Verantwortung übernehmen.', ru: 'Кандидат: Я пять лет работал поваром и теперь хочу взять на себя ответственность на большой кухне.' },
+      { t: 'Personalchefin: Der Arbeitsvertrag ist zunächst auf ein Jahr befristet. Die Probezeit dauert sechs Monate.', ru: 'Начальница: Трудовой договор сначала заключается на год. Испытательный срок — шесть месяцев.' },
+      { t: 'Bewerber: Und wie lange ist die Kündigungsfrist? — Während der Probezeit zwei Wochen, danach vier Wochen.', ru: 'Кандидат: А какой срок уведомления об увольнении? — Во время испытательного срока две недели, потом четыре.' },
+    ],
+    q: [
+      { q: 'Кандидат уже работал поваром.', o: ['Richtig', 'Falsch'], a: 0, why: '«fünf Jahre als Koch gearbeitet».' },
+      { q: 'Договор бессрочный.', o: ['Richtig', 'Falsch'], a: 1, why: '«zunächst auf ein Jahr befristet».' },
+      { q: 'Во время испытательного срока срок уведомления — четыре недели.', o: ['Richtig', 'Falsch'], a: 1, why: '«Während der Probezeit zwei Wochen».' },
+    ] },
+);
+LESSONS['b1-7'].tasks.push(
+  { k: 'schreiben', title: 'Schadensmeldung an die Versicherung', ts: 'DTZ Schreiben / Goethe Schreiben, Teil 3 (formell)', words: 80,
+    task: 'Вы попали в небольшую аварию на велосипеде: машина задела ваш велосипед. Напишите в свою страховую компанию (около 80 слов).',
+    points: ['когда и где это случилось', 'что произошло', 'какой ущерб', 'что вы прикладываете'],
+    model: [
+      { t: 'Sehr geehrte Damen und Herren,', ru: 'Уважаемые дамы и господа,' },
+      { t: 'ich möchte einen Unfall melden. Am 3. Mai gegen 8 Uhr wurde ich an der Kreuzung Hauptstraße/Parkweg von einem Auto angefahren.', ru: 'я хочу сообщить об аварии. 3 мая около 8 часов на перекрёстке Хауптштрассе/Парквег меня задела машина.' },
+      { t: 'Der Fahrer hatte mich beim Abbiegen nicht gesehen. Zum Glück wurde ich nicht verletzt, aber mein Fahrrad ist kaputt.', ru: 'Водитель не заметил меня при повороте. К счастью, я не пострадал, но велосипед сломан.' },
+      { t: 'Die Polizei hat den Unfall aufgenommen. Eine Kopie des Berichts und Fotos vom Schaden schicke ich Ihnen im Anhang.', ru: 'Полиция составила протокол. Копию протокола и фото ущерба прикладываю.' },
+      { t: 'Mit freundlichen Grüßen, Daria Petrova', ru: 'С уважением, Дарья Петрова' },
+    ], why: 'Сообщение об ущербе: факты по порядку (когда, где, что), пассив Präteritum (wurde angefahren), Plusquamperfekt для предыстории, приложения.' },
+);
+_RMP('b1-12', { de: 'Ich arbeite ehrenamtlich im Sportverein und trainiere die Kinder.', ru: 'Я волонтёр в спортивном клубе и тренирую детей.', f: 'Ehrenamt' });
+_RMP('b1-4', { de: 'Eine gesunde Ernährung mit viel Gemüse ist wichtiger als jede Diät.', ru: 'Здоровое питание с большим количеством овощей важнее любой диеты.', f: 'Ernährung' });
+_RMP('b1-11', { de: 'Ich möchte mein Konto kündigen. Bis wann muss ich das schriftlich machen?', ru: 'Я хочу закрыть счёт. До какого срока нужно сделать это письменно?', f: 'Kündigung' });

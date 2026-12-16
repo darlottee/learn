@@ -649,3 +649,10 @@ verzeihen;прощать;v;verzeihe verzeihst verzeiht verzieh verziehen
 wozu;зачем;;
 zusammenkommen;собираться вместе;v;komme kommst kommt zusammenkommen zusammengekommen zusammenkommt
 `);
+
+VOC(`
+AOK;AOK (больничная касса);N
+Kita;детский сад;f;kitas
+Bankkarte;банковская карта;f;bankkarten
+Online-Banking;онлайн-банк;n;
+`);
