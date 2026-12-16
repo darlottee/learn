@@ -612,6 +612,180 @@ b2v41|th|Störung der Arbeitsabläufe: Störungen melden, Betriebsanleitung, um 
 b2v42|th|Arbeitsschutz und Sicherheit: Unfälle, Unfallbericht|охрана труда, отчёт о несчастном случае|task:b2-13.4
 `);
 
+/* ===== C1 ===== */
+STDL('C1', 'Goethe-Zertifikat C1 — Prüfungsziele, Testbeschreibung (Kann-Beschreibungen, Textsorten); TestDaF (TDN 4–5)', `
+# --- Grammatik (Goethe C1 / Profile deutsch C1) ---
+c1g1|gr|Wissenschaftssprache: unpersönliche Konstruktionen, Hedging|научный стиль: безличность, осторожность|g:wiss-stil
+c1g2|gr|komplexe Attribute, Gerundiv (zu + Partizip I)|сложные определения, Gerundiv|g:erw-partizip
+c1g3|gr|Vergleichskonstruktionen, absoluter Komparativ|сравнения, абсолютный компаратив|g:vergleiche
+c1g4|gr|Argumentationskonnektoren|связки аргументации|g:argument
+c1g5|gr|präzisierende Verbindungsadverbien|уточняющие связки|g:verbindungsadv
+c1g6|gr|Textgliederungssignale|сигналы структуры|g:gliederung
+c1g7|gr|subjektiver Gebrauch der Modalverben (sollen/wollen; Vermutung über Vergangenes)|субъективные модальные глаголы|g:modal-subj
+c1g8|gr|Redewiedergabe ohne Konjunktiv; Verben des Sagens|передача чужой речи|g:redewiedergabe
+c1g9|gr|indirekte Rede: Fragen und Aufforderungen|косвенная речь: вопросы и просьбы|g:indirekt-c1
+c1g10|gr|Funktionsverbgefüge und Aktionsarten|функциональные глагольные сочетания|g:fvg
+c1g11|gr|Alternativen zu Modalverben|альтернативы модальным глаголам|g:modal-alt
+c1g12|gr|uneingeleitete Konditionalsätze|условие без wenn|g:uneingeleitet
+c1g13|gr|zweiteilige konzessive und restriktive Konnektoren|двойные связки уступки и ограничения|g:konn-c1
+c1g14|gr|Passivvarianten: bekommen-Passiv, Gerundiv, Passivwahl im Text|варианты пассива|g:passiv-c1
+c1g15|gr|irreale Folgesätze: zu …, als dass|нереальное следствие|g:irreal-folge
+c1g16|gr|gehobene Präpositionen mit Dativ und Genitiv|книжные предлоги|g:praep-c1
+c1g17|gr|Adjektive und Partizipien mit Präpositionen|прилагательные с предлогами|g:adj-praep
+c1g18|gr|Textkohärenz: Verweismittel|связность: отсылки|g:kohaerenz
+c1g19|gr|Verbpräfixe und ihre Bedeutung|приставки глаголов|g:vorsilben
+c1g20|gr|Graduierung, Adjektivsuffixe|степень и суффиксы прилагательных|g:graduierung
+c1g21|gr|Adjektivdeklination nach Artikelwörtern (sämtliche, etliche, mehrere)|окончания после артиклевых слов|g:artikelwoerter
+c1g22|gr|Verben mit Genitiv und mit zwei Akkusativen|глаголы с Genitiv и двумя Akk|g:genitiv-verben
+c1g23|gr|Ersatzinfinitiv|Ersatzinfinitiv|g:ersatzinf
+c1g24|gr|Partizipialsätze|причастные обороты|g:partizipialsatz
+c1g25|gr|Variationen der Satzstellung, Apposition|порядок слов, приложения|g:satzstellung
+c1g26|gr|Umformung: Konnektor – Adverb – Präposition|союз — наречие — предлог|g:umformung
+c1g27|gr|Nomensuffixe und Genus|суффиксы существительных|g:nachsilben
+# --- Sprachhandlungen ---
+c1s1|sh|wissenschaftlich formulieren, vorsichtig behaupten|формулировать научно и осторожно|c1-1:"Es ist davon auszugehen, dass", c1-1:"Die Befunde legen nahe, dass"
+c1s2|sh|Daten präzise vergleichen und Entwicklungen erklären|точно сравнивать данные|c1-2:"Auffällig ist, dass sich der Anteil", c1-2:"Diese Entwicklung lässt sich vermutlich darauf zurückführen"
+c1s3|sh|eine These aufstellen, Gegenargumente entkräften|выдвигать тезис, опровергать|c1-3:"Zunächst ist festzuhalten, dass", c1-3:"Dem ist entgegenzuhalten, dass"
+c1s4|sh|präzisieren, korrigieren, veranschaulichen|уточнять, исправлять, иллюстрировать|c1-3:"Dies lässt sich am Beispiel", c1-3:"vielmehr eines für"
+c1s5|sh|sich von fremden Behauptungen distanzieren|дистанцироваться от чужих утверждений|c1-4:"Der Studie soll ein methodischer Fehler zugrunde liegen.", c1-4:"Die Autorin will die Daten selbst erhoben haben."
+c1s6|sh|Aussagen, Fragen und Forderungen anderer wiedergeben|передавать слова, вопросы, требования|c1-5:"Auf die Frage, ob", c1-5:"Er forderte, man möge"
+c1s7|sh|verhandeln, Forderungen begründen, Kompromisse schließen|вести переговоры|c1-6:"halte ich ein Gehalt von", task:c1-6.1, task:c1-9.1
+c1s8|sh|Register wechseln (informell → formell)|менять регистр|task:c1-6.0
+c1s9|sh|Bedingungen und Einschränkungen formulieren|формулировать условия и ограничения|c1-7:"es sei denn, die Politik handelt", c1-7:"Sollte sich nichts ändern"
+c1s10|sh|ethisch abwägen, Stellung beziehen|этически взвешивать|c1-8:"Aus ethischer Sicht ist zu bedenken", c1-8:"Ich halte die Widerspruchslösung für vertretbar"
+c1s11|sh|in Diskussionen Einigung herbeiführen|приходить к согласию|c1-9:"Könnten wir uns darauf einigen"
+c1s12|sh|technische Probleme präzise schildern|описывать технические проблемы|c1-10:"folgende Fehlermeldung", task:c1-10.1
+c1s13|sh|Produkte präsentieren, Kunden beraten|презентовать продукт, консультировать|c1-11:"Darf ich Ihnen kurz unser brandneues Modell vorstellen?", task:c1-11.2
+c1s14|sh|auf Beschwerden eingehen, Entgegenkommen zeigen|реагировать на жалобы|c1-11:"Wir bedauern die Unannehmlichkeiten", c1-11:"Als Zeichen unseres Entgegenkommens"
+c1s15|sh|mit Kritik umgehen, Fehler einräumen|реагировать на критику|c1-12:"Den Fehler hätte ich früher bemerken müssen", task:c1-12.1
+c1s16|sh|ein Kunstwerk beschreiben und deuten|описывать и толковать произведение|c1-13:"Im Vordergrund sieht man", task:c1-13.2
+c1s17|sh|Ursachen, Folgen und Lösungen differenziert darstellen|причины, следствия, решения|c1-14:"Aufgrund der demografischen Entwicklung", c1-14:"Durch die Einführung einer Bürgerversicherung"
+c1s18|sh|einen Vortrag strukturiert halten|структурированный доклад|task:c1-7.0, c1-4:"Ich möchte heute auf drei Aspekte eingehen."
+# --- Themen ---
+c1t1|th|Wissenschaft und Studium|наука и учёба|l:c1-1, l:c1-4
+c1t2|th|Gesellschaft und Demografie|общество и демография|l:c1-2
+c1t3|th|Bildung und Chancengleichheit|образование и равенство|l:c1-7, l:c1-3
+c1t4|th|Medien und Öffentlichkeit|медиа и общественность|l:c1-5
+c1t5|th|Arbeitswelt, Karriere, Arbeitsrecht|мир труда, карьера, трудовое право|l:c1-6, l:c1-12
+c1t6|th|Medizin und Ethik|медицина и этика|l:c1-8
+c1t7|th|Klima, Umwelt, Energie|климат и энергия|l:c1-9
+c1t8|th|Technik, KI, Datenschutz|техника, ИИ, защита данных|l:c1-10
+c1t9|th|Wirtschaft, Handel, Kunden|экономика, торговля, клиенты|l:c1-11
+c1t10|th|Psychologie, Glück, Kunst und Kultur|психология, счастье, искусство|l:c1-13
+c1t11|th|Sozialstaat und Zukunft der Arbeit|социальное государство|l:c1-14
+# --- Kann-Beschreibungen Lesen ---
+c1k1|kl|komplexe Sachtexte global und im Detail verstehen (Zusammenfassung)|понимать сложные тексты|task:c1-1.0, task:c1-9.0
+c1k2|kl|Standpunkte in mehreren Texten erkennen und vergleichen|сравнивать позиции в нескольких текстах|task:c1-5.0, task:c1-13.0
+c1k3|kl|Textzusammenhänge rekonstruieren (Lückentext)|восстанавливать связи текста|task:c1-3.1, task:c1-10.0
+c1k4|kl|Fach- und Verwaltungstexte, Verträge, Protokolle verstehen|служебные и правовые тексты|task:c1-7.1, task:c1-12.0, task:c1-14.2, task:c1-6.2
+# --- Hören ---
+c1k5|kh|Vorlesungen folgen und Notizen machen|понимать лекцию, конспектировать|task:c1-1.1
+c1k6|kh|Radiointerviews und Diskussionen: Hauptaussagen und Haltungen|интервью и дискуссии|task:c1-4.0, task:c1-8.0
+c1k7|kh|berufliche Gespräche (Messe, Support, Beratung) im Detail verstehen|служебные разговоры|task:c1-11.0, task:c1-10.1, task:c1-14.0
+c1k8|kh|Führungen und Präsentationen folgen|экскурсии и презентации|task:c1-13.1
+# --- Schreiben ---
+c1k9|ks|zu einem Thema argumentativ Stellung nehmen (ca. 200 Wörter)|аргументированный текст|task:c1-3.0, task:c1-8.1, task:c1-14.1, task:c1-10.2
+c1k10|ks|Grafiken präzise beschreiben und deuten (TestDaF)|описание графика|task:c1-2.0
+c1k11|ks|Texte vom informellen ins formelle Register übertragen|смена регистра|task:c1-6.0
+c1k12|ks|formelle Schreiben: Beschwerdeantwort, Kündigung|деловые письма|task:c1-11.1, task:c1-12.2
+c1k13|ks|Berichte mit Redewiedergabe verfassen|отчёт с косвенной речью|task:c1-5.1
+# --- Sprechen ---
+c1k14|km|Vortrag halten (Goethe C1 Aufgabe 1)|доклад|task:c1-7.0, task:c1-13.2
+c1k15|km|diskutieren und gemeinsam entscheiden (Aufgabe 2)|дискуссия и решение|task:c1-9.1
+c1k16|km|verhandeln|переговоры|task:c1-6.1
+c1k17|km|Stellung nehmen, Grafik mündlich (TestDaF)|позиция, график устно|task:c1-4.1, task:c1-2.1
+c1k18|km|berufliche Gespräche: Kritikgespräch, Präsentation|служебные разговоры|task:c1-12.1, task:c1-11.2
+# --- Textsorten ---
+c1x1|tl|wissenschaftliche und populärwissenschaftliche Texte|научные тексты|task:c1-1.0, l:c1-1
+c1x2|tl|Kommentare, Stellungnahmen, Meinungstexte|комментарии и мнения|task:c1-5.0, task:c1-13.0
+c1x3|tl|Gesetzes- und Informationstexte|правовые и информационные тексты|task:c1-7.1
+c1x4|tl|Stellenanzeigen, Arbeitszeugnisse, Protokolle|вакансии, характеристики, протоколы|task:c1-6.2, task:c1-12.0, task:c1-14.2
+c1x5|tt|Vorlesung|лекция|task:c1-1.1
+c1x6|tt|Radiointerview, Radiodiskussion|интервью, радиодискуссия|task:c1-4.0, task:c1-8.0
+c1x7|tt|Kunden-, Beratungs- und Servicegespräche|разговоры с клиентами|task:c1-11.0, task:c1-10.1, task:c1-14.0
+c1x8|tt|Führung|экскурсия|task:c1-13.1
+c1x9|ts|Erörterung / argumentativer Text|аргументированный текст|task:c1-3.0, task:c1-14.1
+c1x10|ts|Grafikbeschreibung|описание графика|task:c1-2.0
+c1x11|ts|formelle Briefe und E-Mails|деловые письма|task:c1-6.0, task:c1-11.1, task:c1-12.2
+c1x12|ts|Bericht, Forumsbeitrag|отчёт, сообщение на форуме|task:c1-5.1, task:c1-10.2
+`);
+
+STDX('C1', 'Hueber «Sicher! C1» — Grammatikübersicht', `
+c1h1|gr|Subjektive Bedeutung der Modalverben|субъективные модальные глаголы|g:modal-subj
+c1h2|gr|Vorsilben miss-, zer-, ent-, de-|приставки miss-, zer-, ent-, de-|g:vorsilben
+c1h3|gr|Zweiteilige Konnektoren|двойные связки|g:konn-c1
+c1h4|gr|Feste Nomen-Verb-Verbindungen|устойчивые сочетания|g:fvg, g:nvv
+c1h5|gr|Modalverben und ihre Alternativen|альтернативы модальным глаголам|g:modal-alt
+c1h6|gr|Irreale Folgesätze|нереальное следствие|g:irreal-folge
+c1h7|gr|Adjektivendungen nach Artikelwörtern|окончания после артиклевых слов|g:artikelwoerter
+c1h8|gr|Funktionen des Pronomens es|функции es|g:es
+c1h9|gr|Graduierung von Adjektiven|степень прилагательных|g:graduierung
+c1h10|gr|Vorsilben be- und ver-|приставки be-, ver-|g:vorsilben
+c1h11|gr|Indirekte Rede: Fragen und Imperativ|косвенная речь: вопросы и императив|g:indirekt-c1
+c1h12|gr|Redewiedergabe mit nach, laut, zufolge, wie|передача речи с nach, laut, zufolge, wie|g:redewiedergabe
+c1h13|gr|Präpositionen mit Dativ|предлоги с Dativ|g:praep-c1
+c1h14|gr|Nachsilben bei Nomen|суффиксы существительных|g:nachsilben
+c1h15|gr|Verweiswörter|слова-отсылки|g:kohaerenz
+c1h16|gr|Verbalstil – Nominalstil|глагольный и именной стиль|g:umformung, g:nominalisierung
+c1h17|gr|Satzstrukturen: kausal|причинные связи|g:umformung
+c1h18|gr|Wortbildung Adjektive; Nachsilben bei Adjektiven|словообразование прилагательных|g:graduierung
+c1h19|gr|Rund um das Passiv|всё о пассиве|g:passiv-c1, g:passiversatz
+c1h20|gr|Satzstrukturen: konditional und konzessiv|условие и уступка|g:umformung, g:konn-c1, g:uneingeleitet
+c1h21|gr|Adjektive und Partizipien mit Präpositionen|прилагательные с предлогами|g:adj-praep
+c1h22|gr|Präzisierende Verbindungsadverbien|уточняющие связки|g:verbindungsadv
+c1h23|gr|Variationen der Satzstellung|вариации порядка слов|g:satzstellung
+c1h24|gr|Satzstrukturen: temporal und final|время и цель|g:umformung
+c1h25|gr|Satzstrukturen: konsekutiv und modal|следствие и способ|g:umformung
+c1h26|gr|Vergleiche|сравнения|g:vergleiche
+c1h27|gr|Vorsilben er- und re-|приставки er-, re-|g:vorsilben
+c1h28|gr|Präpositionen mit Genitiv|предлоги с Genitiv|g:praep-c1
+c1h29|gr|Partizipialsätze|причастные обороты|g:partizipialsatz
+c1h30|gr|Vorsilben durch-, über-, um-, unter-|приставки durch-, über-, um-, unter-|g:vorsilben
+c1h31|th|Kunst und Kultur|искусство и культура|task:c1-13.1, task:c1-13.2
+c1h32|th|Glück und Psychologie|счастье и психология|l:c1-13, task:c1-13.0
+`);
+
+STDX('C1', 'DVV «Themen und Grammatik C1» (Beruf)', `
+# --- Grammatik ---
+c1d1|gr|N-Deklination|n-склонение|g:n-dekl
+c1d2|gr|Tempora; Futur I und II für Vermutungen|времена; Futur для предположений|g:plusquam, g:futur2
+c1d3|gr|Verbvalenz; Verben mit Präpositionen|валентность, глаголы с предлогами|g:dat-akk, g:verb-praep, g:genitiv-verben
+c1d4|gr|definite und indefinite Artikelwörter|определённые и неопределённые артиклевые слова|g:artikelwoerter
+c1d5|gr|Modalpartikel|модальные частицы|g:modalpartikel
+c1d6|gr|„sprechende“ Präpositionen, Präpositionen der Referenz|«говорящие» предлоги, предлоги отсылки|g:praep-c1
+c1d7|gr|Konjunktiv II; Konjunktiv I und indirekte Rede|Konjunktiv II и I|g:konj2-verg, g:konj1, g:indirekt-c1
+c1d8|gr|Passiversatzformen|замена пассива|g:passiversatz
+c1d9|gr|Wortbildung Adjektive; Graduierung|словообразование прилагательных, степень|g:graduierung
+c1d10|gr|Nomen-Verb-Verbindungen; Nominalisierung|NVV, номинализация|g:fvg, g:nominalisierung
+c1d11|gr|Präpositionaladverbien|местоименные наречия|g:da-wo, g:kohaerenz
+c1d12|gr|Pronomen „es“|местоимение es|g:es
+c1d13|gr|Zweiteilige Konnektoren; Konjunktionen; Konjunktionaladverbien|двойные связки, союзы, наречия-связки|g:konn-c1, g:umformung, g:verbindungsadv
+c1d14|gr|Subjektive Modalverben|субъективные модальные глаголы|g:modal-subj
+c1d15|gr|Ersatzinfinitive|Ersatzinfinitiv|g:ersatzinf
+c1d16|gr|Adjektive/Partizipien mit Präpositionen|прилагательные с предлогами|g:adj-praep
+c1d17|gr|Absoluter Komparativ|абсолютный компаратив|g:vergleiche
+c1d18|gr|Verben mit Genitiv; Verben mit zwei Akkusativen|глаголы с Genitiv и двумя Akk|g:genitiv-verben
+c1d19|gr|Partizipialkonstruktionen; Attribute|причастные конструкции, определения|g:partizipialsatz, g:erw-partizip
+c1d20|gr|Syntax; Appositionen|синтаксис, приложения|g:satzstellung
+c1d21|gr|Kohärenzstiftende Mittel|средства связности|g:kohaerenz
+# --- Themen (Beruf) ---
+c1d22|th|Berufliche Orientierung, Arbeitssuche, Anerkennung, Beratungsgespräch|профориентация, поиск работы, признание дипломов|l:c1-6, task:b2-1.2, task:b2-13.3
+c1d23|th|Stellenangebote, Arbeitsmodelle, gendergerechte Sprache, Inklusion und Diskriminierung|вакансии, гендерно-нейтральный язык, инклюзия|task:c1-6.2, task:c1-7.1
+c1d24|th|Kontaktanfragen in beruflichen Netzwerken; Existenzgründung|запросы в профессиональных сетях, основание бизнеса|c1-6:"Gern würde ich mich mit Ihnen über", task:b2-8.2
+c1d25|th|Bewerbung, Gehaltsverhandlung, Vorstellungsgespräch|заявление, переговоры о зарплате|task:c1-6.1, l:c1-6
+c1d26|th|Arbeitsantritt: Datenschutz, adressatengerechte Kommunikation, Smalltalk|начало работы: защита данных, адресная коммуникация|task:c1-10.0, task:c1-6.0, task:b2-14.2
+c1d27|th|Arbeitsabläufe und Störungen: Support, Fehlermeldungen, Instruktionen|рабочие процессы и сбои|task:c1-10.1
+c1d28|th|Arbeitsübergabe, Teamgespräch, Tagesordnung und Protokoll|передача дел, планёрка, протокол|task:c1-14.2, task:b2-3.2
+c1d29|th|Konflikte, Mitarbeitergespräch, Umgang mit Fehlern und Kritik|конфликты, критика|task:c1-12.1, task:b2-3.3
+c1d30|th|Produkte und Dienstleistungen: Angebote, Kundenanfragen, Präsentation|продукты и услуги|task:c1-11.0, task:c1-11.2
+c1d31|th|Kommunikation mit Kunden: Beschwerdemanagement, Reklamation|работа с жалобами|task:c1-11.1, task:b2-8.3
+c1d32|th|Messe: Messegespräche, Verkaufsverhandlung, interkulturelle Missverständnisse|ярмарка, переговоры о продаже|task:c1-11.0, l:c1-11
+c1d33|th|Kündigung und Arbeitszeugnis|увольнение и характеристика|task:c1-12.0, task:c1-12.2
+c1d34|th|Berufliche Weiterbildung, Onlineschulung|повышение квалификации, онлайн-тренинг|task:c1-6.0, task:c1-14.2
+c1d35|th|Sozialversicherungssystem: Rente, Elternzeit/Mutterschutz, Gehaltsabrechnung, Steuern|соцстрахование: пенсия, отпуск по уходу за ребёнком, налоги|task:c1-14.0, task:c1-14.1, task:b2-13.2
+c1d36|th|Digitalisierung in der Arbeitswelt|цифровизация труда|l:c1-10, task:c1-14.2
+`);
+
 /* проверка ссылки: закрыт ли пункт реальным материалом */
 function stdLessonText(id) { const L = LESSONS[id]; if (!L) return ''; return [...L.text.map(t => t.t), ...(L.tr || []).map(t => t.de), ...(L.gap || []).map(g => g.q.replace('___', g.o[g.a])), ...(L.rm || []).map(r => r.de), ...(L.tasks || []).flatMap(t => [...(t.model || []), ...(t.text || [])].map(l => l.t))].join(' \n '); }
 function stdResolve(ref) {
