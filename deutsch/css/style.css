@@ -343,6 +343,10 @@ textarea.field { border: 1px solid var(--line); padding: 12px; font-size: 13px; 
 .ckpt b { font-size: 20px; } .ckpt span { color: #666; font-size: 14px; }
 .ckpt.fin { background: var(--red, #e30613); border-style: solid; color: #fff; } .ckpt.fin small, .ckpt.fin span { color: #fff; }
 .ckpt .vtag { position: absolute; top: 14px; right: 14px; }
+/* в ленте уроков — ровно размер превью урока (16:9) */
+.vids .ckpt { aspect-ratio: 16 / 9; align-self: start; min-height: 0; overflow: hidden; padding: 16px 20px; gap: 6px; }
+.vids .ckpt small { font-size: 11px; } .vids .ckpt b { font-size: 18px; line-height: 1.2; } .vids .ckpt span { font-size: 13px; line-height: 1.35; }
+.vids .ckpt .vtag { top: 12px; right: 12px; left: auto; font-size: 12px; padding: 3px 8px; }
 .ckpt-box { margin: 30px 0; } .ckpt-box .ckpt { max-width: 560px; }
 
 /* письмо: шаблон с автопроверкой */
