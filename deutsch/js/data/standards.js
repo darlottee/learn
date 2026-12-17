@@ -142,7 +142,7 @@ a2g3|gr|Präteritum der Modalverben|Претерит модальных глаг
 a2g4|gr|Konjunktiv II: hätte, könnte, würde (höflich)|Сослагательное для вежливости|g:konj2-hoeflich
 a2g5|gr|Imperativ du/ihr/Sie|Повелительное наклонение во всех формах|g:imperativ, a2-4:"Pass auf dich auf"
 a2g6|gr|Modalverben dürfen, sollen|Модальные dürfen, sollen|g:duerfen-sollen
-a2g7|gr|Passiv Präsens (rezeptiv): Das Auto wird repariert|Пассив — понимать|a2-12:"wird gerade repariert", a2-7:"wird gerade von der Straße geholt"
+a2g7|gr|Passiv Präsens (rezeptiv): Das Auto wird repariert|Пассив — понимать|g:passiv-a2, a2-14:"Die Geschenke werden am Abend geöffnet"
 a2g8|gr|werden als Vollverb|werden — становиться|g:werden
 a2g9|gr|Dativ aller Nomen der Wortliste|Дательный падеж|g:dativ, l:a2-2
 a2g10|gr|Genitiv (rezeptiv), Ersatzform mit von|Родительный падеж и замена с von|g:genitiv
@@ -579,7 +579,7 @@ b2v9|gr|finale, kausale, konditionale Präpositionen|предлоги цели, 
 b2v10|gr|Verben mit Präpositionen|глаголы с предлогами|g:verb-praep
 b2v11|gr|Relativsätze|относительные придаточные|g:relativ
 b2v12|gr|Finalsätze|придаточные цели|g:umzu
-b2v13|gr|Kausalsätze|придаточные причины|g:nebensatz, b2-10:"Da ich mich auf eine Prüfung vorbereite"
+b2v13|gr|Kausalsätze|придаточные причины|g:nebensatz, b2-10:"Da ich mich gezielt auf die Goethe-Prüfung vorbereite"
 b2v14|gr|Konditionalsätze|условные придаточные|g:konsekutiv, g:konj2
 b2v15|gr|Konsekutivsätze|придаточные следствия|g:konsekutiv
 b2v16|gr|Konzessiv- und Adversativsätze|уступительные и противительные|g:obwohl, g:konzessiv

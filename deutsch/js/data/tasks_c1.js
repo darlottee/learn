@@ -138,7 +138,7 @@ _T('c1-4', {
         { t: 'Laut der Meldung soll Schokolade das Leben verlängern – das klingt zu schön, um wahr zu sein.', ru: 'Согласно сообщению, шоколад якобы продлевает жизнь — звучит слишком хорошо, чтобы быть правдой.' },
         { t: 'Die Forscher wollen einen Zusammenhang gefunden haben, aber das muss noch kein Beweis für eine Ursache sein.', ru: 'Исследователи утверждают, что нашли связь, но это ещё не доказательство причины.' },
         { t: 'Vermutlich dürften die Teilnehmer, die Schokolade aßen, auch sonst gesünder gelebt haben.', ru: 'Вероятно, участники, которые ели шоколад, и в остальном жили здоровее.' },
-        { t: 'Ich würde dir raten, immer nachzusehen, wer die Studie finanziert hat und wie groß die Stichprobe war.', ru: 'Я бы советовал тебе всегда проверять, кто финансировал исследование и какой была выборка.' },
+        { t: 'Ich würde dir raten, bei solchen Meldungen stets nachzuprüfen, wer die Studie in Auftrag gegeben und finanziert hat und wie groß die Stichprobe war.', ru: 'Я бы посоветовала тебе при таких сообщениях всегда проверять, кто заказал и финансировал исследование и насколько большой была выборка.' },
       ], why: 'Позиция C1: дистанция к источнику (soll / will), критика метода, взвешенный вывод.' },
   ],
 });
@@ -154,10 +154,10 @@ _T('c1-5', {
     { k: 'lesen', title: 'Vier Stellungnahmen zum Social-Media-Verbot', ts: 'Goethe C1 Leseverstehen, Aufgabe 2 (Informationen aus mehreren Texten)',
       task: 'Прочитайте четыре мнения. Кто что утверждает?',
       text: [
-        { t: 'A – Kinderärztin: In meiner Praxis sehe ich immer mehr Jugendliche mit Schlafproblemen. Eine Altersgrenze halte ich für überfällig.', ru: 'A — педиатр: В моей практике я вижу всё больше подростков с проблемами сна. Возрастной предел я считаю давно назревшим.' },
-        { t: 'B – Lehrer: Verbote haben noch nie funktioniert. Wir sollten Medienkompetenz zum Pflichtfach machen.', ru: 'B — учитель: Запреты никогда не работали. Нам стоит сделать медиаграмотность обязательным предметом.' },
-        { t: 'C – Datenschützerin: Für eine Alterskontrolle müssten alle Nutzer ihren Ausweis hochladen. Das wäre ein enormes Risiko.', ru: 'C — специалист по защите данных: Для контроля возраста все пользователи должны были бы загружать удостоверение. Это был бы огромный риск.' },
-        { t: 'D – Schülerin: Über soziale Netzwerke halte ich Kontakt zu meiner Familie im Ausland. Ein Verbot würde mich ausgrenzen.', ru: 'D — школьница: Через соцсети я поддерживаю связь с семьёй за границей. Запрет исключил бы меня.' },
+        { t: 'A – Kinderärztin: In meiner Praxis sehe ich immer mehr Jugendliche mit Schlafproblemen, Konzentrationsstörungen und Anzeichen von Suchtverhalten. Eine verbindliche Altersgrenze für soziale Netzwerke halte ich daher für längst überfällig.', ru: 'A — Детский врач: В своей практике я вижу всё больше подростков с нарушениями сна, концентрации и признаками зависимости. Поэтому обязательное возрастное ограничение для соцсетей я считаю давно назревшим.' },
+        { t: 'B – Lehrer: Verbote haben sich in der Medienerziehung noch nie bewährt; Jugendliche finden stets Mittel und Wege, sie zu umgehen. Wir sollten Medienkompetenz zum Pflichtfach machen.', ru: 'B — Учитель: Запреты в медиавоспитании никогда себя не оправдывали: подростки всегда находят способы их обойти. Нам следует сделать медиаграмотность обязательным предметом.' },
+        { t: 'C – Datenschützerin: Für eine wirksame Alterskontrolle müssten alle Nutzer ihren Ausweis hochladen. Das wäre ein enormes Risiko, denn derart sensible Daten wecken zwangsläufig Begehrlichkeiten.', ru: 'C — Специалист по защите данных: Для эффективного контроля возраста всем пользователям пришлось бы загружать удостоверение личности. Это был бы огромный риск: столь чувствительные данные неизбежно вызывают соблазн ими завладеть.' },
+        { t: 'D – Schülerin: Über soziale Netzwerke halte ich Kontakt zu meiner Familie im Ausland, die ich nur alle paar Jahre besuchen kann. Ein Verbot würde mich ausgrenzen und ausgerechnet diejenigen bestrafen, die verantwortungsvoll damit umgehen.', ru: 'D — Школьница: Через соцсети я поддерживаю связь с семьёй за границей, которую могу навещать лишь раз в несколько лет. Запрет исключил бы меня и наказал бы как раз тех, кто пользуется ими ответственно.' },
       ],
       q: [
         { q: 'Кто видит угрозу для защиты данных?', o: ['A', 'B', 'C', 'D'], a: 2, why: '«alle Nutzer ihren Ausweis hochladen … ein enormes Risiko».' },
@@ -300,10 +300,10 @@ _T('c1-9', {
     { k: 'lesen', title: 'Zusammenfassung ergänzen: Hitze in der Stadt', ts: 'Goethe C1 Leseverstehen, Aufgabe 1',
       task: 'Прочитайте текст и дополните краткое содержание.',
       text: [
-        { t: 'Städte heizen sich im Sommer bis zu zehn Grad stärker auf als ihr Umland. Verantwortlich dafür sind vor allem versiegelte Flächen aus Beton und Asphalt.', ru: 'Летом города нагреваются до десяти градусов сильнее окрестностей. Ответственны за это прежде всего запечатанные поверхности из бетона и асфальта.' },
-        { t: 'Besonders betroffen sind ältere Menschen und Kleinkinder; in Hitzesommern steigt die Zahl der Todesfälle deutlich.', ru: 'Особенно затронуты пожилые люди и маленькие дети; в жаркие лета число смертей заметно растёт.' },
-        { t: 'Abhilfe schaffen Bäume, begrünte Dächer und Wasserflächen. Paris etwa hat zahlreiche Schulhöfe in „Klimaoasen“ umgewandelt.', ru: 'Помогают деревья, озеленённые крыши и водоёмы. Например, Париж превратил многие школьные дворы в «климатические оазисы».' },
-        { t: 'Mangels finanzieller Mittel kommen viele Kommunen jedoch nur langsam voran.', ru: 'Однако за недостатком финансовых средств многие муниципалитеты продвигаются медленно.' },
+        { t: 'Städte heizen sich im Sommer bis zu zehn Grad stärker auf als ihr Umland. Verantwortlich dafür sind vor allem versiegelte Flächen aus Beton und Asphalt, die tagsüber Wärme speichern und sie nachts nur zögerlich wieder abgeben.', ru: 'Летом города нагреваются до десяти градусов сильнее, чем окрестности. Причина прежде всего — запечатанные поверхности из бетона и асфальта, которые днём накапливают тепло, а ночью лишь медленно его отдают.' },
+        { t: 'Besonders gefährdet sind ältere Menschen, Vorerkrankte und Kleinkinder; in ausgeprägten Hitzesommern steigt die Zahl der hitzebedingten Todesfälle nachweislich an.', ru: 'Особенно уязвимы пожилые люди, хронически больные и маленькие дети; в особенно жаркие годы число смертей, связанных с жарой, доказанно растёт.' },
+        { t: 'Abhilfe schaffen Bäume, begrünte Dächer und Fassaden sowie offene Wasserflächen. Paris etwa hat zahlreiche asphaltierte Schulhöfe in schattige „Klimaoasen“ umgewandelt.', ru: 'Помогают деревья, озеленённые крыши и фасады, а также открытые водоёмы. Париж, например, превратил многие асфальтированные школьные дворы в тенистые «климатические оазисы».' },
+        { t: 'Mangels finanzieller Mittel und angesichts langwieriger Genehmigungsverfahren kommen viele Kommunen jedoch nur schleppend voran.', ru: 'Однако из-за нехватки финансовых средств и затяжных процедур согласования многие муниципалитеты продвигаются лишь медленно.' },
       ],
       q: [
         { q: 'Städte sind im Sommer bis zu ___ Grad wärmer als das Umland.', o: ['zehn', 'fünf', 'zwanzig'], a: 0, why: '«bis zu zehn Grad».' },
@@ -467,10 +467,10 @@ _T('c1-13', {
     { k: 'lesen', title: 'Vier Wege zum Glück', ts: 'Goethe C1 Leseverstehen, Aufgabe 2 (Informationen aus mehreren Texten)',
       task: 'Прочитайте четыре коротких текста. В каком тексте говорится…?',
       text: [
-        { t: 'A: Wer täglich drei Dinge aufschreibt, für die er dankbar ist, fühlt sich nach Studien schon nach wenigen Wochen zufriedener.', ru: 'A: Кто ежедневно записывает три вещи, за которые благодарен, по исследованиям, уже через несколько недель чувствует себя довольнее.' },
-        { t: 'B: Geld macht durchaus glücklich – allerdings nur bis zu einem bestimmten Einkommen. Darüber steigt die Zufriedenheit kaum noch.', ru: 'B: Деньги вполне делают счастливым — но лишь до определённого дохода. Выше удовлетворённость почти не растёт.' },
-        { t: 'C: Ehrenamtliche berichten häufiger von einem Sinn im Leben. Anderen zu helfen, wirkt offenbar auf beide Seiten.', ru: 'C: Волонтёры чаще говорят о смысле жизни. Помощь другим, видимо, действует на обе стороны.' },
-        { t: 'D: Ständiges Vergleichen in sozialen Netzwerken senkt das Selbstwertgefühl, vor allem bei Jugendlichen.', ru: 'D: Постоянное сравнение в соцсетях снижает самооценку, особенно у подростков.' },
+        { t: 'A: Wer täglich drei Dinge aufschreibt, für die er dankbar ist, fühlt sich Studien zufolge schon nach wenigen Wochen zufriedener – ein Effekt, der sich mit vergleichsweise geringem Aufwand erzielen lässt.', ru: 'A: Кто ежедневно записывает три вещи, за которые благодарен, по данным исследований уже через несколько недель чувствует себя более довольным, — эффект, которого можно добиться сравнительно малыми усилиями.' },
+        { t: 'B: Geld macht durchaus glücklich – allerdings nur bis zu einem bestimmten Einkommen, das die Grundbedürfnisse zuverlässig absichert. Darüber hinaus steigt die Lebenszufriedenheit kaum noch nennenswert.', ru: 'B: Деньги действительно делают счастливее — но лишь до определённого дохода, который надёжно покрывает базовые потребности. Сверх этого удовлетворённость жизнью почти не растёт.' },
+        { t: 'C: Ehrenamtlich Engagierte berichten häufiger von einem Sinn im Leben als Vergleichspersonen ohne Ehrenamt. Anderen zu helfen, wirkt offenbar auf beide Seiten wohltuend.', ru: 'C: Волонтёры чаще, чем люди без волонтёрской деятельности, говорят о смысле жизни. Помощь другим, по-видимому, благотворно действует на обе стороны.' },
+        { t: 'D: Der ständige Vergleich mit anderen in sozialen Netzwerken senkt das Selbstwertgefühl, insbesondere bei Jugendlichen.', ru: 'D: Постоянное сравнение себя с другими в соцсетях снижает самооценку, особенно у подростков.' },
       ],
       q: [
         { q: '…о том, что у влияния денег есть предел?', o: ['A', 'B', 'C', 'D'], a: 1, why: '«nur bis zu einem bestimmten Einkommen».' },

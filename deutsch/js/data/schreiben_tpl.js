@@ -35,12 +35,12 @@ const TPL = {
 'a2-1.2': [
   'Ich heiße Elif und bin in Izmir {{geboren::родиться::ich bin … geboren — «я родилась».}}.',
   'Nach der Schule {{habe::вспомогательный глагол::machen образует Perfekt с haben.}} ich eine Ausbildung als Friseurin {{gemacht::machen (Partizip II)::ge- + mach + -t.}}.',
-  '{{Vor::назад::vor + Dativ = «… назад»: vor drei Jahren.}} drei Jahren {{bin::вспомогательный глагол::ziehen (переезжать) — движение, Perfekt с sein.}} ich nach Köln gezogen, {{weil::потому что::weil отправляет глагол в конец.}} mein Mann hier {{arbeitet::arbeiten::В придаточном спрягаемый глагол в конце.}}.',
+  'Mein Mann {{arbeitet::arbeiten::er → -et: er arbeitet.}} hier, {{deshalb::поэтому::deshalb занимает 1-е место — глагол сразу после него.}} {{bin::вспомогательный глагол::ziehen (переезжать) — движение, Perfekt с sein.}} ich {{vor::назад::vor + Dativ = «… назад»: vor drei Jahren.}} drei Jahren nach Köln gezogen.',
   'Jetzt lerne ich Deutsch und suche eine Stelle in {{einem::артикль (Dativ, m)::in + Dativ (где?): der Salon → in einem Salon.}} Friseursalon.',
 ],
 'a2-2.0': [
   'Liebe Sabine, vielen Dank für die Einladung und herzlichen {{Glückwunsch::поздравление::Формула: Herzlichen Glückwunsch!}}!',
-  '{{Leider::к сожалению::Leider на 1-м месте → глагол сразу 2-м.}} kann ich am Samstag nicht {{kommen::прийти::Инфинитив в конец.}}, weil meine Cousine an dem Tag auch {{heiratet::heiraten::weil → глагол в конец.}}.',
+  '{{Leider::к сожалению::Leider на 1-м месте → глагол сразу 2-м.}} kann ich am Samstag nicht {{kommen::прийти::Инфинитив в конец.}}. Meine Cousine {{heiratet::heiraten::sie → -et: sie heiratet.}} an dem Tag auch.',
   'Das {{tut::формула сожаления::Das tut mir leid — устойчивое выражение.}} mir sehr leid! Können wir {{uns::себя (возвр.)::sich treffen — возвратный: wir treffen uns.}} nächste Woche treffen? Dann bringe ich dein Geschenk {{mit::приставка::mitbringen — отделяемая приставка уходит в конец.}}.',
   'Viele Grüße, Daria',
 ],
@@ -82,16 +82,16 @@ const TPL = {
   'Ich bin täglich {{ab::с::ab 16 Uhr — начиная с 16 часов.}} 16 Uhr zu Hause. Mit freundlichen Grüßen, Daria Petrova',
 ],
 'b1-6.1': [
-  'Ich kaufe {{sowohl::как … так и::sowohl … als auch — «и … и».}} online als auch im Laden ein, aber für Kleidung gehe ich {{lieber::охотнее::gern → lieber.}} ins Geschäft.',
-  'Online ist es {{zwar::хотя и::zwar …, trotzdem/aber — уступка.}} bequem, {{trotzdem::тем не менее::trotzdem занимает 1-е место, глагол сразу после.}} muss man vieles zurückschicken, weil es nicht {{passt::подходить по размеру::passen — подходить (по размеру).}}.',
+  'Ich kaufe online und im Laden {{ein::приставка::einkaufen — отделяемая приставка уходит в конец.}}, aber für Kleidung gehe ich {{lieber::охотнее::gern → lieber.}} ins Geschäft.',
+  'Online ist es {{bequem::удобно::bequem — удобно.}}, {{trotzdem::тем не менее::trotzdem занимает 1-е место, глагол сразу после.}} muss man vieles zurückschicken, weil es nicht {{passt::подходить по размеру::passen — подходить (по размеру).}}.',
   'Letztes Jahr habe ich drei Paar Schuhe bestellt und alle wieder {{zurückgeschickt::zurückschicken (Partizip II)::zurück-ge-schickt.}}.',
   '{{Meiner::по моему::Meiner Meinung nach — «по-моему».}} Meinung nach ist der Laden für Kleidung besser, für Bücher und Technik {{dagegen::напротив::dagegen — противопоставление.}} das Internet.',
 ],
 'b1-7.2': [
   'Sehr geehrte Damen und Herren,',
-  'ich möchte einen Unfall {{melden::сообщить::einen Unfall melden — заявить о происшествии.}}. Am 3. Mai gegen 8 Uhr {{wurde::Passiv (Präteritum)::Passiv: wurde + Partizip II.}} ich an der Kreuzung Hauptstraße/Parkweg von einem Auto {{angefahren::anfahren (Partizip II)::angefahren werden — быть сбитым машиной.}}.',
-  'Der Fahrer {{hatte::Plusquamperfekt::Действие раньше другого прошлого: hatte … gesehen.}} mich beim Abbiegen nicht gesehen. Zum Glück wurde ich nicht {{verletzt::ранен::verletzen → verletzt (с приставкой ver- без ge-).}}, aber mein Fahrrad ist kaputt.',
-  'Die Polizei hat den Unfall aufgenommen. Eine Kopie des Berichts und Fotos vom Schaden schicke ich Ihnen im {{Anhang::вложение::im Anhang — во вложении.}}.',
+  'ich möchte einen Unfall {{melden::сообщить::einen Unfall melden — заявить о происшествии.}}. Am 3. Mai gegen 8 Uhr {{hat::вспомогательный глагол::anfahren образует Perfekt с haben.}} mich an der Kreuzung Hauptstraße/Parkweg ein Auto {{angefahren::anfahren (Partizip II)::jemanden anfahren — сбить, задеть машиной.}}.',
+  'Der Fahrer {{hatte::Plusquamperfekt::Действие раньше другого прошлого: hatte … gesehen.}} mich beim Abbiegen nicht gesehen. Zum Glück habe ich mich nicht {{verletzt::пострадать::sich verletzen → verletzt (с приставкой ver- без ge-).}}, aber mein Fahrrad ist so stark beschädigt, {{dass::что::so … dass — следствие, глагол в конец.}} ich es nicht mehr benutzen kann.',
+  'Die Polizei hat den Unfall aufgenommen. Eine Kopie des Polizeiberichts und Fotos von dem Schaden an meinem Fahrrad schicke ich Ihnen im {{Anhang::вложение::im Anhang — во вложении.}}.',
   'Mit freundlichen Grüßen, Daria Petrova',
 ],
 'b1-10.1': [
@@ -117,7 +117,7 @@ const TPL = {
   'Ein wichtiges Argument {{für::за::ein Argument für + Akk.}} das Homeoffice ist der Wegfall langer Arbeitswege, {{wodurch::благодаря чему::wodurch — отсылает ко всему предыдущему.}} man Zeit und Geld spart.',
   '{{Dagegen::против этого::Dagegen spricht, dass…}} spricht allerdings, dass der Kontakt zu den Kollegen {{leidet::страдать::leiden — страдать.}} und Beruf und Privatleben verschwimmen.',
   'Aus eigener {{Erfahrung::опыт::Aus eigener Erfahrung kann ich sagen…}} kann ich sagen, dass ich zu Hause konzentrierter arbeite, mich aber manchmal einsam fühle.',
-  'Ein Recht auf Homeoffice halte ich trotzdem {{für::считать (halten für)::etwas für sinnvoll halten.}} sinnvoll, {{vorausgesetzt::при условии::vorausgesetzt, (dass) … — условие.}}, es gibt feste Bürotage für das Team.',
+  'Ein Recht auf Homeoffice halte ich trotzdem {{für::считать (halten für)::etwas für sinnvoll halten.}} sinnvoll, {{wenn::если::wenn — условие, глагол в конец.}} es feste Bürotage für das Team {{gibt::есть::es gibt → в придаточном глагол в конце.}}.',
 ],
 'b2-5.1': [
   'Sehr geehrte Damen und Herren,',
@@ -141,10 +141,10 @@ const TPL = {
 ],
 'b2-10.1': [
   'Sehr geehrte Frau Schmitt,',
-  'ich schreibe Ihnen, weil ich {{mit::с (довольна чем)::zufrieden mit + Dativ.}} dem Intensivkurs B2 leider nicht zufrieden bin.',
+  'ich wende mich an Sie, weil ich {{mit::с (довольна чем)::zufrieden mit + Dativ.}} dem Intensivkurs B2 leider ganz und gar nicht zufrieden bin.',
   'In Ihrer {{Anzeige::объявление::die Anzeige — объявление.}} stand, dass höchstens zwölf Personen teilnehmen. {{Tatsächlich::на самом деле::Tatsächlich — противопоставление обещанию.}} sitzen wir zu zwanzigst im Raum, {{sodass::так что::sodass — следствие, глагол в конец.}} kaum jemand sprechen kann.',
-  'Da ich mich {{auf::к::sich vorbereiten auf + Akk.}} eine Prüfung vorbereite, ist das für mich ein großes Problem.',
-  'Ich {{erwarte::ожидаю::Ich erwarte, dass… — требование.}}, dass Sie die Gruppe teilen oder mir einen Teil der Kursgebühr {{erstatten::возместить::Kosten erstatten — возместить.}}. Mit freundlichen Grüßen, Daria Petrova',
+  'Da ich mich gezielt {{auf::к::sich vorbereiten auf + Akk.}} die Goethe-Prüfung vorbereite, ist dieser Zustand für mich nicht {{hinnehmbar::приемлемый::hinnehmbar — то, с чем можно смириться; nicht hinnehmbar = неприемлемо.}}.',
+  'Ich {{erwarte::ожидаю::Ich erwarte, dass… — требование.}} daher, dass Sie die Gruppe umgehend teilen oder mir einen angemessenen Teil der Kursgebühr {{erstatten::возместить::Kosten erstatten — возместить.}}. Mit freundlichen Grüßen, Daria Petrova',
 ],
 'b2-12.0': [
   'Die Grafik gibt {{Auskunft::сведения::Die Grafik gibt Auskunft darüber, … — стандартное вступление.}} darüber, mit welchen Verkehrsmitteln Studierende zur Universität kommen. Sie vergleicht die Jahre {{2015::год::Из условия: 2015 и 2025.}} und 2025.',
@@ -162,9 +162,9 @@ const TPL = {
 ],
 'b2-13.4': [
   'Unfallbericht: Am 12. Mai gegen 10:30 Uhr {{rutschte::поскользнулся (Präteritum)::Отчёт пишут в Präteritum: ausrutschen → rutschte … aus.}} Herr Klein im Lager auf dem nassen Boden {{aus::приставка::rutschte … aus — приставка в конце.}}.',
-  'Der Boden war kurz vorher gereinigt {{worden::Plusquamperfekt Passiv::war … gereinigt worden.}}, ein Warnschild war aber nicht {{aufgestellt::установлен::Zustandspassiv: war aufgestellt.}}.',
+  'Der Boden war kurz zuvor gereinigt {{worden::Plusquamperfekt Passiv::war … gereinigt worden.}}, ein entsprechendes Warnschild war jedoch nicht {{aufgestellt::установлен::Zustandspassiv: war aufgestellt.}}.',
   'Herr Klein verletzte sich am Knie. Ihm {{wurde::Passiv::Ihm wurde … erste Hilfe geleistet.}} von einer Kollegin erste Hilfe {{geleistet::оказана::erste Hilfe leisten.}}, anschließend brachte man ihn zum Arzt.',
-  '{{Um::чтобы::um … zu — цель.}} solche Unfälle zu vermeiden, schlage ich vor, dass nach jeder Reinigung ein Warnschild aufgestellt {{wird::Passiv::Passiv Präsens в придаточном.}}.',
+  '{{Um::чтобы::um … zu — цель.}} derartige Unfälle künftig zu vermeiden, schlage ich vor, dass nach jeder Nassreinigung unverzüglich ein Warnschild aufgestellt {{wird::Passiv::Passiv Präsens в придаточном.}}.',
 ],
 /* ---------------- C1 ---------------- */
 'c1-2.0': [

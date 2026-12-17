@@ -83,9 +83,22 @@ lvOrder.forEach(lv => { (LEVELS.find(l => l.id === lv).lessons || []).forEach(id
   const list = fs.readFileSync(f, 'utf8').split('\n').map(x => x.trim()).filter(Boolean);
   const miss = list.filter(w => !taught.has(w.toLowerCase()) && !(FORMS[w.toLowerCase()] || []).some(l => taught.has(l.toLowerCase())));
   wlCov[lv] = `${list.length - miss.length}/${list.length}`; wlMiss[lv] = miss; });
+// цитаты «…» в объяснениях должны дословно встречаться в тексте задания (проверяются цитаты от двух слов)
+const qnorm = s => s.replace(/[„“"‚‘’']/g, '').replace(/\s+/g, ' ').toLowerCase();
+const quoteChk = (id, text, qs) => { const T = qnorm(text.map(x => x.t).join(' ')); (qs || []).forEach(q => { for (const m of String(q.why || '').matchAll(/«([^»]+)»/g)) { const qt = m[1];
+  if (/[а-яё]/i.test(qt) || (qt.match(/[A-Za-zÄÖÜäöüß]+/g) || []).length < 2) continue;
+  const parts = qt.split(/…|\.\.\.|\[[^\]]*\]/).map(p => qnorm(p).trim().replace(/[.,;:!?]+$/, '')).filter(p => p.length > 1);
+  let pos = 0; for (const p of parts) { const k = T.indexOf(p, pos); if (k < 0) { errs.push(`${id}: цитата в «почему так» не найдена в тексте: «${qt}»`); break; } pos = k + p.length; } } }); };
+Object.entries(LESSONS).forEach(([id, L]) => { quoteChk(id, L.text, L.read); (L.tasks || []).forEach((t, i) => { if (t.text) quoteChk(`${id}.task${i}`, t.text, t.q); }); });
+READER.forEach(r => quoteChk('текст ' + r.id, r.text, r.q));
+// соответствие текстов уровню (tools/level.js): балл сложности в полосе уровня и грамматика не раньше своего урока
+let levelRep = 'не проверено';
+try { const LVL = require('./level.js'); const bad = LVL.items.filter(i => i.low || i.high || i.early.length);
+  levelRep = `текстов ${LVL.items.length}: ниже уровня ${LVL.items.filter(i => i.low).length} · выше ${LVL.items.filter(i => i.high).length} · грамматика раньше урока ${LVL.items.filter(i => i.early.length).length}` + (LVL.ZOK ? '' : ' (без частотности: pip install wordfreq)');
+  bad.forEach(i => errs.push(`${i.id}: текст не соответствует уровню ${i.lv}${i.low ? ' (проще)' : ''}${i.high ? ' (сложнее)' : ''}${i.early.length ? ' (грамматика раньше урока: ' + i.early.join(', ') + ')' : ''} — node tools/level.js --id ${i.id.replace(/^r:/, '')}`)); } catch (e) { levelRep = 'ошибка: ' + e.message; }
 const unk = Object.keys(unknown).sort((a, b) => a.localeCompare(b));
 const gramLv = LEVELS.map(l => { const nw = GRAMMAR.filter(g => l.lessons.includes(g.in)).length; const rep = new Set(l.lessons.flatMap(id => LESSONS[id].grammar.filter(g => { const G = GRAMMAR.find(x => x.id === g); return G && !l.lessons.includes(G.in); }))); return l.lessons.length ? `${l.id}: новых тем ${nw}, повторений с прошлых уровней ${rep.size}${rep.size ? ' (' + [...rep].join(', ') + ')' : ''}` : null; }).filter(Boolean);
-const report = { грамматика_по_уровням: gramLv, соответствие: std, слова_goethe: wlCov, пробелов: gaps.length, уровни: LEVELS.map(l => `${l.id}: уроков ${l.lessons.length}/${l.plan.length}, тем ${(l.syl || []).length}, грамматики ${GRAMMAR.filter(g => g.level === l.id).length}`), грамматика: GRAMMAR.length, слов: Object.keys(DICT).length, неизвестных_слов: unk.length, ошибок: errs.length };
+const report = { уровень_текстов: levelRep, грамматика_по_уровням: gramLv, соответствие: std, слова_goethe: wlCov, пробелов: gaps.length, уровни: LEVELS.map(l => `${l.id}: уроков ${l.lessons.length}/${l.plan.length}, тем ${(l.syl || []).length}, грамматики ${GRAMMAR.filter(g => g.level === l.id).length}`), грамматика: GRAMMAR.length, слов: Object.keys(DICT).length, неизвестных_слов: unk.length, ошибок: errs.length };
 console.log(JSON.stringify(report, null, 1));
 errs.forEach(e => console.log('✗ ' + e));
 if (process.argv.includes('--wl')) Object.entries(wlMiss).forEach(([lv, m]) => console.log(lv + ' не пройдено (' + m.length + '): ' + m.join(' ')));

@@ -22,7 +22,7 @@ const LESSONS = {
     read: [
       { q: 'Как фамилия Анны?', o: ['Schmidt', 'Weber', 'Schiller'], a: 0, why: '«Ich heiße Anna Schmidt.»' },
       { q: 'Что просит сделать фрау Вебер?', o: ['Назвать фамилию по буквам', 'Повторить адрес', 'Написать e-mail'], a: 0, why: '«Buchstabieren Sie, bitte» — произнесите по буквам.' },
-      { q: 'Как пишется улица?', o: ['С ß и двумя l', 'С ss и одной l', 'С sch'], a: 0, why: '«mit ß? — Ja … mit zwei l».' },
+      { q: 'Как пишется улица?', o: ['С ß и двумя l', 'С ss и одной l', 'С sch'], a: 0, why: '«Schillerstraße, mit ß?» — «Ja, genau. Und mit zwei l.»' },
     ],
     gap: [
       { q: '«sch» в «Schmidt» читается как …', o: ['[ш]', '[сх]', '[щ]'], a: 0, g: 'laute', why: 'sch = [ш]: Schmidt, Schule.' },
@@ -408,7 +408,7 @@ const LESSONS = {
       { s: 'Mia', t: 'Muss ich umsteigen?', ru: 'Мне нужно делать пересадку?' },
       { s: 'Herr Schmidt', t: 'Nein, der Zug fährt direkt. Er kommt um siebzehn Uhr an.', ru: 'Нет, поезд прямой. Он прибывает в семнадцать часов.' },
       { t: 'Im Hotel fragt Mia an der Rezeption:', ru: 'В гостинице Мия спрашивает на ресепшене:' },
-      { s: 'Mia', t: 'Ich habe ein Zimmer reserviert. Mein Name ist Mia Weber.', ru: 'Я бронировала номер. Меня зовут Мия Вебер.' },
+      { s: 'Mia', t: 'Ich habe eine Reservierung. Mein Name ist Mia Weber.', ru: 'У меня бронь. Меня зовут Мия Вебер.' },
       { s: 'Rezeption', t: 'Ja, ein Einzelzimmer für zwei Nächte. Hier ist der Schlüssel.', ru: 'Да, одноместный номер на две ночи. Вот ключ.' },
       { s: 'Mia', t: 'Wann gibt es Frühstück?', ru: 'Когда завтрак?' },
       { s: 'Rezeption', t: 'Von sieben bis zehn Uhr. Haben Sie Gepäck?', ru: 'С семи до десяти. У вас есть багаж?' },

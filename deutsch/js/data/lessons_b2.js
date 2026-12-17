@@ -15,8 +15,8 @@ Object.assign(LESSONS, {
       { t: 'Für jede Prüfung muss man sich online anmelden; wer nicht angemeldet ist, darf nicht teilnehmen.', ru: 'На каждый экзамен нужно записаться онлайн; кто не записан, не допускается.' },
       { t: 'Mein Studium wird zum Teil durch BAföG finanziert, den Rest verdiene ich mit einem Nebenjob.', ru: 'Учёба частично финансируется за счёт BAföG, остальное я зарабатываю подработкой.' },
       { t: 'Als Hilfskraft am Institut bin ich zehn Stunden pro Woche angestellt.', ru: 'Ассистентом в институте я работаю по договору десять часов в неделю.' },
-      { t: 'Die Wohnheimplätze waren schon im August vergeben, also wohne ich in einer WG.', ru: 'Места в общежитии были распределены уже в августе, поэтому я живу в квартире с соседями.' },
-      { t: 'Am Anfang war ich überfordert, aber inzwischen habe ich einen festen Rhythmus gefunden.', ru: 'Сначала я не справлялся, но теперь нашёл устойчивый ритм.' },
+      { t: 'Da die Wohnheimplätze bereits im August vergeben waren, wohne ich in einer Wohngemeinschaft.', ru: 'Поскольку места в общежитии были распределены ещё в августе, я живу в квартире с соседями.' },
+      { t: 'Anfangs fühlte ich mich von der Fülle an Informationen regelrecht überfordert, inzwischen habe ich jedoch einen festen Rhythmus gefunden.', ru: 'Поначалу я был буквально перегружен обилием информации, но теперь нашёл чёткий ритм.' },
     ],
     read: [
       { q: 'Где обсуждают и делают презентации?', o: ['На семинарах', 'На лекциях', 'В библиотеке'], a: 0, why: '«die Seminare, in denen diskutiert und präsentiert wird».' },

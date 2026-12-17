@@ -1124,3 +1124,1320 @@ mühelos;без усилий;;A
 Genitiv;родительный падеж;m;genitivs
 mitenand;вместе (швейц.);;
 `);
+
+/* Лексика длинных текстов и переработанных заданий B2–C2: каждое слово переводимо */
+VOC(`
+Abfallprodukt;побочный продукт, отход;n;abfallprodukte
+Abgeordnete;депутат;m;abgeordneter
+abgesagt;отменённый;;abgesagten
+abspielen;проигранное (запись);n;abgespielte
+abgewogen;взвешенный;;abgewogenes
+abgleichen;сверять;v;abgeglichen
+Abhängigkeit;зависимость;f;abhängigkeiten
+Ablehnung;отказ, неприятие;f;
+ablesen;считывать, читать (по лицу, прибору);v;
+ablesen;считывание;n;
+Abnehmer;покупатель, заказчик;m;
+Absatzmarkt;рынок сбыта;m;absatzmärkten
+absichern;обеспечивать, страховать, защищать;v;absichert abzusichern
+Absolventin;выпускница;f;absolventinnen
+Absprache;договорённость;f;absprachen
+abspringen;спрыгивать, отказываться (от сделки);v;absprang
+abstrakt;абстрактный;;abstrakte
+absurd;абсурдный;;absurder
+abtippen;перепечатывать;v;abgetippt
+abtransportieren;вывозить;v;
+Abwanderung;отток (населения), миграция;f;
+Abwasser;сточные воды;n;
+abweichen;отклоняться;v;abwichen
+Abweichung;отклонение;f;
+Achillesferse;ахиллесова пята;f;
+Akt;акт, действие;m;
+Aktenordner;папка-регистратор;m;aktenordnern
+Aktionär;акционер;m;aktionären
+Aktivitätsmuster;паттерн активности;n;
+akzentfrei;без акцента;;akzentfreien
+Alarmsignal;сигнал тревоги;n;
+Alarmzentrale;центр тревоги;f;
+Alb;Альб (горы, Швабский Альб);N;
+Alkoholabhängigkeit;алкогольная зависимость;f;
+alljährlich;ежегодный;;alljährliche
+allmählich;постепенно, постепенный;;
+alltagstauglich;пригодный для повседневной жизни;;
+allwissend;всезнающий;;allwissenden
+altertümlich;старинный, архаичный;;altertümlichen
+Alzheimer-Krankheit;болезнь Альцгеймера;f;
+amerikanisch;американский;;amerikanische amerikanischen
+anerkannt;признанный;;anerkanntem anerkannten
+anführen;возглавлять, приводить (довод);v;
+angeben;указывать, хвастаться;v;
+angehend;начинающий, будущий;;angehende
+angelegt;заложенное (в основе);n;angelegte
+Angriff;нападение, атака;m;
+anhaltend;продолжительный, непрекращающийся;;anhaltenden
+Ankereffekt;эффект якоря;m;
+Anker;якорь;m;ankern
+Anklage;обвинение;f;
+Anklägerin;обвинительница;f;
+anmaßen;присваивать себе (право);v;anmaßt
+anmuten;казаться, производить впечатление;v;anmutet
+anregend;стимулирующий, интересный;;anregende
+anschaulich;наглядный;;anschauliche
+Anschein;видимость;m;
+Anschlag;теракт, покушение;m;anschlägen
+anspruchsvoll;требовательный, сложный;;anspruchsvollsten
+Anstieg;рост, подъём;m;
+anstoßen;подталкивать, давать толчок;v;angestoßen
+anstreichen;отмечать (в тексте), красить;v;angestrichen
+Antibiotikaresistenz;устойчивость к антибиотикам;f;
+Anwohner;житель (по соседству);m;
+Anzeichen;признак;n;
+Arbeitsbedingung;условие труда;f;arbeitsbedingungen
+Arbeitsspeicher;оперативная память;m;
+asphaltieren;асфальтировать;v;asphaltierte
+Asylrecht;право на убежище;n;
+Aufbau;построение, создание, структура;m;
+aufholen;навёрстывать, догонять;v;
+Auflage;условие, предписание, тираж;f;
+Aufsatz;статья, сочинение;m;aufsätzen
+aufschlagen;открывать (книгу);v;aufschlägt
+Aufsehen;сенсация, шум;n;
+Aufwand;затраты, усилия;m;
+Augenbewegung;движение глаз;f;augenbewegungen
+auseinandersetzen;разбираться (с чем-л.);v;
+Ausgangslage;исходная ситуация;f;
+ausgeben;тратить, выдавать;v;ausgibt
+ausgeprägt;выраженный;;ausgeprägten ausgeprägter
+auskennen;разбираться (в чём-л.);v;auskennt
+Auslauf;выгул, свободное пространство;m;
+Auslaufmodell;уходящая модель;n;
+Auslegung;толкование;f;
+ausliefern;выдавать, отдавать во власть;v;ausgeliefert
+auslösen;вызывать, запускать;v;ausgelöst auslöste
+ausrechnen;вычислять (ausgerechnet — именно, как назло);v;ausgerechnet
+Ausrichtung;направленность, ориентация;f;
+Ausschluss;исключение;m;ausschluß
+ausschöpfen;исчерпывать, использовать полностью;v;ausgeschöpft
+aussetzen;подвергать (чему-л.);v;ausgesetzt
+Ausstattung;оснащение, оборудование;f;
+Austriazismus;австрицизм (слово австрийского немецкого);m;austriazismen
+ausverkaufen;распродавать;v;ausverkauft
+auswendig;наизусть;;
+Autokonzern;автоконцерн;m;autokonzerne
+Außenstehender;посторонний;m;außenstehenden außenstehende
+Außenstehender;посторонний;m;außenstehende
+außergewöhnlich;необычный, исключительный;;
+avancieren;становиться, выдвигаться (в);v;avanciert
+Bakterie;бактерия;f;bakterien
+bannen;завораживать (gebannt — заворожённо);v;gebannt
+Basar;базар;m;basars
+Basel;Базель;N;
+BATNA;BATNA (лучшая альтернатива переговорному соглашению);N;
+Beachtung;внимание;f;
+beanstanden;оспаривать, предъявлять претензию;v;beanstandet
+Beantragung;подача заявления;f;
+bedauerlicherweise;к сожалению;;
+bedenklich;вызывающий опасения;;bedenklicher
+bedingen;обусловливать;v;
+Bedrohung;угроза;f;
+Befinden;самочувствие;n;
+befinden;находиться, считать;v;befindet
+Befolgung;соблюдение, следование;f;
+Begehrlichkeit;вожделение, соблазн завладеть;f;begehrlichkeiten
+Begeisterung;восторг, воодушевление;f;
+begreifen;понимать, постигать;v;begreift
+begrifflich;понятийный;;begriffliches
+begründet;обоснованный;;begründetes
+Behandlungstisch;смотровой стол;m;
+Beharrlichkeit;упорство;f;
+behutsam;бережный, осторожный;;
+Behäbigkeit;неторопливость, тяжеловесность;f;
+Behördengang;поход в учреждение;m;behördengänge
+Behördenwochen;недели хождения по инстанциям;pl;
+beisteuern;вносить (свой вклад);v;
+beitreten;вступать (в организацию);v;beitrat
+Beitritt;вступление;m;
+bekanntlich;как известно;;
+Belastungsprobe;испытание на прочность;f;
+belesen;начитанный;;belesenen
+Belieben;усмотрение (nach Belieben — по желанию);n;
+beliefern;снабжать, поставлять;v;beliefert
+bemessen;определять размер, исчислять;v;
+benachbart;соседний;;benachbarte
+Benjamin;Бенджамин (имя);N;
+bereithalten;держать наготове, предлагать;v;bereithält
+Bereitschaftspotenzial;потенциал готовности;n;
+bergen;таить, содержать (birgt Risiken);v;birgt
+Bern;Берн;N;
+Berufsfeld;профессиональная сфера;n;
+Berufsstand;профессиональное сословие, профессия;m;berufsstands
+berühren;касаться, трогать;v;berührt
+beschaffen;доставать, добывать;v;
+beschwören;заклинать, вызывать (образ);v;beschworen
+beseitigen;устранять;v;
+besondere;особый;;besonder
+Bestandteil;составная часть;m;bestandteile
+bestenfalls;в лучшем случае;;
+Bestimmung;положение, предписание, назначение;f;bestimmungen
+Bestsellerliste;список бестселлеров;f;bestsellerlisten
+Beständigkeit;постоянство;f;
+betagt;пожилой, преклонного возраста;;betagten
+Betriebsfeier;корпоратив;f;
+Betriebskindergarten;детский сад при предприятии;m;
+beurteilen;оценивать, судить;v;
+bevormunden;опекать, указывать (как жить);v;bevormunde
+bevorzugen;предпочитать;v;
+bevorzugen;предпочитать;v;
+bewahren;сохранять;v;
+Beweisaufnahme;исследование доказательств (в суде);f;
+Beweismittel;доказательство;n;
+bewähren;оправдывать себя (sich bewähren);v;bewährt bewährte
+Bewährung;испытательный срок, условное наказание;f;
+Bewältigungsstrategie;стратегия совладания;f;bewältigungsstrategien
+Beziehungsebene;уровень отношений;f;
+bilden;образовывать;v;bildeten
+Bildungsangebot;образовательное предложение;n;bildungsangebote
+Bildungsvoraussetzung;образовательная предпосылка;f;bildungsvoraussetzungen
+billigen;одобрять;v;gebilligt
+binden;связывать;v;bindet
+Bindestrich;дефис;m;
+Bindung;связь, привязанность;f;
+blicken;смотреть, глядеть;v;blickten
+bluffen;блефовать;v;blufft
+Bluthochdruck;повышенное давление;m;
+Blutwert;показатель крови;m;blutwerte
+Borreliose;боррелиоз;f;
+Brainstorming;мозговой штурм;n;
+Brasilien;Бразилия;N;
+Brennpunkt;горячая точка, очаг;m;brennpunkten
+Bruner;Брунер (фамилия);N;
+Buchumschlag;обложка книги;m;buchumschlägen
+bundesdeutsch;западногерманский, общегерманский;;bundesdeutsche
+Bundesforschungsinstitut;федеральный научный институт;n;
+Bundesrepublik;федеративная республика;f;
+büffeln;зубрить;v;büffelt
+Champions;чемпионы (Hidden Champions — «скрытые чемпионы»);N;
+Chemieriese;химический гигант;m;chemieriesen
+Coronavirus;коронавирус;n;
+dagegensprechen;говорить против;v;
+dahinter;за этим, позади;;
+dahinterliegend;стоящий за этим;;dahinterliegende
+damalig;тогдашний;;damalige
+daraufhin;вслед за этим, в ответ;;
+darunter;под этим, среди них;;
+dastehen;стоять (там);v;
+Datensatz;набор данных;m;datensätze
+Datenschutzrecht;право о защите данных;n;
+Datensysteme;системы данных;pl;
+dazugehörig;соответствующий, относящийся к этому;;dazugehörige
+Deal;сделка;m;
+Deckel;крышка;m;
+Deflation;дефляция;f;
+Dekret;декрет, указ;n;
+demnach;следовательно, согласно этому;;
+demokratisch;демократический;;demokratischen demokratischer
+denkbar;мыслимый, возможный;;
+Depression;депрессия;f;depressionen
+derart;настолько, таким образом;;
+destillieren;дистиллировать, выделять (суть);v;destillierten
+Deutschlernende;изучающий немецкий;m;
+Deutschprüfung;экзамен по немецкому;f;deutschprüfungen
+Deutschschweiz;немецкоязычная Швейцария;N;
+deutschsprachig;немецкоязычный;;deutschsprachigen deutschsprachige
+Dienstleister;поставщик услуг;m;
+Diglossie;диглоссия;f;
+Dilemma;дилемма;n;
+Dimension;измерение, масштаб;f;
+Direktheit;прямота;f;
+Dorfunternehmen;сельское предприятие;n;
+dreitausend;три тысячи;;
+dringen;проникать, настаивать (auf);v;
+drittens;в-третьих;;
+dual;дуальный (duale Ausbildung — дуальное обучение);;dualen
+dubio;in dubio pro reo — все сомнения в пользу обвиняемого;N;
+durchlaufen;проходить (этапы);v;
+durchlernen;проучиваться насквозь;v;durchlernt
+durchschauen;разгадывать, видеть насквозь;v;
+durchschaut;разгаданный;;
+durchspielen;проигрывать (сценарий);v;durchspielt
+Dutzend;дюжина (Dutzende — десятки);n;dutzende
+ehrgeizig;честолюбивый, амбициозный;;ehrgeiziges
+Ehrlichkeit;честность;f;
+Eigenschaft;свойство, качество;f;eigenschaften
+einander;друг друга;;
+Einarbeitung;введение в должность;f;
+eindrucksvoll;впечатляющий;;
+einfühlsam;чуткий, эмпатичный;;
+eingebürgert;натурализованный, прижившийся;;
+Eingeständnis;признание (вины);n;
+eingezogen;изъятый, конфискованный;;eingezogenem
+einlegen;подавать (жалобу), вкладывать;v;einlegten
+einleuchten;быть понятным (einleuchtend — убедительный);v;einleuchtend
+einreden;внушать;v;einredete
+Einschlafen;засыпание;n;
+Einschränkung;ограничение;f;einschränkungen
+einsehen;признавать, понимать;v;
+Einspänner;айншпеннер (кофе с шапкой сливок, австр.);m;
+einstellen;нанимать, прекращать (дело);v;
+einwenden;возражать;v;
+Einzelfall;отдельный случай;m;einzelfällen
+einzig;единственный;;einzige einziges
+Einzug;въезд, вселение, появление;m;
+Eiweiß;белок;n;eiweiße
+Elektrode;электрод;f;elektroden
+Elitarismus;элитарность;m;
+empfindlich;чувствительный;;empfindlicher
+Empörung;возмущение;f;
+Enddatum;дата окончания;n;
+Engagement;вовлечённость, участие;n;
+entbinden;освобождать (от обязанности);v;entbindet
+Ente;утка;f;enten
+entführt;похищенный;;entführtes
+entgegenbringen;проявлять (доверие, уважение к кому-л.);v;
+entgegennehmen;принимать (получать);v;entgegennimmt
+entlarven;разоблачать;v;entlarvt
+entlastend;оправдывающий, разгружающий;;entlastende
+entsprechend;соответствующий;;entsprechendes
+erbringen;предоставлять (доказательства, услугу);v;erbracht
+Erdbeere;клубника;f;erdbeeren
+Erfolgsrezept;рецепт успеха;n;
+erfragen;узнавать (расспросив);v;
+erfunden;выдуманный;;erfundenen
+ergreifen;хватать, предпринимать (меры);v;
+ergänzend;дополнительный;;ergänzendes
+erkranken;заболевать;v;erkrankten
+Erkrankung;заболевание;f;
+Erkunden;исследование, разведка;n;
+erkundigen;осведомляться;v;erkundigt
+Ermittlung;расследование;f;ermittlungen
+Ermittlungsverfahren;следственная процедура;n;ermittlungsverfahrens
+ermutigend;обнадёживающий;;ermutigende
+Ermächtigungsgesetz;закон о чрезвычайных полномочиях (1933);n;
+Ernstfall;чрезвычайный случай;m;
+erschweren;затруднять;v;erschwert
+Erschöpfung;истощение, изнеможение;f;
+Ersparnis;сбережение, экономия;f;ersparnisse
+erstbeste;первый попавшийся;;
+erstens;во-первых;;
+Erwachsenenalter;взрослый возраст;n;
+erwidern;отвечать, возражать;v;
+erwidert;ответил (возразил);;
+erzählend;повествовательный;;erzählende
+Estland;Эстония;N;
+etablieren;учреждать, утверждаться;v;etablierte
+EU-Rechtstext;правовой текст ЕС;m;eu-rechtstexten
+Euroraum;еврозона;m;
+Eventualität;возможный случай, вероятность;f;eventualitäten
+experimentell;экспериментальный;;experimentelle
+experimentieren;экспериментировать;v;
+Exportanteil;доля экспорта;m;
+Exporteur;экспортёр;m;exporteuren
+Exportnation;страна-экспортёр;f;
+Exportspezialisten;специалисты по экспорту;pl;
+EZB;ЕЦБ (Европейский центральный банк);N;
+Fachgebiet;специальность, область;n;
+Fachklinik;специализированная клиника;f;fachkliniken
+Fachkreis;профессиональный круг;m;fachkreisen
+Fachrichtung;специализация, направление;f;fachrichtungen
+Fachsprache;специальный язык, терминология;f;
+Fachzeitschrift;специальный журнал;f;fachzeitschriften
+Fahrt;поездка;f;fahrten
+Fahrzeugregister;реестр транспортных средств;n;
+fairerweise;справедливости ради;;
+Fairness;справедливость;f;
+Fakultät;факультет;f;fakultäten
+Familienbesitz;семейная собственность;m;
+Familienbetrieb;семейное предприятие;m;familienbetriebe
+Fassade;фасад;f;fassaden
+fauchen;шипеть (о кошке);v;faucht
+Faustregel;эмпирическое правило;f;faustregeln
+feierlich;торжественный;;feierliche
+Feilschen;торг (торговаться);n;
+fein;тонкий, изысканный;;feine
+fernhalten;держать подальше;v;
+Fernsehkrimi;телевизионный детектив;m;fernsehkrimis
+Fernsehnachricht;теленовость;f;fernsehnachrichten
+Fernsehsendung;телепередача;f;fernsehsendungen
+Feuilleton;фельетон, раздел культуры (газеты);n;
+finanzstark;финансово сильный;;finanzstarke
+Finanzverfassung;финансовое устройство (конституционное);f;
+Firmenübernahme;поглощение фирмы;f;firmenübernahmen
+Fitnessprogramm;фитнес-программа;n;
+Fledermaus;летучая мышь;f;fledermäusen
+Floskel;пустая фраза, клише;f;
+Fluch;проклятие;m;
+Fluktuation;текучесть (кадров);f;
+fraglich;сомнительный;;
+Frankfurt;Франкфурт;N;
+freigeschaltet;разблокированный, открытый (доступ);;freigeschalteter
+Freiheitsstrafe;лишение свободы;f;freiheitsstrafen
+Freikaufen;выкуп (на свободу);n;
+freilassen;освобождать;v;freigelassen
+Freispruch;оправдательный приговор;m;
+Fressfeind;хищник (естественный враг);m;fressfeinde
+Friseurbesuch;поход к парикмахеру;m;friseurbesuchen
+Fruchtfleisch;мякоть;n;
+Frühaufsteher;жаворонок (кто рано встаёт);m;frühaufstehern
+frühmorgens;рано утром;;
+Frühwarnsystem;система раннего оповещения;n;
+Fußnote;сноска;f;
+Fußstapfen;следы (in die Fußstapfen treten — идти по стопам);pl;
+Fächergrenzen;границы дисциплин;pl;
+Füllwort;слово-паразит;n;füllwörter
+fünfeinhalb;пять с половиной;;
+fünftens;в-пятых;;
+geballt;концентрированный, сжатый;;geballtes
+Geburtenrückgang;снижение рождаемости;m;
+Gebührenordnung;тарифная сетка (порядок сборов);f;
+gedanklich;мысленный;;gedankliche
+geduldig;терпеливый;;
+Gedächtniskonsolidierung;консолидация памяти;f;
+Geflügelbestand;поголовье птицы;m;
+geformt;сформированный;;
+gefühlt;ощущаемый, субъективный;;gefühlter
+Gegenbeispiel;контрпример;n;gegenbeispiele
+Gegenseite;противная сторона;f;
+gegenseitig;взаимный;;
+gegensteuern;противодействовать;v;gegenzusteuern
+gegenüberstehen;противостоять, относиться (к чему-л.);v;gegenüberstand
+Gehaltserhöhung;повышение зарплаты;f;
+Gehirnjogging;тренировка мозга;n;
+gelassen;спокойнее;;gelassener
+gelassen;более спокойный;;gelassenere
+Geldbetrag;денежная сумма;m;geldbetrags
+Geldpolitik;денежная политика;f;
+Geldstrafe;денежный штраф;f;geldstrafen
+Geldwert;стоимость денег;m;
+gelebt;прожитый, практикуемый;;gelebte gelebten
+gelegentlich;иногда, случайный;;
+Geltungsbereich;сфера действия;m;
+geläufig;распространённый, привычный;;geläufige
+gemeinnützig;общественно полезный, некоммерческий;;gemeinnützige
+Genauigkeit;точность;f;
+Genehmigungsverfahren;процедура согласования;n;
+Generationenvertrag;договор поколений;m;
+genügend;достаточный;;
+geopolitisch;геополитический;;
+gequält;вымученный, измученный;;gequälten
+geradebiegen;исправлять, улаживать;v;biegen
+geregelt;упорядоченный, урегулированный;;geregelter
+geregelt;упорядоченное;n;geregelte
+gereizt;раздражённый;;gereizter
+Gerichtsfilmen;фильмы о суде;pl;
+Gerichtsverhandlung;судебное заседание;f;
+geringfügig;незначительный;;geringfügigen
+Geringverdiener;малооплачиваемый работник;m;
+Germany;Германия (англ.);N;
+Geräusch;звук, шум;n;geräusche
+geschädigt;повреждённый, пострадавший;;geschädigtem
+Geschäftspartner;деловой партнёр;m;
+Gesichtsausdruck;выражение лица;m;gesichtsausdrücken
+Geständnis;признание (вины);n;geständnisses
+gestört;нарушенный;;gestörte
+Gesundheitsamt;санэпидемслужба (ведомство здравоохранения);n;gesundheitsämtern
+getrost;спокойно, смело;;
+gewachsen;выросший, сложившийся;;gewachsene
+Gewebe;ткань;n;
+gewichten;взвешивать, расставлять приоритеты;v;gewichtet
+gewichtig;весомый;;gewichtige
+gewiss;определённый, несомненно;;
+gewissenhaft;добросовестный;;
+Gipfeli;круассан (швейц.);n;
+Glaubwürdigkeit;достоверность, доверие;f;
+gleichermaßen;в равной мере;;
+gleichgültig;безразличный;;
+gliedern;расчленять, структурировать;v;gegliedert
+Globus;глобус, земной шар;m;
+Goethe-Prüfung;экзамен Гёте-института;f;
+Graz;Грац;N;
+grob;грубый;;
+Großkonzern;крупный концерн;m;großkonzerne großkonzernen
+Großteil;большая часть;m;
+großzügig;щедрый;;
+Grundbedürfnis;основная потребность;n;grundbedürfnisse
+Grundbuch;поземельная книга;n;
+Grundgedanke;основная мысль;m;grundgedanken
+Grundproblem;основная проблема;n;
+Grundsatz;принцип;m;grundsätze
+Grundsatzfrage;принципиальный вопрос;f;
+Gutachten;экспертное заключение;n;
+Guthaben;остаток на счёте, кредит;n;
+gänzlich;полностью;;
+Handelnder;действующее лицо;m;handelnden handelnde
+Handgelenk;запястье;n;
+Harvard-Universität;Гарвардский университет;N;
+Hauptverfahren;основное производство (суд);n;
+Hauptverhandlung;основное судебное разбирательство;f;
+Hausdurchsuchung;обыск в доме;f;
+Hebel;рычаг;m;
+heftig;сильный, бурный;;heftige heftiger
+heikel;щекотливый;;
+Heimtier;домашнее животное;n;heimtiere
+Heimweg;путь домой;m;
+Herablassung;снисходительность;f;
+herankommen;подходить, добраться (до);v;herangekommen
+heranziehen;привлекать;v;herangezogen
+herausfordern;бросать вызов;v;
+Hermann;Германн (имя);N;
+heroisch;героический;;
+Herrin;хозяйка;f;
+hervorgehen;вытекать, следовать (из);v;hervorgeht
+hervorragen;выдаваться (hervorragend — превосходный);v;hervorragend
+Hidden;Hidden Champions — «скрытые чемпионы»;N;
+hinausgehen;выходить (за пределы);v;hinausgeht
+hinnehmbar;приемлемый;;
+hinreichend;достаточный;;hinreichender
+Hinsicht;отношение (in dieser Hinsicht — в этом отношении);f;
+Hintergrundrauschen;фоновый шум;n;
+hinzufügen;добавлять;v;
+hinzuziehen;привлекать (специалиста);v;
+Hirnaktivität;активность мозга;f;
+Hirnforscher;исследователь мозга;m;
+Hirnforschung;исследование мозга;f;
+Hirnregion;область мозга;f;hirnregionen
+Hirsch;олень;m;hirsche
+Historiker;историк;m;
+hitzebedingt;вызванный жарой;;hitzebedingten
+hochgebildet;высокообразованный;;hochgebildeten
+hochgerüstet;высокотехнологичный, хорошо оснащённый;;hochgerüstete
+Hoheitsrecht;суверенное право;n;hoheitsrechte
+Humanmedizin;медицина (человека);f;
+Hyperinflation;гиперинфляция;f;
+händeringend;отчаянно, во что бы то ни стало;;
+Häufigkeit;частота;f;
+Hörverstehen;аудирование;n;
+illustrieren;иллюстрировать;v;
+Inanspruchnahme;использование, обращение (к услуге);f;
+infizieren;заражать;v;infizierten
+Inflationsrate;уровень инфляции;f;
+Ingenieursstellen;вакансии инженеров;pl;
+Inhaber;владелец;m;
+Inhaberin;владелица;f;
+Initiative;инициатива;f;initiativen
+innehalten;останавливаться (на миг);v;innehält
+Innere;внутреннее;n;inneren
+inner;внутренний;;innere innerer
+Innovation;инновация;f;innovationen
+Innsbruck;Инсбрук;N;
+insbesondere;в особенности;;
+Insellösung;изолированное решение;f;insellösungen
+Insolvenz;банкротство;f;
+instinktiv;инстинктивный;;
+irgend;какой-нибудь (irgendein);;
+irgendwie;как-нибудь;;
+irgendwo;где-нибудь;;
+ironischerweise;по иронии;;
+IT-Fachleute;IT-специалисты;pl;it-fachleut
+IT-System;IT-система;n;it-systeme
+italienisch;итальянский;;italienische
+Italienische;итальянский (язык);n;italienischen
+Jahresgebühr;годовой взнос;f;
+Jana;Яна (имя);N;
+jener;тот;;jene
+Jerome;Джером (имя);N;
+Jobangebot;предложение работы;n;
+jonglieren;жонглировать;v;
+Jurist;юрист;m;juristen
+Jury;жюри;f;
+Kaffeeküche;кухня для сотрудников;f;
+kalkulieren;рассчитывать;v;kalkulierten
+kanadisch;канадский;;kanadische
+Kapazität;мощность, ёмкость;f;
+Kardiologe;кардиолог;m;kardiologen
+Kauf;покупка;m;käufe
+Kaufkraft;покупательная способность;f;
+keineswegs;ни в коем случае;;
+Kennnummer;идентификационный номер;f;kennnummern
+Kernaussage;главное утверждение;f;
+Kernthese;главный тезис;f;
+Kfz-Zulassung;регистрация автомобиля;f;kfz-zulassungen
+Kinderzimmer;детская;n;
+kindlich;детский;;
+Klassiker;классик, классика;m;
+klassisch;классический;;klassische
+Klausel;оговорка, пункт (договора);f;
+Kleinstadt;маленький город;f;kleinstädten
+Kleintierpraxis;ветклиника для мелких животных;f;
+Kläranlage;очистные сооружения;f;
+knallhart;жёсткий;;knallharten
+Know-how;ноу-хау;n;
+Knowledge;знание (англ.);N;
+Koch-Institut;Институт Роберта Коха;N;
+kollektiv;коллективный;;kollektive
+Komfort;комфорт;m;
+kommunistisch;коммунистический;;kommunistische
+kompatibel;совместимый;;
+Kompatibilismus;компатибилизм;m;
+kompetent;компетентный;;
+Konkurrent;конкурент;m;konkurrenten
+Kontaktstelle;контактный пункт;f;kontaktstellen
+Kontext;контекст;m;
+kontinuierlich;непрерывный;;
+Konvention;конвенция;f;
+Konzentrationsstörung;нарушение концентрации;f;konzentrationsstörungen
+konzentrieren;концентрировать;v;
+Konzept;концепция;n;
+Kopfhaut;кожа головы;f;
+Kopfhörer;наушники;m;kopfhörern
+koreanisch;корейский;;koreanischen
+kosteninduziert;вызванный издержками;;kosteninduzierten
+kostspielig;дорогостоящий;;
+Krankheitserreger;возбудитель болезни;m;
+Krankheitsfall;случай болезни;m;krankheitsfälle
+Kreuzband;крестообразная связка;n;
+Krieg;война;m;krieges
+Kriminologe;криминолог;m;kriminologen
+Kuhstall;коровник;m;
+kulinarisch;кулинарный;;kulinarische
+Kulturbetrieb;культурная индустрия;m;kulturbetriebs
+Kulturpessimist;культурный пессимист;m;kulturpessimisten
+kühlen;охлаждать;v;kühlt
+Labrador;лабрадор;m;
+Labyrinth;лабиринт;n;labyrinths
+Landesgrenze;государственная граница;f;landesgrenzen
+Landmaschinenbau;сельхозмашиностроение;m;
+Landtierärzte;сельские ветеринары;pl;
+Landwirt;фермер;m;landwirte
+lebendig;живой;;lebendige
+lebensfremd;оторванный от жизни;;
+Lebensgewohnheit;образ жизни, привычка;f;lebensgewohnheiten
+Lebensraum;среда обитания;m;lebensräume
+Lebenszufriedenheit;удовлетворённость жизнью;f;
+legal;законный;;legalem
+Legalitätsprinzip;принцип законности;n;
+Legende;легенда;f;
+Lehrbuch;учебник;n;
+Leidwesen;сожаление (zu meinem Leidwesen — к моему сожалению);n;
+Leistungsbereitschaft;готовность к работе (усердие);f;
+Leitzins;ключевая ставка;m;
+Lernender;учащийся;m;lernende
+Lerninhalt;учебное содержание;m;lerninhalte
+Leseförderung;поддержка чтения;f;
+Lesegerät;устройство для чтения;n;
+Lesekenntnissen;навыки чтения;pl;
+Lesekultur;культура чтения;f;
+Leserschaft;читатели;f;
+Leserschicht;слой читателей;f;leserschichten
+Libet;Либет (фамилия исследователя);N;
+Lichtpunkt;светлая точка;m;
+Liechtenstein;Лихтенштейн;N;
+Liefertermin;срок поставки;m;
+Lissabon;Лиссабон;N;
+literarisch;литературный;;literarische
+Literaturkritik;литературная критика;f;
+Literaturkritiker;литературный критик;m;
+locken;манить;v;
+logisch-argumentierend;логико-аргументирующий;;logisch-argumentierenden
+Lohn-Preis-Spirale;спираль зарплат и цен;f;
+Lohnanpassung;корректировка зарплаты;f;lohnanpassungen
+London;Лондон;N;
+Londoner;лондонский;;
+lotsen;проводить, направлять;v;
+Luxemburg;Люксембург;N;
+lächerlich;смешной, нелепый;;
+ländlich;сельский;;ländlichen
+lückenlos;без пробелов, полный;;lückenlosen
+Machtunterschiede;различия во власти;pl;
+Made;личинка (wie die Made im Speck — как сыр в масле);f;
+Management-Buy-out;выкуп компании менеджментом;n;
+Managementseminaren;семинары для менеджеров;pl;
+mancher;некоторый;;manches
+Mark;марка (валюта);f;
+Marktpreis;рыночная цена;m;marktpreise
+massiv;массивный, сильный;;massivem
+Mathenoten;оценки по математике;pl;
+Maus;мышь;f;mäusen
+maßlos;безмерный;;
+Medienerziehung;медиаобразование;f;
+Medium;медиа, средство;n;
+Meerschweinchen;морская свинка;n;
+mehrfach;многократный;;
+Meinungsverschiedenheit;разногласие;f;
+meist;большинство, чаще всего;;meiste
+Melange;меланж (кофе с молоком, австр.);f;
+Melderegister;регистр населения;n;
+Melodie;мелодия;f;
+Menschenwürde;человеческое достоинство;f;
+merklich;заметный;;
+Merkmal;признак;n;merkmale
+Messung;измерение;f;messungen
+metaphysisch;метафизический;;
+Milchkuh;дойная корова;f;milchkühen
+Millisekunde;миллисекунда;f;millisekunden
+Mindestmaß;минимум;n;
+Ministerium;министерство;n;ministerien
+Mischung;смесь;f;
+Missbrauch;злоупотребление;m;
+mithilfe;с помощью;;
+mitleidig;сочувственный;;mitleidiges
+mitreißen;увлекать;v;
+Mittagsschlaf;дневной сон;m;
+mittelständisch;среднего бизнеса;;mittelständische
+mitunter;порой;;
+Mitwirkung;участие;f;
+monatelang;многомесячный;;monatelanger
+Monatsende;конец месяца;n;
+moralisch;моральный;;moralisches
+Motiv;мотив;n;
+möglicherweise;возможно;;
+möglichst;по возможности;;
+mühsam;трудный, кропотливый;;mühsamen
+Mündlichkeit;устность;f;
+Nachahmer;подражатель;m;nachahmern
+Nachbarschaftsfest;соседский праздник;n;
+Nachbarstadt;соседний город;f;
+Nachfolgegesetz;закон-преемник;n;
+nachfrageinduziert;вызванный спросом;;nachfrageinduzierten
+Nachlässigkeit;небрежность;f;
+nachprüfen;перепроверять;v;nachzuprüfen
+Nachrichtensprecher;диктор новостей;m;
+nachträglich;последующий, задним числом;;nachträgliche
+nachwirken;продолжать действовать;v;nachwirkt
+Nachzügler;отстающий;m;
+nahelegen;предлагать, наводить на мысль;v;nahelegten
+naheliegend;очевидный;;naheliegende
+Nassreinigung;влажная чистка;f;
+naturgemäß;естественно;;
+Naturgesetz;закон природы;n;
+naturnah;ближе к природе;;naturnäher
+Nebenkostenabrechnung;расчёт коммунальных платежей;f;
+Nebensatz;придаточное предложение;m;nebensätze
+neigen;склоняться;v;
+nennenswert;заслуживающий упоминания;;nennenswertem
+Nervensystem;нервная система;n;nervensystems
+Nerz;норка;m;nerzen
+neuartig;новый, новаторский;;neuartige
+Neuerung;новшество;f;neuerungen
+Neugründung;новое основание (фирмы);f;
+neunzehnte;девятнадцатый;;neunzehnten
+Neurobiologe;нейробиолог;m;neurobiologen
+neurobiologisch;нейробиологический;;neurobiologischen
+neurobiologisch;нейробиологический;;neurobiologische
+Neurogenese;нейрогенез;f;
+Neuroplastizität;нейропластичность;f;
+New;New York — Нью-Йорк;N;
+niedergelegt;зафиксированный (письменно);;niedergelegten
+Nische;ниша;f;nischen
+Nischentechnologie;нишевая технология;f;
+Nominalstil;именной стиль;m;
+Norm;норма;f;normen
+normativ;нормативный;;normative
+Not;нужда, беда;f;
+Notwendigkeit;необходимость;f;
+Novellierung;поправка (к закону);f;
+Nutzerin;пользовательница;f;nutzerinnen
+Nutztierärzte;ветеринары сельхозживотных;pl;
+Nutztierärzte;ветеринары сельхозживотных;pl;nutztierärzten
+Nutzung;использование;f;
+näher;ближе, подробнее;;
+Objekt;объект;n;
+objektiv;объективный;;objektiven objektivste
+Onkologe;онколог;m;onkologen
+Onlinehändler;онлайн-продавец;m;
+opfern;жертвовать;v;opfert
+optimieren;оптимизировать;v;
+Option;вариант, опция;f;optionen
+Orientierung;ориентация;f;
+Ostwestfale;житель Восточной Вестфалии;m;ostwestfalen
+Pachteinnahmen;доходы от аренды;pl;
+Passagierflugzeug;пассажирский самолёт;n;
+Patent;патент;n;patente
+pathologisch;патологический;;pathologischen
+Personenkennziffer;личный идентификационный номер;f;
+Pfad;тропа, путь;m;pfade pfaden
+Pflegeheim;дом престарелых;n;
+Phase;фаза;f;
+Philosoph;философ;m;philosophen
+Physiologe;физиолог;m;
+PIN;PIN-код;f;
+Politikwissenschaftler;политолог;m;
+Polizeibericht;полицейский протокол;m;polizeiberichts
+Portugiesische;португальский (язык);n;portugiesischen
+Posten;должность, пост, позиция (в счёте);m;
+Praxisschild;табличка практики (врача);n;
+Preisdruck;ценовое давление;m;
+Preisniveau;уровень цен;n;preisniveaus
+pressen;прессовать, давить;v;presst
+Privatwirtschaft;частный сектор;f;
+Privileg;привилегия;n;
+Privilegierter;привилегированный;m;privilegierten privilegierte
+Probe;проба, репетиция;f;proben
+Problemlösung;решение проблемы;f;
+Produktionsstandort;производственная площадка;m;produktionsstandorte
+produktiv;продуктивный;;produktive
+Profil;профиль;n;profile
+Prominenter;знаменитость;m;prominente
+Protokollierung;протоколирование;f;
+Prozedur;процедура;f;
+Prozess;процесс (судебный);m;prozessen prozesses prozeß
+Prägnanz;чёткость, ёмкость;f;
+Prägung;отпечаток, склад (характера);f;prägungen
+präzis;точный;;präziser
+Prüfungspraxis;экзаменационная практика;f;
+psychisch;психический;;psychische psychischen
+Psychologe;психолог;m;psychologen
+Pubertät;пубертат;f;
+Publikumsliebling;любимец публики;m;publikumslieblinge
+Punktabzug;снятие баллов;m;
+Pute;индейка;f;puten
+Radiosendung;радиопередача;f;radiosendungen
+Rahmen;рамки;m;rahmens
+rasten;отдыхать (делать привал);v;rastet
+Ratenzahlung;оплата в рассрочку;f;
+Ratgeber;справочник, советчик;m;
+Ratte;крыса;f;ratten
+rau;более грубый;;rauerer
+reaktivieren;снова активировать;v;
+Rechtmäßigkeit;законность;f;
+Rechtsmittel;средство правовой защиты (обжалование);n;
+Redensart;оборот речи, поговорка;f;
+reflexhaft;рефлекторный;;
+Regelbruch;нарушение правила;m;
+Regie;режиссура;f;
+reiben;тереть;v;reibt
+Reichstag;Рейхстаг;m;
+reiflich;тщательный (nach reiflicher Überlegung);;reiflicher
+reinvestieren;реинвестировать;v;reinvestiert
+reo;in dubio pro reo — сомнения в пользу обвиняемого;N;
+Republik;республика;f;
+Resistenzgene;гены устойчивости;pl;
+Revision;ревизия, кассация;f;
+Rezession;рецессия;f;
+richten;направлять;v;
+Ritual;ритуал;n;ritualen
+Robbe;тюлень;f;robben
+Robert;Роберт (имя);N;
+roden;вырубать (лес);v;gerodet
+rosten;ржаветь;v;rostet
+ruhiggestellt;обездвиженный (успокоенный);;
+rätselhaft;загадочный;;
+räumlich;пространственный;;räumliche
+Röntgengerät;рентгеновский аппарат;n;
+Rückgrat;позвоночник, опора;n;
+Rücklage;резерв (финансовый);f;rücklagen
+Rückschlag;неудача, откат;m;rückschläge
+sachbezogen;предметный, по существу;;sachbezogenes
+Sachtext;научно-популярный текст;m;sachtexte
+Sachverhalt;обстоятельства дела;m;sachverhalte
+Sachverständiger;эксперт;m;sachverständige
+Sahne;сливки;f;
+Salmonelle;сальмонелла;f;salmonellen
+Sanktion;санкция;f;sanktionen
+Sauerland;Зауэрланд (регион);N;
+Schal;шарф;m;schale
+Schattenseite;обратная сторона;f;schattenseiten
+Schattenwurf;отбрасывание тени;m;schattenwurfs
+schattig;тенистый;;schattige
+Schichtsystem;сменная система;n;
+schlafend;спящий;;schlafende schlafendes
+Schlaganfall;инсульт;m;
+Schlagobers;взбитые сливки (австр.);n;
+Schlagzeile;заголовок;f;schlagzeilen
+Schneidezahn;резец (зуб);m;schneidezähne
+schonend;щадящий;;schonende
+Schraube;винт;f;schrauben
+Schraubenhersteller;производитель винтов;m;schraubenherstellers
+Schreibtisch;письменный стол;m;
+schroff;резкий;;
+Schuldenstand;уровень долга;m;
+Schuldfähigkeit;вменяемость;f;
+Schuldgefühl;чувство вины;n;schuldgefühlen
+schuldhaft;виновный;;
+Schuldner;должник;m;
+Schuldprinzip;принцип вины;n;
+schutzlos;беззащитный;;
+Schwachstelle;слабое место;f;
+Schwanz;хвост;m;
+Schweinestall;свинарник;m;
+Schwellenwert;пороговое значение;m;
+schwerlich;вряд ли;;
+Schätzung;оценка;f;schätzungen
+sechshundertseitig;шестисотстраничный;;sechshundertseitigen
+sechstens;в-шестых;;
+sechzigmal;шестьдесят раз;;
+sehnen;тосковать;v;sehnt
+seither;с тех пор;;
+Selbstbehauptung;самоутверждение;f;
+Selbstkontrolle;самоконтроль;f;
+Seniorchef;старший шеф;m;
+sensibel;чувствительный;;sensible
+servus;привет (австр./южн.);;
+Siebzigerjahre;семидесятые годы;pl;siebzigerjahren
+Silbe;слог;f;
+Simon;Симон (имя);N;
+sklavisch;рабский;;sklavischen
+somit;таким образом;;
+Sonntagsrede;воскресная речь (пустые слова);f;sonntagsreden
+souverän;суверенный, уверенный;;
+soziologisch;социологический;;soziologischer
+Spann;подъём (стопы);m;spanne
+Sparer;вкладчик;m;
+sparsam;экономный;;sparsamer
+spektakulär;эффектный;;
+sperrig;громоздкий;;sperrige
+Spezialisierung;специализация;f;
+Spezialschrauben;специальные винты;pl;
+Spielprogramm;игровая программа;n;
+Spielraum;свобода действий;m;spielräume
+Spirale;спираль;f;
+Sprachform;языковая форма;f;sprachformen
+Sprachkompetenz;языковая компетенция;f;
+Sprachpfleger;блюститель языка;m;
+Sprachraum;языковое пространство;m;
+Sprachunterricht;обучение языку;m;
+Sprachverwirrung;смешение языков;f;
+Spruch;изречение;m;
+spöttisch;насмешливый;;
+spürbar;ощутимый;;
+Staatsanwalt;прокурор;m;staatsanwälte
+Staatsgewalt;государственная власть;f;
+Stadtrand;окраина;m;
+Stammhaus;головная компания;n;
+Standarddeutsch;литературный немецкий;n;
+Standardform;стандартная форма;f;standardformen
+Standardwerk;фундаментальный труд;n;
+Startrecht;право на старт;n;
+Statistiker;статистик;m;
+staunen;удивляться;v;
+Stechmücke;комар;f;stechmücken
+Steueridentifikationsnummer;налоговый идентификационный номер;f;steuer-identifikationsnummer
+Steuerungsfähigkeit;способность к самоконтролю;f;
+Stoffwechsel;обмен веществ;m;
+Strafrecht;уголовное право;n;
+Strafverteidiger;защитник по уголовным делам;m;strafverteidigern
+strapazieren;напрягать, злоупотреблять;v;strapazierte
+streuen;разбрасывать;v;
+strikt;строгий;;
+Stromvertrag;договор на электричество;m;
+sträflich;непростительный;;
+Studienplatz;место в вузе;m;studienplätze
+Substantiv;существительное;n;substantive
+Subtyp;подтип;m;
+Suchtklinik;наркологическая клиника;f;
+Suchtverhalten;зависимое поведение;n;
+Supermarktkasse;касса супермаркета;f;
+Sydney;Сидней;N;
+Säugetier;млекопитающее;n;säugetieren
+Säumnisgebühr;пеня за просрочку;f;
+Süddeutschland;Южная Германия;N;
+Südtirol;Южный Тироль;N;
+Tagessatz;дневная ставка;m;tagessätzen
+Tarifverhandlung;тарифные переговоры;f;tarifverhandlungen
+Tatverdacht;подозрение в преступлении;m;
+Taxifahrer;таксист;m;taxifahrern
+Teilhabe;участие;f;
+temporeich;динамичный;;temporeiche
+Teuerungswelle;волна подорожания;f;
+Textnachricht;текстовое сообщение;f;textnachrichten
+the;the (англ. артикль);N;
+Theologe;теолог;m;theologen
+tiefgehend;глубокий;;
+tiefgreifend;глубокий, коренной;;tiefgreifenden
+Tierarztbesuch;визит к ветеринару;m;
+Tiergesundheit;здоровье животных;f;
+Tierkrankenversicherung;страховка для животных;f;tierkrankenversicherungen
+Tiermarkt;рынок животных;m;
+Tierpopulation;популяция животных;f;tierpopulationen
+Tierseuche;эпизоотия;f;
+Totgesagter;заживо похороненный;m;totgesagte
+Trainings-App;приложение для тренировок;f;trainings-apps
+Trampelpfad;протоптанная тропа;m;
+Transportbox;переноска;f;
+trauen;доверять;v;
+Trauer;скорбь;f;
+Traumschlaf;фаза быстрого сна;m;
+Trefferquote;процент попаданий;f;
+Trost;утешение;m;
+trügen;обманывать;v;
+Tugend;добродетель;f;
+Tumor;опухоль;m;
+Ukraine;Украина;N;
+Ultraschall;ультразвук;m;
+umfangreich;обширный;;umfangreichen umfangreicher
+umfassend;всеобъемлющий;;umfassende
+umrissen;очерченный;;umrissenen
+umschlagen;резко меняться;v;
+umsetzen;реализовывать;v;umzusetzen
+Umstellung;перестройка;f;
+Umweltwissenschaft;наука об окружающей среде;f;umweltwissenschaften
+Umzugskarton;коробка для переезда;m;umzugskartons
+Unabhängigkeit;независимость;f;
+unausgesprochen;невысказанный;;
+unberechtigt;необоснованный;;
+unbeschadet;невредимый, без ущерба;;
+unbewusst;неосознанный;;
+undemokratisch;недемократичный;;
+uneinig;несогласный;;
+unempfindlich;нечувствительный;;
+unerheblich;несущественный;;
+unerschöpflich;неисчерпаемый;;unerschöpflichen
+unfrei;несвободный;;
+ungenau;неточный;;
+ungenutzt;неиспользованный;;
+ungeschrieben;неписаный;;ungeschriebener
+unhöflich;невежливый;;
+Union;союз;f;
+Universitätsstadt;университетский город;f;universitätsstädten
+unkompliziert;несложный;;
+unmittelbar;непосредственный;;unmittelbarer
+unrealistisch;нереалистичный;;unrealistischer
+Unschuld;невиновность;f;
+unschuldig;невиновный;;unschuldige
+Unschuldsvermutung;презумпция невиновности;f;
+untereinander;между собой;;
+Unterhaltungsliteratur;развлекательная литература;f;
+Unternehmensberater;консультант по управлению;m;
+Unterscheidung;различение;f;
+unterschätzen;недооценивать;v;unterschätzt
+unterschätzend;недооценивающий;;unterschätzendes
+unterstehen;подчиняться;v;
+Untersuchungshaft;предварительное заключение;f;
+Untersuchungshäftling;подследственный;m;untersuchungshäftlinge
+untrennbar;неотделимый;;
+unumstritten;бесспорный;;unumstrittene
+unverhohlen;неприкрытый;;unverhohlener
+unverkennbar;безошибочный, явный;;
+unverständlich;непонятный;;unverständliche
+Unverständlichkeit;непонятность;f;
+unverzüglich;незамедлительно;;
+unzählig;бесчисленный;;unzählige
+Varietät;разновидность (языка);f;
+veranstalten;проводить, устраивать;v;
+verbeißen;вгрызаться (sich verbeißen in);v;
+verblüffen;поражать, ошеломлять;v;verblüffte
+verbracht;проведённый (о времени);;verbrachten
+verdienend;зарабатывающий;;verdienender
+Verdrängung;вытеснение;f;
+Verdrängungseffekten;эффекты вытеснения;pl;
+Vereinfachung;упрощение;f;
+vereinzeln;разъединять (vereinzelt — единичный);v;vereinzelt
+Verfasser;автор;m;
+verfassunggebend;учредительный;;verfassunggebende
+verfassungsfeindlich;антиконституционный;;verfassungsfeindliche
+Verfassungsrechtler;специалист по конституционному праву;m;
+verfassungswidrig;неконституционный;;
+Verflechtung;переплетение;f;
+verfälschen;искажать;v;verfälsche
+Vergehen;проступок;n;
+Vergleichspersonen;контрольная группа;pl;
+vergleichsweise;сравнительно;;
+Verhaftung;арест;f;
+verhaken;зацепляться;v;
+Verhaltensmuster;модель поведения;n;
+Verhaltensänderung;изменение поведения;f;verhaltensänderungen
+Verhaltensökonomie;поведенческая экономика;f;
+Verhandeln;ведение переговоров;n;
+verhandeln;вести переговоры;v;verhandelt
+Verhandler;переговорщик;m;
+Verhandlungsmacht;переговорная сила;f;
+Verhandlungspartner;партнёр по переговорам;m;
+Verhandlungsvereinbarung;соглашение о переговорах;f;
+verknüpfen;связывать;v;verknüpft
+Verknüpfung;связь;f;
+verleihen;придавать, вручать;v;verleiht
+verlesen;зачитывать;v;
+verlocken;соблазнять (verlockend — заманчивый);v;verlockend
+verlängert;продлённый;;verlängertem
+vermindern;уменьшать;v;verminderte
+vermögen;быть в состоянии;v;vermag
+vernommen;допрошенный, услышанный;;
+versachlichen;делать предметным;v;
+verschlagen;заносить (судьбой);v;verschlug
+verschleiert;скрытый, завуалированный;;
+verschweigen;умалчивать;v;
+versetzen;переводить, перемещать;v;versetzt
+Versorgung;обеспечение, обслуживание;f;
+Verstimmung;раздражение, размолвка;f;
+verstummt;замолкший;;
+Verständigung;взаимопонимание;f;
+Versuchsanordnung;план эксперимента;f;
+verteidigen;защищать;v;
+Verteidiger;защитник;m;
+Verteuerung;подорожание;f;
+verunsichern;вызывать неуверенность;v;
+Verunsicherung;неуверенность;f;
+Verurteilung;осуждение;f;verurteilungen
+Verwaltungsbeschäftigten;сотрудники администрации;pl;
+Verwaltungsinformatiker;специалист по ИТ в госуправлении;m;
+verwischen;стирать, размывать;v;
+verwundbar;уязвимый;;
+Verwurzelung;укоренённость;f;
+Verzögerung;задержка;f;
+veröden;пустеть;v;
+Veterinärbehörden;ветеринарные ведомства;pl;
+Videoplattform;видеоплатформа;f;videoplattformen
+vielbeachtet;широко обсуждаемый;;vielbeachtete
+vielerorts;во многих местах;;
+Vielfalt;многообразие;f;
+vielfältig;разнообразный;;vielfältiges
+vierbeinig;четвероногий;;vierbeinigen
+vierte;четвёртый;;vierter viert
+Viertelstunde;четверть часа;f;
+viertens;в-четвёртых;;
+Virologe;вирусолог;m;virologen
+Volk;народ;n;volke
+Volksmund;народная речь;m;
+vollwertig;полноценный;;vollwertige
+voranstellen;ставить вперёд;v;
+voraussetzen;предполагать;v;voraussetzt
+vorbehalten;оставлять за собой;v;
+vordringen;продвигаться;v;vordringt
+Vorerkrankter;человек с хроническим заболеванием;m;vorerkrankte
+Vorgehen;образ действий;n;
+vorgesehen;предусмотренный;;vorgesehenen
+vorhanden;имеющийся;;vorhandene vorhandenem vorhandenen
+vorhersagen;предсказывать;v;
+vorliegen;иметься;v;vorliegt
+Vormerkung;предварительная запись;f;
+Vorprodukt;полуфабрикат;n;vorprodukte
+vorschnell;поспешный;;
+Vorsitzender;председатель;m;vorsitzende
+vorsorglich;предусмотрительно;;
+Vorstrafe;судимость;f;vorstrafen
+vorwiegen;преобладать (vorwiegend — преимущественно);v;vorwiegend
+Wachbleiben;бодрствование;n;
+wachhalten;поддерживать (интерес), не давать уснуть;v;
+Waffe;оружие;f;
+Wahrheitsfindung;установление истины;f;
+Wahrnehmung;восприятие;f;
+Wallisertiitsch;валлисский диалект;N;
+wandeln;превращать;v;gewandelt
+Warenkorb;потребительская корзина;m;warenkorbs
+wasserdicht;водонепроницаемый, железный (аргумент);;
+wechselseitig;взаимный;;
+weglassen;опускать;v;weggelassen
+wehen;дуть, развеваться;v;weht
+wehrhaft;способный к обороне;;wehrhaften
+Weimarer;веймарский;;
+weitaus;гораздо;;
+weitergeben;передавать;v;
+weitergehen;продолжаться;v;weitergeht
+weitreichend;далеко идущий;;weitreichende
+Weltgesundheitsorganisation;Всемирная организация здравоохранения;f;
+Weltliteratur;мировая литература;f;
+Weltmarkt;мировой рынок;m;
+Weltmarktführer;мировой лидер рынка;m;
+weltweit;по всему миру;;
+Wendepunkt;поворотный момент;m;wendepunkten
+wenngleich;хотя;;
+werben;рекламировать;v;
+werten;оценивать;v;gewertet
+Wertung;оценка;f;
+Wesen;существо, сущность;n;
+West-Nil-Virus;вирус Западного Нила;n;
+Widerstand;сопротивление;m;widerstände
+wiederholt;неоднократный;;wiederholtes
+Wiederholungsstudien;повторные исследования;pl;
+wiederum;в свою очередь;;
+Wiedervereinigung;воссоединение;f;
+Wienbesuch;поездка в Вену;m;
+Wildbahn;дикая природа;f;
+Wildvogel;дикая птица;m;wildvögeln
+willkürlich;произвольный;;
+Windkraft;энергия ветра;f;
+Wirtschaftsleistung;экономическая мощь;f;
+Wirtschaftsstrafverfahren;процесс по экономическим преступлениям;n;
+Wischen;свайп (вытирание);n;wischens
+Wissensstand;уровень знаний;m;
+Wissensvorsprung;преимущество в знаниях;m;
+wochenlang;неделями;;
+Wohlhabender;состоятельный человек;m;wohlhabenden wohlhabende
+wohltuend;приятный, благотворный;;
+wolfssicher;защищённый от волков;;wolfssichere
+wonach;согласно которому;;
+Wortpaar;пара слов;n;wortpaare
+Wortschatz;словарный запас;m;
+Wut;ярость;f;
+Währung;валюта;f;
+York;New York — Нью-Йорк;N;
+Zahlenrätsel;числовая головоломка;n;
+Zahnspezialisten;стоматологи;pl;
+Zecke;клещ;f;zecken
+Zeitalter;эпоха;n;
+Zeitdruck;нехватка времени;m;
+zeitigen;приносить (результаты);v;zeitigt
+Zeitraffer;ускоренная съёмка;m;
+zeitweise;временами;;
+zementieren;цементировать, закреплять;v;
+Zentralbank;центральный банк;f;zentralbanken
+zersplittern;раздроблять;v;zersplitterte
+Zielkonflikt;конфликт целей;m;
+Zielwert;целевое значение;m;zielwerts
+zirkulieren;циркулировать;v;zirkulierten
+zirkuliert;циркулирует;;
+Zufall;случайность;m;zufälle
+zugegebenermaßen;надо признать;;
+zugehen;проходить, складываться;v;zugeht
+zugreifen;хватать, иметь доступ;v;zugegriffen
+zuhören;слушать;v;zuhört
+Zulauf;приток (людей);m;
+zumal;тем более что;;
+zuordnen;соотносить;v;zuzuordnen
+zurückdrehen;поворачивать назад;v;
+zurückhalten;сдерживать;v;zurückhält
+zurückhaltend;сдержанный;;zurückhaltender
+Zusammenfassung;резюме;f;
+zusammenführen;объединять;v;zusammenführt
+zusammengesetzt;сложное (слово);n;zusammengesetzte
+Zusammensetzung;состав;f;
+Zusatz;добавка, приписка;m;zusätze
+zusehends;на глазах;;
+zustellen;доставлять, вручать;v;zugestellt
+zwangsläufig;неизбежно;;
+Zweitausenderjahre;двухтысячные годы;pl;
+zweitens;во-вторых;;
+Zwischenraum;промежуток;m;zwischenräume
+zögerlich;нерешительный;;
+Ökologe;эколог;m;ökologen
+überblicken;обозревать;v;überblickt
+überdehnen;перерастягивать;v;
+überdies;кроме того;;
+Übergang;переход;m;
+übergehen;переходить;v;übergeht
+Übergewicht;лишний вес;n;
+übergreifend;общий, охватывающий;;übergreifendes
+überlagern;накладываться;v;
+überlang;сверхдлинный;;überlange
+überlasten;перегружать;v;überlastet
+Überprüfung;проверка;f;
+überregional;надрегиональный;;überregionalen
+überschlafen;отложить решение до утра;v;
+Überschreitung;превышение;f;
+Übertragung;передача;f;
+Übertritt;переход;m;
+Überwachung;наблюдение;f;
+überzufällig;неслучайный;;überzufälliger
+abbilden;+;;abbildet
+abfragen;+;;abfragt
+Absatz;+;;absätzen
+abschaffen;+;;abschafft
+abwägen;+;;abwägens
+abschießen;+;;abzuschießen
+Anbieter;+;;anbietern
+andeuten;+;;andeutet
+Angst;+;;ängste
+annehmen;+;;annimmt
+anschließend;+;;anschließenden
+ansehen;+;;ansieht
+Antrag;+;;antrags
+anwenden;+;;anzuwenden
+Artikel;+;;artikeln
+aufnehmen;+;;aufnimmt
+aufbauen;+;;aufzubauen
+auflösen;+;;aufzulösen
+ausschließen;+;;ausschließt
+ausbauen;+;;auszubauen
+ausgleichen;+;;auszugleichen
+ausrufen;+;;auszurufen
+Bank;+;;banken
+behandeln;+;;behandelten
+beide;+;;beidem
+belasten;+;;belastende
+Belgien;+;;belgiens
+Bereich;+;;bereichen
+Bestand;+;;beständen
+Bibliothek;+;;bibliotheken
+Blick;+;;blicken
+bleiben;+;;bliebe
+bloß;+;;bloßen
+bloß;+;;bloßer
+bloß;+;;bloßes
+breit;+;;breiteres
+Buch;+;;buches
+der;+;;derer
+durchsetzen;+;;durchsetzt
+einbrechen;+;;einbricht
+Einwohner;+;;einwohnern
+empfinden;+;;empfanden
+Englisch;+;;englischen
+Englisch;+;;englischen
+erfahren;+;;erfahrenen
+erhalten;+;;erhielten
+erzählen;+;;erzählens
+Fahrer;+;;fahrern
+Formular;+;;formularen
+Fuchs;+;;füchsen
+schaffen;+;;geschaffen
+Geschäftsjahr;+;;geschäftsjahren
+schützen;+;;geschützten
+Gespräch;+;;gesprächs
+sprechen;+;;gesprochene
+Gewalt;+;;gewalten
+Glas;+;;gläsern
+Glücksspiel;+;;glücksspiels
+günstig;+;;günstigere
+handeln;+;;handelns
+Haushalt;+;;haushalte
+Haushalt;+;;haushalten
+herstellen;+;;herstellt
+heißen;+;;hieße
+Hof;+;;höfen
+Hund;+;;hundes
+Konflikt;+;;konflikten
+Kreis;+;;kreisen
+lachen;+;;lachend
+Lärm;+;;lärms
+laufen;+;;laufenden
+Leser;+;;lesern
+letzte;+;;letztem
+Loch;+;;löchern
+Medikament;+;;medikamenten
+Nachbarland;+;;nachbarländern
+nachgeben;+;;nachgibt
+natürlich;+;;natürliche
+natürlich;+;;natürlichen
+Notfall;+;;notfällen
+nutzen;+;;nutzten
+oft;+;;öfter
+Ökosystem;+;;ökosystemen
+Parlament;+;;parlaments
+Pferd;+;;pferden
+Prüferin;+;;prüferinnen
+Raubtier;+;;raubtieren
+riskant;+;;riskantere
+scheitern;+;;scheiterns
+schneiden;+;;schnitten
+schießen;+;;schossen
+Schritt;+;;schritten
+Sinn;+;;sinne
+sorgfältig;+;;sorgfältigeren
+Staat;+;;staates
+Stoff;+;;stoffen
+Termin;+;;terminen
+teuer;+;;teurere
+Text;+;;textes
+Topf;+;;töpfen
+Übersetzer;+;;übersetzern
+Urteil;+;;urteilen
+Verein;+;;vereinen
+verstehen;+;;verstehens
+vertreten;+;;vertraten
+Vogel;+;;vögeln
+vorbeugen;+;;vorbeugend
+vorstellen;+;;vorgestellten
+wahrscheinlich;+;;wahrscheinlicher
+werfen;+;;warfen
+Weber;+;;webers
+weinen;+;;weinend
+wichtig;+;;wichtigstes
+Wildtier;+;;wildtieren
+wissen;+;;wissens
+Wörterbuch;+;;wörterbüchern
+wissen;+;;wussten
+Zeit;+;;zeiten
+zwingen;+;;zwingend
+Güter;товары, блага;pl;güter
+hüten;беречь, охранять (sich hüten — остерегаться);v;R
+räumen;убирать, освобождать;v;R
+einräumen;признавать, уступать;v;R
+Schranke;шлагбаум, барьер;f;schranken
+stiften;учреждать, создавать;v;R
+umbauen;перестраивать;v;R
+umgehend;незамедлительный;;A
+verhalten;вести себя (sich verhalten);v;verhält verhielt verhalten
+selbe;тот же самый;;selben selber selbes
+Schoß;колени, лоно;m;schoß schoße
+Original;оригинал;n;originals originale
+eigens;специально;;
+Ausleihe;выдача (книг);f;ausleihen
+`);

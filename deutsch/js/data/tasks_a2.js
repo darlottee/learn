@@ -31,7 +31,7 @@ _T('a2-1', {
         { t: 'Ich bin in Moskau geboren und dort zur Schule gegangen.', ru: 'Я родилась в Москве и там ходила в школу.' },
         { t: 'Danach habe ich an der Universität Biologie studiert.', ru: 'Потом я изучала биологию в университете.' },
         { t: 'Damals hatte ich wenig Geld, deshalb habe ich als Kellnerin gearbeitet.', ru: 'Тогда у меня было мало денег, поэтому я работала официанткой.' },
-        { t: 'Vor zwei Jahren kamen wir nach Deutschland.', ru: 'Два года назад мы приехали в Германию.' },
+        { t: 'Vor zwei Jahren sind wir nach Deutschland gekommen.', ru: 'Два года назад мы приехали в Германию.' },
         { t: 'Mein Ziel ist eine Stelle im Labor. Dafür brauche ich gute Deutschkenntnisse.', ru: 'Моя цель — место в лаборатории. Для этого мне нужно хорошо знать немецкий.' },
       ], why: 'Прошлое — в Perfekt (habe studiert, bin gegangen); haben, sein и приезд часто в Präteritum: hatte, war, kamen.' },
     { k: 'schreiben', title: 'Kurze Beschreibung: Mein Lebenslauf', ts: 'kurze einfache Beschreibung', words: 50,
@@ -40,9 +40,9 @@ _T('a2-1', {
       model: [
         { t: 'Ich heiße Elif und bin in Izmir geboren.', ru: 'Меня зовут Элиф, я родилась в Измире.' },
         { t: 'Nach der Schule habe ich eine Ausbildung als Friseurin gemacht.', ru: 'После школы я выучилась на парикмахера.' },
-        { t: 'Vor drei Jahren bin ich nach Köln gezogen, weil mein Mann hier arbeitet.', ru: 'Три года назад я переехала в Кёльн, потому что мой муж работает здесь.' },
+        { t: 'Mein Mann arbeitet hier, deshalb bin ich vor drei Jahren nach Köln gezogen.', ru: 'Мой муж работает здесь, поэтому три года назад я переехала в Кёльн.' },
         { t: 'Jetzt lerne ich Deutsch und suche eine Stelle in einem Friseursalon.', ru: 'Сейчас я учу немецкий и ищу место в парикмахерской.' },
-      ], why: 'Связный текст: порядок событий (nach, vor, jetzt), причина через weil — глагол в конце.' },
+      ], why: 'Связный текст: порядок событий (nach, vor, jetzt), причина через deshalb — после него сразу глагол.' },
   ],
 });
 
@@ -61,7 +61,7 @@ _T('a2-2', {
       points: ['поблагодарите и поздравьте', 'извинитесь и объясните, почему не придёте', 'предложите встретиться позже'],
       model: [
         { t: 'Liebe Sabine, vielen Dank für die Einladung und herzlichen Glückwunsch!', ru: 'Дорогая Сабина, спасибо за приглашение и поздравляю!' },
-        { t: 'Leider kann ich am Samstag nicht kommen, weil meine Cousine an dem Tag auch heiratet.', ru: 'К сожалению, в субботу я не смогу прийти: в этот день выходит замуж и моя двоюродная сестра.' },
+        { t: 'Leider kann ich am Samstag nicht kommen. Meine Cousine heiratet an dem Tag auch.', ru: 'К сожалению, в субботу я не смогу прийти. В этот день выходит замуж и моя двоюродная сестра.' },
         { t: 'Das tut mir sehr leid! Können wir uns nächste Woche treffen? Dann bringe ich dein Geschenk mit.', ru: 'Мне очень жаль! Встретимся на следующей неделе? Тогда я принесу тебе подарок.' },
         { t: 'Viele Grüße, Daria', ru: 'С приветом, Дарья' },
       ], why: 'Все три пункта раскрыты; weil-предложение — глагол в конце; обращение и подпись обязательны.' },
@@ -238,12 +238,12 @@ _T('a2-7', {
         { t: 'Und jetzt die Verkehrsmeldungen.', ru: 'А теперь — новости о дорожном движении.' },
         { t: 'Auf der A8 zwischen München und Salzburg gibt es wegen einer Baustelle zehn Kilometer Stau.', ru: 'На трассе A8 между Мюнхеном и Зальцбургом из-за ремонта дороги пробка десять километров.' },
         { t: 'In der Innenstadt ist die Brücke am Fluss bis Freitag gesperrt.', ru: 'В центре города мост через реку закрыт до пятницы.' },
-        { t: 'Ein Wagen mit einem kaputten Reifen wird gerade von der Straße geholt.', ru: 'Машину с проколотой шиной сейчас убирают с дороги.' },
+        { t: 'Die Polizei holt gerade einen Wagen mit einem kaputten Reifen von der Straße.', ru: 'Полиция сейчас убирает с дороги машину с проколотой шиной.' },
       ],
       q: [
         { q: 'Почему пробка на A8?', o: ['Из-за стройки на дороге', 'Из-за аварии', 'Из-за снега'], a: 0, why: '«wegen einer Baustelle».' },
         { q: 'Что закрыто до пятницы?', o: ['Мост в центре', 'Трасса A8', 'Вокзал'], a: 0, why: '«die Brücke … bis Freitag gesperrt».' },
-        { q: '«Ein Wagen wird von der Straße geholt» значит:', o: ['машину убирают (кто-то)', 'машина едет сама', 'машина уже уехала'], a: 0, why: 'werden + Partizip II = пассив: действие совершают над машиной.' },
+        { q: 'Кто убирает машину с дороги?', o: ['полиция', 'водитель', 'никто, она уехала сама'], a: 0, why: '«Die Polizei holt … von der Straße» — подлежащее die Polizei.' },
       ] },
   ],
 });
@@ -407,12 +407,12 @@ _T('a2-12', {
       text: [
         { t: 'Vom 1. März an sind wir montags nur bis 12 Uhr geöffnet.', ru: 'С 1 марта по понедельникам мы работаем только до 12 часов.' },
         { t: 'Bitte ziehen Sie eine Nummer und warten Sie, bis Ihre Nummer angezeigt wird.', ru: 'Возьмите номерок и ждите, пока ваш номер не появится на табло.' },
-        { t: 'Der Kopierer im Erdgeschoss wird gerade repariert. Bitte benutzen Sie den Kopierer im 1. Stock.', ru: 'Копировальный аппарат на первом этаже сейчас ремонтируется. Пользуйтесь копиром на втором этаже.' },
+        { t: 'Der Kopierer im Erdgeschoss ist kaputt, der Techniker kommt heute. Bitte benutzen Sie den Kopierer im 1. Stock.', ru: 'Копировальный аппарат на первом этаже сломан, техник придёт сегодня. Пользуйтесь копиром на втором этаже.' },
         { t: 'Im ganzen Haus ist Rauchen verboten.', ru: 'Во всём здании курить запрещено.' },
       ],
       q: [
         { q: 'С марта по понедельникам ведомство работает до обеда.', o: ['Richtig', 'Falsch'], a: 0, why: '«Vom 1. März an … montags nur bis 12 Uhr».' },
-        { q: 'Копир на первом этаже работает.', o: ['Richtig', 'Falsch'], a: 1, why: '«wird gerade repariert» — его ремонтируют, пользоваться им нельзя.' },
+        { q: 'Копир на первом этаже работает.', o: ['Richtig', 'Falsch'], a: 1, why: '«ist kaputt» — он сломан, пользоваться им нельзя.' },
         { q: 'Курить можно на первом этаже.', o: ['Richtig', 'Falsch'], a: 1, why: '«Im ganzen Haus ist Rauchen verboten».' },
       ] },
   ],
@@ -466,7 +466,7 @@ _T('a2-14', {
         { t: 'Mein Lieblingsfest ist Neujahr, weil die ganze Familie zusammenkommt.', ru: 'Мой любимый праздник — Новый год, потому что собирается вся семья.' },
         { t: 'Wir feiern meistens bei meinen Eltern.', ru: 'Мы чаще всего празднуем у моих родителей.' },
         { t: 'Es gibt immer viel Essen, besonders Salate und eine große Torte.', ru: 'Всегда много еды, особенно салатов, и большой торт.' },
-        { t: 'Letztes Jahr kam sogar meine Cousine aus Kanada. Das war eine tolle Überraschung!', ru: 'В прошлом году даже приехала моя двоюродная сестра из Канады. Это был отличный сюрприз!' },
+        { t: 'Letztes Jahr ist sogar meine Cousine aus Kanada gekommen. Das war eine tolle Überraschung!', ru: 'В прошлом году даже приехала моя двоюродная сестра из Канады. Это был отличный сюрприз!' },
       ], why: 'Наречия частоты (meistens, immer), усиление (besonders, sogar), прошлое — Präteritum kam.' },
   ],
 });

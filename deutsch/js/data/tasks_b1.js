@@ -53,12 +53,12 @@ _T('b1-2', {
       task: 'Прочитайте мнения. Кто «за» дружбу через интернет — да или нет?',
       text: [
         { t: 'Jonas: Ich habe meine beste Freundin in einem Forum kennengelernt. Für mich ist das genauso echt wie jede andere Freundschaft.', ru: 'Йонас: Свою лучшую подругу я встретил на форуме. Для меня это такая же настоящая дружба, как любая другая.' },
-        { t: 'Helga: Ein Freund ist jemand, der da ist, wenn man ihn braucht. Das kann man weder per Chat noch per Video ersetzen.', ru: 'Хельга: Друг — это тот, кто рядом, когда он нужен. Это не заменишь ни чатом, ни видеозвонком.' },
+        { t: 'Helga: Ein Freund ist jemand, der da ist, wenn man ihn braucht. Das kann man nicht per Chat und auch nicht per Video ersetzen.', ru: 'Хельга: Друг — это тот, кто рядом, когда он нужен. Это не заменишь ни чатом, ни видеозвонком.' },
         { t: 'Mehmet: Einerseits ist es praktisch, andererseits fehlt mir der persönliche Kontakt. Ich finde, man braucht beides.', ru: 'Мехмет: С одной стороны, это удобно, с другой — мне не хватает личного общения. Я считаю, нужно и то и другое.' },
       ],
       q: [
         { q: 'Йонас — за дружбу через интернет?', o: ['Ja', 'Nein'], a: 0, why: '«genauso echt wie jede andere Freundschaft».' },
-        { q: 'Хельга — за?', o: ['Ja', 'Nein'], a: 1, why: '«weder per Chat noch per Video ersetzen» — weder … noch = ни … ни.' },
+        { q: 'Хельга — за?', o: ['Ja', 'Nein'], a: 1, why: '«Das kann man nicht per Chat und auch nicht per Video ersetzen» — она считает, что онлайн-дружба не заменяет настоящую.' },
         { q: 'Мехмет полностью против?', o: ['Ja', 'Nein'], a: 1, why: '«Einerseits … andererseits … man braucht beides» — взвешенная позиция.' },
       ] },
     { k: 'sprechen', title: 'Einen Konflikt lösen', ts: 'DTZ Sprechen: Umgang mit Dissens',
@@ -129,10 +129,10 @@ _T('b1-4', {
       cards: ['1 Thema vorstellen', '2 Eigene Erfahrung', '3 Situation im Heimatland', '4 Vor- und Nachteile, Meinung', '5 Abschluss und Dank'],
       model: [
         { t: 'Ich möchte heute über das Thema „Wie viel Sport braucht der Mensch?“ sprechen.', ru: 'Сегодня я хочу поговорить на тему «Сколько спорта нужно человеку?».' },
-        { t: 'Ich selbst jogge zweimal pro Woche, seitdem ich Probleme mit dem Rücken hatte.', ru: 'Сама я бегаю дважды в неделю — с тех пор, как у меня были проблемы со спиной.' },
+        { t: 'Ich selbst jogge zweimal pro Woche, weil ich Probleme mit dem Rücken hatte.', ru: 'Сама я бегаю дважды в неделю, потому что у меня были проблемы со спиной.' },
         { t: 'In Russland gehen viele Menschen eher ins Fitnessstudio als in einen Verein.', ru: 'В России многие ходят скорее в фитнес-клуб, чем в спортивную секцию.' },
         { t: 'Sport ist gesund, aber wenn man zu viel trainiert, kann man sich verletzen.', ru: 'Спорт полезен, но если тренироваться слишком много, можно травмироваться.' },
-        { t: 'Zum Schluss möchte ich sagen: Je regelmäßiger man sich bewegt, desto besser fühlt man sich. Vielen Dank fürs Zuhören!', ru: 'В заключение скажу: чем регулярнее двигаешься, тем лучше себя чувствуешь. Спасибо за внимание!' },
+        { t: 'Zum Schluss möchte ich sagen: Wer sich regelmäßig bewegt, fühlt sich einfach besser. Vielen Dank fürs Zuhören!', ru: 'В заключение скажу: кто регулярно двигается, тот просто лучше себя чувствует. Спасибо за внимание!' },
       ], why: 'Структура презентации B1 из пяти частей; связки: seitdem, eher … als, wenn, je … desto.' },
   ],
 });
@@ -195,11 +195,11 @@ _T('b1-6', {
       task: 'В форуме обсуждают: покупать в интернете или в магазине? Напишите своё мнение (около 80 слов).',
       points: ['ваше мнение с обоснованием', 'пример из своего опыта', 'вывод'],
       model: [
-        { t: 'Ich kaufe sowohl online als auch im Laden ein, aber für Kleidung gehe ich lieber ins Geschäft.', ru: 'Я покупаю и онлайн, и в магазине, но одежду предпочитаю покупать в магазине.' },
-        { t: 'Online ist es zwar bequem, trotzdem muss man vieles zurückschicken, weil es nicht passt.', ru: 'Онлайн, конечно, удобно, но многое приходится возвращать, потому что не подходит.' },
+        { t: 'Ich kaufe online und im Laden ein, aber für Kleidung gehe ich lieber ins Geschäft.', ru: 'Я покупаю и онлайн, и в магазине, но одежду предпочитаю покупать в магазине.' },
+        { t: 'Online ist es bequem, trotzdem muss man vieles zurückschicken, weil es nicht passt.', ru: 'Онлайн, конечно, удобно, но многое приходится возвращать, потому что не подходит.' },
         { t: 'Letztes Jahr habe ich drei Paar Schuhe bestellt und alle wieder zurückgeschickt.', ru: 'В прошлом году я заказала три пары обуви и все вернула.' },
         { t: 'Meiner Meinung nach ist der Laden für Kleidung besser, für Bücher und Technik dagegen das Internet.', ru: 'По-моему, одежду лучше покупать в магазине, а книги и технику — в интернете.' },
-      ], why: 'Мнение: Meiner Meinung nach; уступка: zwar … trotzdem; двойные союзы sowohl … als auch.' },
+      ], why: 'Мнение: Meiner Meinung nach; уступка: trotzdem (тема урока); противопоставление: dagegen.' },
   ],
 });
 
@@ -260,11 +260,11 @@ _T('b1-8', {
       text: [
         { t: 'Moderator: Frau Lang, Sie sind Lehrerin. Sind soziale Medien ein Problem für Schüler?', ru: 'Ведущий: Фрау Ланг, вы учитель. Соцсети — проблема для школьников?' },
         { t: 'Frau Lang: Nicht nur ein Problem. Die Schüler lernen dort auch viel, aber sie brauchen Hilfe, um Falschmeldungen zu erkennen.', ru: 'Фрау Ланг: Не только проблема. Школьники там многому учатся, но им нужна помощь, чтобы распознавать фейки.' },
-        { t: 'Herr Brandt: Ich sehe das kritischer. Je mehr Zeit Jugendliche online verbringen, desto weniger bewegen sie sich.', ru: 'Господин Брандт: Я смотрю на это критичнее. Чем больше времени подростки проводят онлайн, тем меньше двигаются.' },
+        { t: 'Herr Brandt: Ich sehe das kritischer. Wer viel Zeit online verbringt, bewegt sich meistens zu wenig.', ru: 'Господин Брандт: Я смотрю на это критичнее. Кто проводит много времени онлайн, тот обычно слишком мало двигается.' },
       ],
       q: [
         { q: 'Фрау Ланг считает, что соцсети — только вред.', o: ['Richtig', 'Falsch'], a: 1, why: '«Nicht nur ein Problem … lernen dort auch viel».' },
-        { q: 'Господин Брандт видит связь между временем онлайн и движением.', o: ['Richtig', 'Falsch'], a: 0, why: '«Je mehr Zeit … desto weniger bewegen sie sich».' },
+        { q: 'Господин Брандт видит связь между временем онлайн и движением.', o: ['Richtig', 'Falsch'], a: 0, why: '«Wer viel Zeit online verbringt, bewegt sich meistens zu wenig» — больше онлайн → меньше движения.' },
       ] },
   ],
 });
@@ -283,7 +283,7 @@ _T('b1-9', {
         { t: 'Herzlich willkommen in der Volkshochschule! Ich zeige Ihnen kurz das Haus.', ru: 'Добро пожаловать в народный университет! Я коротко покажу вам здание.' },
         { t: 'Im Erdgeschoss ist die Anmeldung. Dort können Sie sich für alle Kurse anmelden.', ru: 'На первом этаже регистрация. Там можно записаться на все курсы.' },
         { t: 'Die Sprachkurse finden im zweiten Stock statt, die Computerkurse im Keller.', ru: 'Языковые курсы проходят на третьем этаже, компьютерные — в подвале.' },
-        { t: 'Die Bibliothek wurde letztes Jahr erweitert. Sie können dort auch nach dem Kurs lernen.', ru: 'Библиотеку в прошлом году расширили. Там можно заниматься и после занятий.' },
+        { t: 'Die Bibliothek ist seit letztem Jahr größer. Sie können dort auch nach dem Kurs lernen.', ru: 'Библиотека с прошлого года стала больше. Там можно заниматься и после занятий.' },
       ],
       q: [
         { q: 'Где записываются на курсы?', o: ['На первом этаже', 'На третьем этаже', 'В подвале'], a: 0, why: '«Im Erdgeschoss ist die Anmeldung».' },
@@ -507,7 +507,7 @@ _RMP('b1-4',
   { de: 'Ich wüsste gern, wie lange die Therapie dauert. Sie müssten mehr trinken.', ru: 'Я бы хотела знать, сколько длится лечение. Вам стоило бы больше пить.', f: 'Konjunktiv II: wüsste, müsste' },
 );
 LESSONS['b1-13'].grammar = ['passiv-perfekt', 'relativ', 'zu-inf'];
-LESSONS['b1-13'].text.push({ t: 'Die Bewerbungsfrist ist letztes Jahr um zwei Wochen verlängert worden.', ru: 'В прошлом году срок подачи продлили на две недели.' });
+LESSONS['b1-13'].text.push({ t: 'Die Frist für die Bewerbung ist letztes Jahr um zwei Wochen verlängert worden.', ru: 'В прошлом году срок подачи документов продлили на две недели.' });
 LESSONS['b1-13'].gap.push(
   { q: 'Die Frist ist letztes Jahr verlängert ___ .', o: ['worden', 'geworden', 'werden'], a: 0, g: 'passiv-perfekt', why: 'Perfekt пассива: ist + Partizip II + worden.' },
   { q: 'Die Unterlagen müssen bis Juli geschickt ___ .', o: ['werden', 'worden', 'wird'], a: 0, g: 'passiv-perfekt', why: 'Модальный + Partizip II + werden.' },
@@ -547,9 +547,9 @@ LESSONS['b1-7'].tasks.push(
     points: ['когда и где это случилось', 'что произошло', 'какой ущерб', 'что вы прикладываете'],
     model: [
       { t: 'Sehr geehrte Damen und Herren,', ru: 'Уважаемые дамы и господа,' },
-      { t: 'ich möchte einen Unfall melden. Am 3. Mai gegen 8 Uhr wurde ich an der Kreuzung Hauptstraße/Parkweg von einem Auto angefahren.', ru: 'я хочу сообщить об аварии. 3 мая около 8 часов на перекрёстке Хауптштрассе/Парквег меня задела машина.' },
-      { t: 'Der Fahrer hatte mich beim Abbiegen nicht gesehen. Zum Glück wurde ich nicht verletzt, aber mein Fahrrad ist kaputt.', ru: 'Водитель не заметил меня при повороте. К счастью, я не пострадал, но велосипед сломан.' },
-      { t: 'Die Polizei hat den Unfall aufgenommen. Eine Kopie des Berichts und Fotos vom Schaden schicke ich Ihnen im Anhang.', ru: 'Полиция составила протокол. Копию протокола и фото ущерба прикладываю.' },
+      { t: 'ich möchte einen Unfall melden. Am 3. Mai gegen 8 Uhr hat mich an der Kreuzung Hauptstraße/Parkweg ein Auto angefahren.', ru: 'я хочу сообщить об аварии. 3 мая около 8 часов на перекрёстке Хауптштрассе/Парквег меня задела машина.' },
+      { t: 'Der Fahrer hatte mich beim Abbiegen nicht gesehen. Zum Glück habe ich mich nicht verletzt, aber mein Fahrrad ist so stark beschädigt, dass ich es nicht mehr benutzen kann.', ru: 'Водитель не заметил меня при повороте. К счастью, я не пострадал, но велосипед так сильно повреждён, что ездить на нём больше нельзя.' },
+      { t: 'Die Polizei hat den Unfall aufgenommen. Eine Kopie des Polizeiberichts und Fotos von dem Schaden an meinem Fahrrad schicke ich Ihnen im Anhang.', ru: 'Полиция составила протокол. Копию полицейского протокола и фотографии повреждений велосипеда прилагаю.' },
       { t: 'Mit freundlichen Grüßen, Daria Petrova', ru: 'С уважением, Дарья Петрова' },
     ], why: 'Сообщение об ущербе: факты по порядку (когда, где, что), пассив Präteritum (wurde angefahren), Plusquamperfekt для предыстории, приложения.' },
 );
