@@ -786,6 +786,96 @@ c1d35|th|Sozialversicherungssystem: Rente, Elternzeit/Mutterschutz, Gehaltsabrec
 c1d36|th|Digitalisierung in der Arbeitswelt|цифровизация труда|l:c1-10, task:c1-14.2
 `);
 
+STDL('C2', 'Goethe-Zertifikat C2: GDS — Prüfungsziele/Testbeschreibung (Kann-Beschreibungen, Textsorten, Wortschatz); GeR/CEFR Begleitband C2', `
+# --- Sprachliche Mittel: Wortschatz, Stil, Register (GDS: keine Grammatik- und Themenliste, Schwerpunkt Wortschatz und Stil) ---
+c2g1|gr|Wirtschaftssprache: Nominalstil, Kennzahlen, Bilanzvokabular|язык экономики|g:wirtschaftssprache
+c2g2|gr|Pressesprache: Schlagzeilen, Ellipse, Nominalisierung|язык заголовков|g:schlagzeilen
+c2g3|gr|Kollokationen und feste Verb-Nomen-Verbindungen|коллокации|g:kollokationen
+c2g4|gr|Fachsprache und Fremdwörter mit deutschen Entsprechungen|терминология|g:fachsprache
+c2g5|gr|Wortfamilien und Wortbildung: Bedeutung erschließen|словообразовательные гнёзда|g:wortfamilie
+c2g6|gr|Metaphern und bildhafte Sprache|метафоры|g:metaphern
+c2g7|gr|Konjunktiv in gehobener Sprache (Wunsch, Einräumung, Konzession)|конъюнктив в книжной речи|g:konj-c2
+c2g8|gr|Amts- und Verwaltungssprache|канцелярский стиль|g:amtsdeutsch
+c2g9|gr|Komposita: Bildung und Auflösung|сложные слова|g:komposita-c2
+c2g10|gr|Rechtssprache|юридический язык|g:rechtssprache
+c2g11|gr|Satzperioden, komplexe Satzgefüge|сложные периоды|g:satzperioden
+c2g12|gr|Fremdwortplural und Fremdwortflexion|множественное число заимствований|g:fremdwortplural
+c2g13|gr|Konnotation, wertende Sprache, Euphemismus|коннотация и оценочность|g:wertung
+c2g14|gr|Sprachvarietäten: Österreich, Schweiz, Dialekt|национальные варианты|g:varietaeten
+c2g15|gr|Stilmittel (Ironie, Litotes, Anapher, Chiasmus)|стилистические средства|g:stilmittel
+c2g16|gr|Rhetorik: Redeaufbau und Überzeugungsmittel|риторика|g:rhetorik
+c2g17|gr|Register: neutral, gehoben, umgangssprachlich, salopp|регистры|g:register
+c2g18|gr|Paronyme und Bedeutungsnuancen|паронимы и оттенки значения|g:paronyme
+# --- Sprachhandlungen ---
+c2s1|sh|Geschäftszahlen und Unternehmensentwicklung darstellen|излагать показатели компании|c2-1:"und steigerte den Gewinn um", c2-1:"hält an ihrer Prognose fest"
+c2s2|sh|Wirtschaftsnachrichten wiedergeben und einordnen|передавать экономические новости|c2-2:"Analysten warnen vor verfrühter Entwarnung", c2-2:"Die Teuerung hat sich"
+c2s3|sh|verhandeln, Bedenken aufnehmen, Bedingungen stellen|вести переговоры|c2-3:"Wären Sie unter der Bedingung bereit, dass", c2-3:"Lassen Sie uns festhalten, worauf wir uns geeinigt haben"
+c2s4|sh|wissenschaftliche Befunde differenziert darstellen, Irrtümer richtigstellen|излагать данные, опровергать заблуждения|c2-4:"Neuere Befunde deuten darauf hin, dass", c2-4:"Das ist ein weitverbreiteter Irrtum"
+c2s5|sh|höflich, aber deutlich widersprechen; ironisch-distanziert formulieren|вежливо и твёрдо возражать|c2-5:"Ich kann mich des Eindrucks nicht erwehren, dass", c2-5:"Mit Verlaub"
+c2s6|sh|Schlussfolgerungen prüfen, vor voreiligen Schlüssen warnen|проверять выводы|c2-6:"wäre voreilig", c2-6:"Man muss zwischen"
+c2s7|sh|sich auf Rechtsgrundlagen beziehen, Einwände würdigen|ссылаться на правовую основу|c2-7:"Laut Artikel 20 des Grundgesetzes", c2-7:"Bei aller Kritik darf nicht übersehen werden, dass"
+c2s8|sh|Widerspruch einlegen, mit Behörden schriftlich verhandeln|подавать возражение в ведомство|c2-8:"Widerspruch ein", c2-8:"Ich bitte um Fristverlängerung"
+c2s9|sh|Rechtslagen erläutern und Interessen abwägen|разъяснять правовое положение|c2-9:"Nach geltendem Recht", c2-9:"Hier gilt es abzuwägen zwischen"
+c2s10|sh|Befunde erklären, schlechte Nachrichten taktvoll übermitteln|сообщать диагноз и плохие новости|c2-10:"Ich muss Ihnen leider mitteilen, dass", c2-10:"Die Symptome deuten auf"
+c2s11|sh|Wortwahl und Wertungen in Texten entlarven|распознавать оценочность|c2-11:"Die Wortwahl verrät, dass der Autor", c2-11:"ist im Grunde"
+c2s12|sh|regionale Varianten erkennen, bei Nichtverstehen nachfragen|распознавать варианты, переспрашивать|c2-12:"In Österreich sagt man dazu", c2-12:"Ich bin mit dem Dialekt nicht vertraut"
+c2s13|sh|ein literarisches Werk beurteilen und empfehlen|оценивать и рекомендовать книгу|c2-13:"Der Roman besticht durch", c2-13:"dem sei dieses Buch empfohlen"
+c2s14|sh|umformulieren, präzisieren, Missverständnisse ausräumen|перефразировать, уточнять|c2-14:"Anders formuliert", c2-14:"Um Missverständnissen vorzubeugen"
+# --- Themen (C2: offen; Schwerpunkte der Plattform) ---
+c2t1|th|Wirtschaft: Unternehmen, Märkte, Finanzen|экономика и финансы|l:c2-1, l:c2-2, r:bilanz
+c2t2|th|Arbeitswelt, Führung, Verhandlung|управление и переговоры|l:c2-3
+c2t3|th|Neurobiologie: Lernen, Gedächtnis, Schlaf, Bewusstsein|нейробиология|l:c2-4, l:c2-5, l:c2-6, r:schlaf-gedaechtnis
+c2t4|th|Staat, Verfassung, Föderalismus, Wahlen|государство и конституция|l:c2-7, r:foederalismus
+c2t5|th|Verwaltung und Behörden|администрация и ведомства|l:c2-8
+c2t6|th|Recht und Justiz|право и правосудие|l:c2-9
+c2t7|th|Tiermedizin, Tierschutz, One Health|ветеринария и защита животных|l:c2-10, l:c2-11, r:one-health
+c2t8|th|Sprache: Varietäten, Sprachpolitik, Sprachwandel|язык: варианты и политика|l:c2-12, l:c2-14
+c2t9|th|Literatur, Übersetzung, Kritik|литература и критика|l:c2-13
+# --- Kann-Beschreibungen Lesen ---
+c2k1|kl|Meinungstexte: Standpunkte, implizite Bedeutungen und Ironie erschließen (Lesen T1)|мнения, скрытые смыслы, ирония|task:c2-1.0, task:c2-5.0, task:c2-9.0, task:c2-13.0
+c2k2|kl|Hauptaussagen komplexer Sachtexte Abschnitten zuordnen (Lesen T2)|главные мысли абзацев|task:c2-4.0, task:c2-7.0, task:c2-11.0
+c2k3|kl|Aufbau einer Reportage rekonstruieren (Lesen T3)|восстановить структуру репортажа|task:c2-3.0, task:c2-6.0, task:c2-10.0, task:c2-14.0
+c2k4|kl|mehrere Texte selektiv und schnell nach Informationen durchsuchen (Lesen T4)|выборочное чтение|task:c2-2.0, task:c2-8.0, task:c2-12.0
+c2k5|kl|unbekannten Wortschatz aus dem Kontext und der Wortbildung erschließen (ohne Wörterbuch)|понимать лексику из контекста|task:c2-1.1, task:c2-2.1, task:c2-3.1, task:c2-4.1, task:c2-5.1, task:c2-6.1, task:c2-7.1, task:c2-8.1, task:c2-9.1, task:c2-10.1, task:c2-11.1, task:c2-12.1, task:c2-13.1, task:c2-14.1
+c2k6|kl|lange authentische Texte aus Fachgebieten verstehen (Leselektüre)|длинные аутентичные тексты|r:bilanz, r:schlaf-gedaechtnis, r:foederalismus, r:one-health
+# --- Hören ---
+c2k7|kh|kurze Radiomeldungen im Detail verstehen (Hören T1)|короткие радиосообщения|task:c2-2.2, task:c2-5.2, task:c2-8.2, task:c2-11.2, task:c2-14.2
+c2k8|kh|Positionen zweier Sprecher in einem Gespräch unterscheiden (Hören T2)|различать позиции собеседников|task:c2-3.2, task:c2-6.2, task:c2-9.2, task:c2-12.2
+c2k9|kh|längeren Experteninterviews folgen (Hören T3)|экспертное интервью|task:c2-1.2, task:c2-4.2, task:c2-7.2, task:c2-10.2, task:c2-13.2
+c2k10|kh|regionale Färbungen und Varietäten verstehen|понимать региональную речь|task:c2-12.2, l:c2-12
+# --- Schreiben ---
+c2k11|ks|einen Text unter Verwendung vorgegebener Wörter umformulieren (Schreiben T1)|перефразировать текст|task:c2-3.3, task:c2-8.3, task:c2-12.3
+c2k12|ks|einen Artikel oder Leserbrief zu kontroversen Aussagen schreiben (Schreiben T2)|статья, письмо читателя|task:c2-1.3, task:c2-5.3, task:c2-7.3, task:c2-10.3
+c2k13|ks|eine Buchbesprechung verfassen|рецензия на книгу|task:c2-13.3
+c2k14|ks|Amtssprache in verständliche Sprache übertragen (Mediation)|медиация: канцелярит → ясный язык|task:c2-8.3, task:c2-14.0
+# --- Sprechen ---
+c2k15|km|einen Vortrag halten, Positionen abwägen, Fragen beantworten (Sprechen T1)|доклад с вопросами|task:c2-2.3, task:c2-6.3, task:c2-11.3
+c2k16|km|in einer Diskussion überzeugen, widersprechen, Kompromisse finden (Sprechen T2)|дискуссия|task:c2-4.3, task:c2-9.3, task:c2-14.3
+c2k17|km|vor Publikum flüssig und rhetorisch wirksam sprechen|выступать перед аудиторией|g:rhetorik, task:c2-6.3
+# --- Textsorten ---
+c2x1|tl|Kommentar, Essay, Meinungsbeitrag|комментарий, эссе|task:c2-1.0, task:c2-5.0, task:c2-9.0, task:c2-13.0
+c2x2|tl|populärwissenschaftlicher Sachtext|научно-популярный текст|task:c2-4.0, task:c2-7.0, task:c2-11.0
+c2x3|tl|Reportage|репортаж|task:c2-3.0, task:c2-6.0, task:c2-10.0, task:c2-14.0
+c2x4|tl|Angebots- und Informationstexte, Behördenseiten|информационные тексты, сайты ведомств|task:c2-2.0, task:c2-8.0, task:c2-12.0
+c2x5|tl|Geschäftsbericht, Bescheid, Urteil, Gesetzestext|отчёт, решение ведомства, закон|r:bilanz, l:c2-8, l:c2-9, l:c2-7
+c2x6|tt|Radiomeldung|радионовость|task:c2-2.2, task:c2-5.2, task:c2-8.2
+c2x7|tt|Gespräch, Streitgespräch|беседа, спор|task:c2-3.2, task:c2-6.2, task:c2-9.2, task:c2-12.2
+c2x8|tt|Experteninterview|экспертное интервью|task:c2-1.2, task:c2-4.2, task:c2-13.2
+c2x9|ts|Zusammenfassung / Umformulierung eines Kurzreferats|перефразирование доклада|task:c2-3.3, task:c2-12.3
+c2x10|ts|Artikel, Leserbrief|статья, письмо в редакцию|task:c2-1.3, task:c2-5.3, task:c2-10.3
+c2x11|ts|Buchbesprechung|рецензия|task:c2-13.3
+`);
+
+STDX('C2', 'GeR/CEFR Begleitband — Deskriptoren C2', `
+c2c1|kl|implizite Einstellungen, Andeutungen und Untertöne erschließen|выводить скрытые установки и подтексты|task:c2-5.0, task:c2-11.1
+c2c2|kl|Ironie, Understatement und Stilmittel erkennen|распознавать иронию и стилистику|g:stilmittel, task:c2-13.0
+c2c3|kl|literarische Texte und Kritiken verstehen|понимать литературу и критику|task:c2-13.0, task:c2-13.1
+c2c4|kh|Sprecher mit regionalen Varietäten und Akzenten verstehen|понимать акценты и варианты|task:c2-12.2
+c2c5|km|Bedeutungsnuancen präzise ausdrücken, Register sicher wechseln|точно передавать оттенки, менять регистр|g:register, g:paronyme
+c2c6|ks|Wortschatz durchgehend korrekt und angemessen verwenden|точное употребление лексики|task:c2-14.1, g:kollokationen
+c2c7|km|Mediation: Fachinhalte für Laien verständlich machen|медиация: объяснять неспециалистам|task:c2-8.3, task:c2-14.0
+`);
+
 /* проверка ссылки: закрыт ли пункт реальным материалом */
 function stdLessonText(id) { const L = LESSONS[id]; if (!L) return ''; return [...L.text.map(t => t.t), ...(L.tr || []).map(t => t.de), ...(L.gap || []).map(g => g.q.replace('___', g.o[g.a])), ...(L.rm || []).map(r => r.de), ...(L.tasks || []).flatMap(t => [...(t.model || []), ...(t.text || [])].map(l => l.t))].join(' \n '); }
 function stdResolve(ref) {
