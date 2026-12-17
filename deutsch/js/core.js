@@ -134,15 +134,28 @@ const SRS = {
 
 /* ---------- немецкий голос и распознавание речи ---------- */
 const Audio = {
-  voice: null,
+  voice: null, voices: [],
+  /* оценка голоса: Premium/улучшенные голоса iPad и Mac, затем нейросетевые голоса Chrome/Edge; «шуточные» голоса iOS — в конец */
+  score(v) {
+    const id = (v.name + ' ' + (v.voiceURI || '')).toLowerCase(); let s = 0;
+    if (/de[-_]de/i.test(v.lang)) s += 10; else if (/de[-_](at|ch)/i.test(v.lang)) s += 4;
+    if (/premium/.test(id)) s += 60; else if (/enhanced|erweitert|verbessert|natural|neural|online/.test(id)) s += 40;
+    if (/google/.test(id)) s += 20;
+    if (/anna|helena|petra|markus|yannick|viktor|martin|katja|conrad|amala|seraphina|florian|vicki/.test(id)) s += 5;
+    if (/eddy|flo\b|grandma|grandpa|oma|opa|reed|rocko|sandy|shelley|bad news|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|fred|junior|kathy|ralph/.test(id)) s -= 80;
+    if (v.localService === false && !/google|natural|online/.test(id)) s -= 5;
+    return s;
+  },
   init() {
     if (!('speechSynthesis' in window)) return;
     const pick = () => {
-      const vs = speechSynthesis.getVoices().filter(v => /^de([-_]|$)/i.test(v.lang));
-      this.voice = vs.find(v => /premium|enhanced|Helena|Anna|Petra|Markus|Google/i.test(v.name) && /de[-_]DE/i.test(v.lang)) || vs.find(v => /de[-_]DE/i.test(v.lang)) || vs[0] || null;
+      this.voices = speechSynthesis.getVoices().filter(v => /^de([-_]|$)/i.test(v.lang)).sort((a, b) => this.score(b) - this.score(a));
+      const want = Store.data.profile && Store.data.profile.voice;
+      this.voice = (want && this.voices.find(v => v.voiceURI === want || v.name === want)) || this.voices[0] || null;
     };
-    pick(); speechSynthesis.onvoiceschanged = pick;
+    pick(); speechSynthesis.onvoiceschanged = pick; setTimeout(pick, 800);
   },
+  quality(v) { const s = this.score(v); return s >= 60 ? 'премиум' : s >= 40 ? 'улучшенный' : s >= 10 ? 'обычный' : 'не рекомендуется'; },
   say(text, rate) {
     if (!('speechSynthesis' in window)) { toast('Браузер не поддерживает озвучку'); return; }
     speechSynthesis.cancel();

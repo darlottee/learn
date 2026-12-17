@@ -342,3 +342,15 @@ textarea.field { border: 1px solid var(--line); padding: 12px; font-size: 13px; 
 .ckpt.fin { background: var(--red, #e30613); border-style: solid; color: #fff; } .ckpt.fin small, .ckpt.fin span { color: #fff; }
 .ckpt .vtag { position: absolute; top: 14px; right: 14px; }
 .ckpt-box { margin: 30px 0; } .ckpt-box .ckpt { max-width: 560px; }
+
+/* письмо: шаблон с автопроверкой */
+.tpl p { line-height: 2.6; margin: 0 0 6px; }
+.gapw { display: inline-flex; flex-direction: column; vertical-align: top; margin: 0 2px; line-height: 1.2; }
+.gapw small { font-size: 11px; color: var(--mut); max-width: 22ch; white-space: normal; }
+.gapin { font: inherit; border: 0; border-bottom: 2px solid var(--line); background: transparent; padding: 2px 4px; min-width: 5ch; max-width: 100%; border-radius: 0; color: inherit; }
+.gapin:focus { outline: none; border-bottom-color: var(--red); }
+.gapin.ok, .frow .field.ok { border-color: var(--ok); color: var(--ok); }
+.gapin.bad, .frow .field.bad { border-color: var(--red); color: var(--red); }
+.frow .fwhy { grid-column: 1 / -1; color: var(--red); }
+.freew { margin: 16px 0; } .freew summary { cursor: pointer; padding: 8px 0; }
+.tplres { margin: 10px 0; }

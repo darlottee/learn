@@ -227,7 +227,8 @@ const PAGES = {
         <label class="label">Стартовый уровень</label><div class="lv-chips">${LEVELS.map(l => `<button class="chip ${p.startLevel === l.id ? 'on' : ''}" data-lv="${l.id}">${l.id}</button>`).join('')}</div>
         <label class="label">Скорость речи: <b id="rateV">${p.rate}</b></label><input type="range" id="pRate" min="0.6" max="1.2" step="0.05" value="${p.rate}" style="width:100%">
         <div class="row"><button class="btn red" id="pSave">Сохранить</button><button class="btn ghost" data-say="Guten Tag! Ich bin Ihre Deutschlehrerin.">▶ Проверить голос</button></div>
-        <p class="small muted">Голос: ${Audio.voice ? esc(Audio.voice.name) : 'немецкий голос не найден'}. Лучшие голоса на iPad: Настройки → Универсальный доступ → Устная речь → Голоса → Немецкий → Anna или Helena (улучшенное качество).</p>
+        <label class="label">Голос</label>${Audio.voices.length ? `<select class="field" id="pVoice">${Audio.voices.map(v => `<option value="${esc(v.voiceURI)}" ${Audio.voice && v.voiceURI === Audio.voice.voiceURI ? 'selected' : ''}>${esc(v.name)} · ${esc(v.lang)} · ${Audio.quality(v)}</option>`).join('')}</select>` : '<p class="small muted">Немецкий голос не найден.</p>'}
+        <p class="small muted">Приложение само выбирает лучший немецкий голос. Чтобы звучало естественнее, на iPad: Настройки → Универсальный доступ → Устный контент → Голоса → Немецкий → скачайте голос с пометкой «Premium» или «Улучшенный» (например, Anna, Helena, Petra, Markus, Viktor). Затем полностью закройте и снова откройте приложение — новый голос появится в списке выше.</p>
         <h4 class="label">Резервная копия</h4><p class="small muted">Прогресс хранится на этом устройстве. Файл переносит его на другое.</p>
         <div class="row"><button class="btn ghost" id="pExport">Скачать прогресс</button><label class="btn ghost">Загрузить прогресс<input type="file" id="pImport" accept=".json" hidden></label><button class="btn ghost" id="pReset">Сбросить всё</button></div>
       </section></div>`;
@@ -418,6 +419,7 @@ const AFTER = {
     let lv = Store.data.profile.startLevel;
     $$('[data-lv]').forEach(b => b.onclick = () => { lv = b.dataset.lv; $$('[data-lv]').forEach(x => x.classList.toggle('on', x === b)); });
     $('#pRate').oninput = e => $('#rateV').textContent = e.target.value;
+    if ($('#pVoice')) $('#pVoice').onchange = e => { Store.data.profile.voice = e.target.value; Store.save(); Audio.voice = Audio.voices.find(v => v.voiceURI === e.target.value) || Audio.voice; Audio.say('Guten Tag! So klingt diese Stimme.'); };
     $('#pSave').onclick = () => { Object.assign(Store.data.profile, { name: $('#pName').value.trim() || Store.data.profile.name, startLevel: lv, rate: +$('#pRate').value }); Store.save(); toast('Сохранено'); route(); };
     $('#pExport').onclick = () => Cloud.saveFile(`klar-progress-${today()}.json`, JSON.stringify(Store.data));
     $('#pImport').onchange = e => { const f = e.target.files[0]; if (f) f.text().then(t => { try { Store.data = Object.assign(Store.defaults(), JSON.parse(t)); Store.save(); toast('Прогресс загружен'); route(); } catch (err) { toast('Файл не подходит'); } }); };
