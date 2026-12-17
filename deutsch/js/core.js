@@ -110,12 +110,26 @@ function tokens(s) { // [{t, w}] — w=true для слов
 }
 function wordsOf(s) { return tokens(s).filter(x => x.w).map(x => x.t); }
 const SEP = ['an', 'auf', 'aus', 'ein', 'mit', 'zu', 'fern', 'ab', 'vor', 'um', 'los', 'weg', 'zurück', 'weh', 'teil', 'statt', 'fest', 'nach', 'kennen', 'spazieren'];
-function lemmaIn(form, words) { // учитывает отделяемую приставку в той же фразе: «Ich stehe … auf» → aufstehen
+const CLAUSE_RE = /[.,;:!?–—]+/;
+const SEP_NEXT = new Set(['und', 'oder', 'aber', 'denn', 'sondern']);
+function lemmaIn(form, words, at) { // отделяемая приставка в конце той же части предложения: «Ich stehe um 7 Uhr auf» → aufstehen
   const ls = FORMS[form.toLowerCase()]; if (!ls) return null; const low = (words || []).map(w => w.toLowerCase());
-  for (const l of ls) for (const p of SEP) if (low.includes(p) && DICT[p + l]) return p + l;
+  const i = at != null ? at : low.indexOf(form.toLowerCase());
+  const tail = new Set(); // слова, которые могут быть отделённой приставкой: стоят после глагола и закрывают часть предложения
+  low.forEach((w, j) => { if (j > i && (j === low.length - 1 || SEP_NEXT.has(low[j + 1]))) tail.add(w); });
+  for (const l of ls) for (const p of SEP) if (tail.has(p) && DICT[p + l] && (DICT[p + l][1] === 'V' || DICT[l][1] === 'V')) return p + l;
   return ls[0];
 }
-function lemmasOf(s) { const ws = wordsOf(s); return [...new Set(ws.map(w => lemmaIn(w, ws)).filter(Boolean))]; }
+const QUOTE_RE = /„[^“”"]*[“”"]|«[^»]*»|"[^"]*"/g;
+function clauses(text) { // части предложения; цитата в кавычках — отдельная часть: «sagt „TV an“» ≠ ansagen
+  const q = []; const outer = text.replace(QUOTE_RE, m => { q.push(m.slice(1, -1)); return ' '; });
+  return [...outer.split(CLAUSE_RE), ...q.flatMap(x => x.split(CLAUSE_RE))];
+}
+function clauseOf(text, form) { // часть предложения, где стоит слово, и его номер в ней
+  for (const c of clauses(text)) { const ws = wordsOf(c); const k = ws.indexOf(form); if (k >= 0) return [ws, k]; }
+  return [[form], 0];
+}
+function lemmasOf(s) { return [...new Set(clauses(s).flatMap(c => { const ws = wordsOf(c); return ws.map((w, i) => lemmaIn(w, ws, i)); }).filter(Boolean))]; }
 
 /* ---------- SRS (вариант SM-2), карточки — леммы ---------- */
 const SRS = {
@@ -213,6 +227,10 @@ function newLemmas(id) { // новые слова урока: из текста 
   const prev = new Set(); for (const x of lessonOrder()) { if (x === id) break; lessonLemmas(x).forEach(w => prev.add(w)); (WORDS[x] || []).forEach(w => prev.add(w)); }
   const own = lessonLemmas(id).filter(w => !prev.has(w) && !FUNC.has(w) && DICT[w][1] !== 'N');
   return _newCache[id] = [...new Set([...own, ...(WORDS[id] || []).filter(w => DICT[w] && !prev.has(w))])];
+}
+function extraLemmas(id) { // частотные слова уровня, распределённые по урокам (по убыванию частоты)
+  const lv = levelOf(id); const L = (typeof FREQ !== 'undefined' && lv && FREQ[lv.id]) || []; if (!L.length) return [];
+  const n = lv.lessons.length, i = lv.lessons.indexOf(id); return L.slice(Math.round(i * L.length / n), Math.round((i + 1) * L.length / n));
 }
 function exampleOf(w, id) { // пример к слову: из словаря или фраза урока, где оно встречается
   const e = DICT[w]; if (e && e[4]) return [e[4], e[5] || ''];

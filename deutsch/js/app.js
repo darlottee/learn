@@ -22,7 +22,7 @@ function textHtml(lines) {
     <div class="text">${lines.map(lineHtml).join('')}</div>`;
 }
 function showWordPop(el) {
-  closePop(); const f = el.dataset.w; const ctx = el.closest('.de, .q-de, .ex, .gw, td, li, p'); const l = lemmaIn(f, ctx ? wordsOf(ctx.textContent) : [f]); const e = l && DICT[l];
+  closePop(); const f = el.dataset.w; const ctx = el.closest('.de, .q-de, .ex, .gw, td, li, p'); const l = lemmaIn(f, ...(ctx ? clauseOf(ctx.textContent, f) : [[f], 0])); const e = l && DICT[l];
   const pop = document.createElement('div'); pop.className = 'pop';
   pop.innerHTML = e ? `<div class="pw">${esc(f)}</div>${l.toLowerCase() !== f.toLowerCase() ? `<div class="pl">← ${esc(lemmaLabel(l))}</div>` : e[1] && e[1] !== 'V' ? `<div class="pl">${esc(lemmaLabel(l))}</div>` : ''}
     <div class="pr">${esc(e[0])}</div>${e[2] ? `<div class="pi">${esc(e[2])}</div>` : ''}
@@ -83,7 +83,7 @@ function vidCard(id, k) {
   return `<a class="vid" href="#/lesson/${id}"><div class="vthumb t${k % 6}">${ART.pattern(k, 'currentColor')}
       <div class="vnum"><small>Урок</small><b>${pad2(k + 1)}</b></div><div class="vtitle" style="font-size:${fs}cqw">${esc(L.ru)}</div>
       <span class="vlv">${levelOf(id).id}</span>${tag}<span class="vdur">${esc(L.title)}</span><div class="vbar"><i style="width:${p}%"></i></div></div>
-    <div class="vmeta"><span class="vava">${levelOf(id).id}</span><div><b>${esc(L.title)} — ${esc(L.ru)}</b><span>Урок ${lessonNo(id)} · ${esc(L.topic)}</span><span>${newLemmas(id).length} новых слов · ${p ? 'пройдено ' + p + '%' : 'не начат'}</span></div></div></a>`;
+    <div class="vmeta"><span class="vava">${levelOf(id).id}</span><div><b>${esc(L.title)} — ${esc(L.ru)}</b><span>Урок ${lessonNo(id)} · ${esc(L.topic)}</span><span>${newLemmas(id).length} новых слов${extraLemmas(id).length ? ' + ' + extraLemmas(id).length + ' частотных' : ''} · ${p ? 'пройдено ' + p + '%' : 'не начат'}</span></div></div></a>`;
 }
 function gtitle(g) { const G = GRAMMAR.find(x => x.id === g); return G ? G.title : g; }
 function gnoteHtml(id, num, lid) {
@@ -242,8 +242,8 @@ const MOUNT = {
     const id = item.dataset.lesson; const m = $('.mount', item);
     const ws = newLemmas(id).filter(w => !NAMES.test(w));
     m.innerHTML = `<p class="muted">Слова урока (${ws.length}): нажмите слово — услышите его, ▶ у примера — фразу целиком.</p>${wordTable(ws, id)}
-      <h4 class="label">Карточки</h4><p class="muted">Слово → вспомните перевод → откройте → оцените себя. Оценка решает, когда слово вернётся.</p><div class="cbox"></div>`;
-    flashSession($('.cbox', m), ws, id);
+      <h4 class="label">Карточки</h4><p class="muted">Слово → вспомните перевод → откройте → оцените себя. Оценка решает, когда слово вернётся.</p><div class="cbox"></div>${freqBlock(id)}`;
+    flashSession($('.cbox', m), ws, id); bindFreq(m, id);
   },
   reading(item) {
     const id = item.dataset.lesson; const L = LESSONS[id]; const m = $('.mount', item);
@@ -287,6 +287,20 @@ function bindPrompt(m, prompt, key, again) {
     if (LESSONS[key]) { const st = Store.lessonState(key); st.sections.speaking = Math.max(st.sections.speaking || 0, Math.round(v * 10)); }
     Store.save(); toast('Оценка сохранена'); again();
   };
+}
+/* частотный словарь к уроку: слова уровня сверх лексики урока, порциями по 20 */
+const learnedW = w => Store.data.srs[w] && SRS.stage(Store.data.srs[w]) === 'выучено';
+function freqBlock(id) {
+  const xs = extraLemmas(id); if (!xs.length) return '';
+  const done = xs.filter(learnedW).length;
+  return `<div class="freq"><h4 class="label">Частотный словарь к уроку · ${xs.length} ${plural(xs.length, 'слово', 'слова', 'слов')}</h4>
+    <p class="muted">Самые употребительные слова уровня ${levelOf(id).id} сверх лексики урока, по убыванию частоты. Учите порциями по 20 — в карточки попадают ещё не выученные слова. Выучено ${done} из ${xs.length}.</p>
+    <div class="row"><button class="btn red" data-fx="cards">Карточки: 20 слов ${arrow}</button><button class="btn ghost" data-fx="list">Список слов</button></div><div class="cbox fx-box"></div><div class="fx-tab"></div></div>`;
+}
+function bindFreq(m, id) {
+  const xs = extraLemmas(id); const c = $('[data-fx="cards"]', m), l = $('[data-fx="list"]', m); if (!c) return;
+  c.onclick = () => { const fresh = xs.filter(w => !learnedW(w)); flashSession($('.fx-box', m), (fresh.length ? fresh : shuffle(xs.slice())).slice(0, 20), id); };
+  l.onclick = () => { const t = $('.fx-tab', m); if (t.innerHTML) { t.innerHTML = ''; l.textContent = 'Список слов'; } else { t.innerHTML = wordTable(xs, id); l.textContent = 'Скрыть список'; } };
 }
 /* таблица слов: слово, перевод, пример */
 function wordTable(ws, id, opts = {}) {
@@ -429,26 +443,31 @@ const AFTER = {
 
 /* ---------- словарь уровня: заполняется по мере прохождения ---------- */
 const lessonOpened = id => !!(Store.data.lessons[id] && (Store.data.lessons[id].ts || Store.data.lessons[id].done));
-function levelWords(lv) { return lv.lessons.map(id => [id, newLemmas(id).filter(w => !NAMES.test(w))]); }
+function levelWords(lv) { return lv.lessons.map(id => [id, newLemmas(id).filter(w => !NAMES.test(w)), extraLemmas(id)]); }
 function dictLevel(lvId) { return LEVELS.find(l => l.id === lvId) || levelOf(nextLesson()) || LEVELS[0]; }
 Object.assign(PAGES, {
   dict(lvId) {
     const lv = dictLevel(lvId);
-    const groups = levelWords(lv); const total = groups.reduce((a, g) => a + g[1].length, 0);
-    const open = groups.filter(([id]) => lessonOpened(id)); const nOpen = open.reduce((a, g) => a + g[1].length, 0);
-    const learned = open.flatMap(g => g[1]).filter(w => Store.data.srs[w] && SRS.stage(Store.data.srs[w]) === 'выучено').length;
+    const groups = levelWords(lv); const total = groups.reduce((a, g) => a + g[1].length + g[2].length, 0); const nx = groups.reduce((a, g) => a + g[2].length, 0);
+    const open = groups.filter(([id]) => lessonOpened(id)); const nOpen = open.reduce((a, g) => a + g[1].length + g[2].length, 0);
+    const learned = open.flatMap(g => [...g[1], ...g[2]]).filter(learnedW).length;
     return `<div class="wrap"><section class="page-head"><span class="eyebrow">Словарь уровня</span><h1>${lv.id} · ${esc(lv.name)}</h1>
-      <p class="lead">Слова открываются, когда вы начинаете урок. Открыто ${nOpen} из ${total}, выучено ${learned}.</p>
+      <p class="lead">Слова открываются, когда вы начинаете урок. Открыто ${nOpen} из ${total}, выучено ${learned}.</p>${nx ? `<p class="small muted">В том числе частотный словарь уровня — ${nx} самых употребительных слов сверх лексики уроков.</p>` : ''}
       <div class="qbar" style="max-width:420px"><i style="width:${total ? nOpen / total * 100 : 0}%"></i></div>
       <div class="row tabs">${LEVELS.filter(l => l.lessons.length).map(l => `<a class="chip${l.id === lv.id ? ' on' : ''}" href="#/dict/${l.id}">${l.id}</a>`).join('')}</div></section>
-      <section><div class="row"><input class="field" id="dq" placeholder="Поиск: слово или перевод" style="max-width:340px">${nOpen ? `<button class="btn red" id="dCards">Карточки: открытые слова ${arrow}</button>` : ''}</div><div class="cbox" id="dBox"></div></section>
-      ${groups.map(([id, ws]) => `<section class="dgroup" data-l="${id}"><h4 class="label"><a href="#/lesson/${id}">Урок ${lessonNo(id)} · ${esc(LESSONS[id].title)}</a> <span class="muted">· ${ws.length} слов</span></h4>
-        ${lessonOpened(id) ? wordTable(ws, id) : `<p class="muted small">🔒 Откроется, когда начнёте урок. <a href="#/lesson/${id}">Начать →</a></p>`}</section>`).join('')}</div>`;
+      <section><div class="row"><input class="field" id="dq" placeholder="Поиск: слово или перевод" style="max-width:340px">${nOpen ? `<button class="btn red" id="dCards">Карточки: открытые слова ${arrow}</button>` : ''}</div><div class="cbox" id="dBox"></div><div id="dRes"></div></section>
+      ${groups.map(([id, ws, xs]) => `<section class="dgroup" data-l="${id}"><h4 class="label"><a href="#/lesson/${id}">Урок ${lessonNo(id)} · ${esc(LESSONS[id].title)}</a> <span class="muted">· ${ws.length} слов${xs.length ? ' + ' + xs.length + ' частотных' : ''}</span></h4>
+        ${lessonOpened(id) ? wordTable(ws, id) + (xs.length ? `<button class="btn ghost" data-dx="${id}">Частотные слова (${xs.length})</button><div class="dx-tab"></div>` : '') : `<p class="muted small">🔒 Откроется, когда начнёте урок. <a href="#/lesson/${id}">Начать →</a></p>`}</section>`).join('')}
+      ${nx ? `<section><p class="small muted">Частотный словарь: отбор по частоте — wordfreq и Tatoeba; переводы проверены вручную. Формы слов — Викисловарь (CC BY-SA 4.0), примеры — Tatoeba (CC BY 2.0 FR) и собственные.</p></section>` : ''}</div>`;
   },
 });
 AFTER.dict = lvId => {
-  const ws = levelWords(dictLevel(lvId)).filter(([id]) => lessonOpened(id)).flatMap(g => g[1]);
+  const ws = levelWords(dictLevel(lvId)).filter(([id]) => lessonOpened(id)).flatMap(g => [...g[1], ...g[2]]);
+  $$('[data-dx]').forEach(b => b.onclick = () => { const t = b.nextElementSibling; if (t.innerHTML) { t.innerHTML = ''; b.textContent = `Частотные слова (${extraLemmas(b.dataset.dx).length})`; } else { t.innerHTML = wordTable(extraLemmas(b.dataset.dx), b.dataset.dx); b.textContent = 'Скрыть частотные слова'; } });
   const b = $('#dCards'); if (b) b.onclick = () => { const fresh = ws.filter(w => !Store.data.srs[w] || SRS.stage(Store.data.srs[w]) !== 'выучено'); flashSession($('#dBox'), shuffle(fresh.length ? fresh : ws).slice(0, 20)); $('#dBox').scrollIntoView({ behavior: 'smooth' }); };
-  const q = $('#dq'); if (q) q.oninput = () => { const v = q.value.trim().toLowerCase();
-    $$('.wrow').forEach(r => { const w = r.dataset.w; r.style.display = !v || w.toLowerCase().includes(v) || lemmaLabel(w).toLowerCase().includes(v) || DICT[w][0].toLowerCase().includes(v) ? '' : 'none'; }); };
+  const q = $('#dq'); if (q) q.oninput = () => { const v = q.value.trim().toLowerCase(); const res = $('#dRes');
+    $$('.dgroup').forEach(g => g.style.display = v ? 'none' : '');
+    if (!v) { res.innerHTML = ''; return; }
+    const hit = ws.filter(w => w.toLowerCase().includes(v) || lemmaLabel(w).toLowerCase().includes(v) || DICT[w][0].toLowerCase().includes(v));
+    res.innerHTML = hit.length ? `<p class="small muted">Найдено: ${hit.length}${hit.length > 150 ? ' (показаны первые 150)' : ''}</p>` + wordTable(hit.slice(0, 150)) : '<p class="muted">Ничего не найдено среди открытых слов.</p>'; };
 };
