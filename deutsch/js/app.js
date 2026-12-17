@@ -59,17 +59,18 @@ function lessonNo(id) { const lv = levelOf(id); return `${lv.id}.${lv.lessons.in
 function nextLesson() {
   const ids = LEVELS.map(l => l.id); const start = ids.indexOf(Store.data.profile.startLevel || 'A0');
   const order = lessonOrder().filter(id => ids.indexOf(levelOf(id).id) >= start);
-  return order.find(id => !Store.lessonState(id).done) || order[0] || lessonOrder()[0];
+  return order.find(id => !lessonFull(id)) || order[0] || lessonOrder()[0];
 }
-function lessonParts(id) { // все части урока: 4 навыка, задания (если есть), итоговый тест от 70%
+function lessonParts(id) { // части урока для процента: 4 навыка и задания (если есть); тест — отдельно, ✓ или ✗
   const st = Store.lessonState(id), L = LESSONS[id], tk = Store.data.tasks || {};
   const parts = ['reading', 'listening', 'writing', 'speaking'].map(x => st.sections[x] != null);
   if (L.tasks && L.tasks.length && typeof taskKey === 'function') parts.push(L.tasks.every((_, n) => tk[taskKey(id, n)] != null));
-  parts.push((st.test || 0) >= 70);
   return parts;
 }
 function lessonPct(id) { const ps = lessonParts(id); return Math.round(ps.filter(Boolean).length / ps.length * 100); }
-const lessonFull = id => lessonPct(id) === 100;
+const testOk = id => (Store.lessonState(id).test || 0) >= 70;
+const testMark = id => testOk(id) ? 'тест ✓' : 'тест ✗';
+const lessonFull = id => lessonPct(id) === 100 && testOk(id);
 function ckptOf(id) { // контрольная точка после каждых двух уроков и в конце уровня
   const lv = levelOf(id), i = lv.lessons.indexOf(id), last = i === lv.lessons.length - 1;
   if (i % 2 === 0 && !last) return null;
@@ -87,11 +88,11 @@ function vidCard(id, k) {
   const L = LESSONS[id], st = Store.lessonState(id), p = lessonPct(id), m = Memory.status(id).k;
   const longest = Math.max(...L.ru.split(/[\s:—-]+/).map(w => w.length));
   const fs = Math.min(8.4, 56 / (longest * 0.68)).toFixed(2);
-  const tag = m === 'forgot' || m === 'review' ? `<span class="vtag warn">↺ ${m === 'forgot' ? 'Забывается' : 'Повторить'}</span>` : p === 100 ? '<span class="vtag ok">✓ Пройден полностью</span>' : nextLesson() === id ? '<span class="vtag">▶ Дальше</span>' : '';
+  const tag = m === 'forgot' || m === 'review' ? `<span class="vtag warn">↺ ${m === 'forgot' ? 'Забывается' : 'Повторить'}</span>` : lessonFull(id) ? '<span class="vtag ok">✓ Пройден полностью</span>' : nextLesson() === id ? `<span class="vtag">▶ Дальше (${p}%)</span>` : '';
   return `<a class="vid" href="#/lesson/${id}"><div class="vthumb t${k % 6}">${ART.pattern(k, 'currentColor')}
       <div class="vnum"><small>Урок</small><b>${pad2(k + 1)}</b></div><div class="vtitle" style="font-size:${fs}cqw">${esc(L.ru)}</div>
       <span class="vlv">${levelOf(id).id}</span>${tag}<span class="vdur">${esc(L.title)}</span>${p ? `<div class="vbar"><i style="width:${p}%"></i></div>` : ''}</div>
-    <div class="vmeta"><span class="vava">${levelOf(id).id}</span><div><b>${esc(L.title)} — ${esc(L.ru)}</b><span>Урок ${lessonNo(id)} · ${esc(L.topic)}</span><span>${newLemmas(id).length} новых слов${extraLemmas(id).length ? ' + ' + extraLemmas(id).length + ' частотных' : ''} · ${p === 100 ? '✓ пройден полностью' : p ? 'пройдено ' + p + '%' : 'не начат'}</span></div></div></a>`;
+    <div class="vmeta"><span class="vava">${levelOf(id).id}</span><div><b>${esc(L.title)} — ${esc(L.ru)}</b><span>Урок ${lessonNo(id)} · ${esc(L.topic)}</span><span>${newLemmas(id).length} новых слов${extraLemmas(id).length ? ' + ' + extraLemmas(id).length + ' частотных' : ''} · ${lessonFull(id) ? '✓ пройден полностью' : (p || st.test != null ? 'пройдено ' + p + '%' + ' · ' + testMark(id) : 'не начат')}</span></div></div></a>`;
 }
 function gtitle(g) { const G = GRAMMAR.find(x => x.id === g); return G ? G.title : g; }
 function gnoteHtml(id, num, lid) {
@@ -116,7 +117,7 @@ const PAGES = {
     return `<section class="hero">${ART.land()}<div class="hero-in">
         <h1>Немецкий.<br>Ясно — до C2.</h1>
         <p>От первого «Hallo» до статей о бизнесе, мозге и государстве. Каждый урок — конспект с объяснением «почему так», четыре навыка и подготовка к TestDaF.</p>
-        <div class="row"><a class="btn white" href="#/lesson/${nl}">Продолжить: урок ${lessonNo(nl)} ${arrow}</a><a class="more" href="#/testdaf">Что такое TestDaF</a></div></div></section>
+        <div class="row"><a class="btn white" href="#/lesson/${nl}">Дальше: урок ${lessonNo(nl)} (${lessonPct(nl)}%) ${arrow}</a><a class="more" href="#/testdaf">Что такое TestDaF</a></div></div></section>
       <div class="wrap">
       <section>${focusHtml()}</section>
       <section><div class="sec-head"><h2>Уровни</h2><a class="more" href="#/topics">Все темы</a></div>
@@ -165,7 +166,7 @@ const PAGES = {
     const sec = [['cards', 'Карточки слов', 'Wörter'], ['reading', 'Чтение', 'Lesen'], ['listening', 'Слушание', 'Hören'], ['writing', 'Письмо', 'Schreiben'], ['speaking', 'Говорение', 'Sprechen'], ...(L.tasks && L.tasks.length ? [['tasks', 'Задания как на экзамене', 'Prüfung']] : []), ['test', 'Итоговый тест', 'Test']];
     return `<div class="wrap page" data-lesson="${id}">
       <section class="page-head"><span class="eyebrow">${levelOf(id).id} · Урок ${lessonNo(id)} · ${esc(L.topic)}</span><h1>${esc(L.title)}</h1><p class="lead">${esc(L.ru)}</p>
-        <div class="lprog"><div class="vbar"><i style="width:${lessonPct(id)}%"></i></div><span class="small muted">${lessonPct(id) === 100 ? '✓ Урок пройден полностью' : 'Пройдено ' + lessonPct(id) + '% · чтение, слушание, письмо, говорение' + (L.tasks && L.tasks.length ? ', задания' : '') + ' и итоговый тест от 70%'}</span></div>
+        <div class="lprog"><div class="vbar"><i style="width:${lessonPct(id)}%"></i></div><span class="small muted">${lessonFull(id) ? '✓ Урок пройден полностью' : 'Пройдено ' + lessonPct(id) + '% (чтение, слушание, письмо, говорение' + (L.tasks && L.tasks.length ? ', задания' : '') + ') · итоговый ' + testMark(id)}</span></div>
         ${m.k !== 'new' ? `<p class="small muted"><i class="mdot m-${m.k}"></i>Память: ${m.label}${Memory.days(id) != null ? ' · занимались ' + ago(Memory.days(id)) : ''} · <a href="#/check/lessons-${id}">проверить себя</a></p>` : ''}</section>
       <section class="notes">
         <h4 class="label">00 · Конспект урока</h4><p class="lead">${esc(L.scene)}</p>
@@ -179,7 +180,7 @@ const PAGES = {
         <h2 class="n-h"><span>4</span>Шпаргалка</h2>${L.grammar.map(g => { const G = GRAMMAR.find(x => x.id === g); return G ? `<div class="gitem"><b>${esc(G.title)}</b><span>${esc(G.struct)}</span></div>` : ''; }).join('')}
       </section>
       <section class="acc">${sec.map(([key, name, de], n) => { const v = key === 'test' ? st.test : key === 'tasks' ? (L.tasks.map((t, i) => taskScore(id, i)).filter(x => x != null).length ? Math.round(L.tasks.reduce((a, t, i) => a + (taskScore(id, i) || 0), 0) / L.tasks.length) : null) : st.sections[key]; return `<div class="acc-item" data-mount="${key}" data-lesson="${id}">
-        <div class="acc-head" data-acc><span class="num">${pad2(n + 1)}</span><span class="zh">${de}</span><h3>${name}</h3><span class="score">${key === 'cards' ? '' : pctLabel(v)}</span><span class="pm"></span></div>
+        <div class="acc-head" data-acc><span class="num">${pad2(n + 1)}</span><span class="zh">${de}</span><h3>${name}</h3><span class="score">${key === 'cards' ? '' : key === 'test' ? (v == null ? '—' : v >= 70 ? '✓' : '✗') : pctLabel(v)}</span><span class="pm"></span></div>
         <div class="acc-body"><div class="mount"></div></div></div>`; }).join('')}</section>
       ${ckptOf(id) ? `<section class="ckpt-box"><h4 class="label">Контрольная точка</h4>${ckptCard(ckptOf(id))}</section>` : ''}
       <nav class="row" style="justify-content:space-between">${k > 0 ? `<a class="more" href="#/lesson/${order[k - 1]}">← Урок ${lessonNo(order[k - 1])}</a>` : '<span></span>'}<a class="more" href="#/level/${levelOf(id).id}">Все уроки ${levelOf(id).id}</a>${k < order.length - 1 ? `<a class="more" href="#/lesson/${order[k + 1]}">Урок ${lessonNo(order[k + 1])}</a>` : ''}</nav></div>`;
@@ -284,7 +285,7 @@ const MOUNT = {
     const id = item.dataset.lesson; const m = $('.mount', item); const order = lessonOrder(); const nx = order[order.indexOf(id) + 1];
     m.innerHTML = `<p class="muted">Все навыки вперемешку. Проходной балл — 70%.</p><div class="qbox"></div>`;
     runQuiz($('.qbox', m), Gen.lessonTest(id), { passAt: 70, regen: () => Gen.lessonTest(id), next: nx ? ['Следующий урок →', '#/lesson/' + nx] : null,
-      onDone: r => { const st = Store.lessonState(id); st.test = Math.max(st.test || 0, r.pct); if (r.pct >= 70) st.done = true; Memory.passed(id, r.pct); Store.save(); refresh(item, r.pct); } });
+      onDone: r => { const st = Store.lessonState(id); st.test = Math.max(st.test || 0, r.pct); if (r.pct >= 70) st.done = true; Memory.passed(id, r.pct); Store.save(); const sc = $('.score', item); if (sc) sc.textContent = st.test >= 70 ? '✓' : '✗'; } });
   },
 };
 function refresh(item, p) { const s = $('.score', item); if (s) s.textContent = p + '%'; }
