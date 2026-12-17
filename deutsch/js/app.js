@@ -61,7 +61,15 @@ function nextLesson() {
   const order = lessonOrder().filter(id => ids.indexOf(levelOf(id).id) >= start);
   return order.find(id => !Store.lessonState(id).done) || order[0] || lessonOrder()[0];
 }
-function lessonPct(id) { const st = Store.lessonState(id); if (st.done) return 100; return Math.round((['reading', 'listening', 'writing', 'speaking'].filter(x => st.sections[x] != null).length + (st.test != null ? 1 : 0)) / 5 * 100); }
+function lessonParts(id) { // все части урока: 4 навыка, задания (если есть), итоговый тест от 70%
+  const st = Store.lessonState(id), L = LESSONS[id], tk = Store.data.tasks || {};
+  const parts = ['reading', 'listening', 'writing', 'speaking'].map(x => st.sections[x] != null);
+  if (L.tasks && L.tasks.length && typeof taskKey === 'function') parts.push(L.tasks.every((_, n) => tk[taskKey(id, n)] != null));
+  parts.push((st.test || 0) >= 70);
+  return parts;
+}
+function lessonPct(id) { const ps = lessonParts(id); return Math.round(ps.filter(Boolean).length / ps.length * 100); }
+const lessonFull = id => lessonPct(id) === 100;
 function ckptOf(id) { // контрольная точка после каждых двух уроков и в конце уровня
   const lv = levelOf(id), i = lv.lessons.indexOf(id), last = i === lv.lessons.length - 1;
   if (i % 2 === 0 && !last) return null;
@@ -79,11 +87,11 @@ function vidCard(id, k) {
   const L = LESSONS[id], st = Store.lessonState(id), p = lessonPct(id), m = Memory.status(id).k;
   const longest = Math.max(...L.ru.split(/[\s:—-]+/).map(w => w.length));
   const fs = Math.min(8.4, 56 / (longest * 0.68)).toFixed(2);
-  const tag = m === 'forgot' || m === 'review' ? `<span class="vtag warn">↺ ${m === 'forgot' ? 'Забывается' : 'Повторить'}</span>` : st.done ? '<span class="vtag ok">✓ Пройден</span>' : nextLesson() === id ? '<span class="vtag">▶ Дальше</span>' : '';
+  const tag = m === 'forgot' || m === 'review' ? `<span class="vtag warn">↺ ${m === 'forgot' ? 'Забывается' : 'Повторить'}</span>` : p === 100 ? '<span class="vtag ok">✓ Пройден полностью</span>' : nextLesson() === id ? '<span class="vtag">▶ Дальше</span>' : '';
   return `<a class="vid" href="#/lesson/${id}"><div class="vthumb t${k % 6}">${ART.pattern(k, 'currentColor')}
       <div class="vnum"><small>Урок</small><b>${pad2(k + 1)}</b></div><div class="vtitle" style="font-size:${fs}cqw">${esc(L.ru)}</div>
-      <span class="vlv">${levelOf(id).id}</span>${tag}<span class="vdur">${esc(L.title)}</span><div class="vbar"><i style="width:${p}%"></i></div></div>
-    <div class="vmeta"><span class="vava">${levelOf(id).id}</span><div><b>${esc(L.title)} — ${esc(L.ru)}</b><span>Урок ${lessonNo(id)} · ${esc(L.topic)}</span><span>${newLemmas(id).length} новых слов${extraLemmas(id).length ? ' + ' + extraLemmas(id).length + ' частотных' : ''} · ${p ? 'пройдено ' + p + '%' : 'не начат'}</span></div></div></a>`;
+      <span class="vlv">${levelOf(id).id}</span>${tag}<span class="vdur">${esc(L.title)}</span>${p ? `<div class="vbar"><i style="width:${p}%"></i></div>` : ''}</div>
+    <div class="vmeta"><span class="vava">${levelOf(id).id}</span><div><b>${esc(L.title)} — ${esc(L.ru)}</b><span>Урок ${lessonNo(id)} · ${esc(L.topic)}</span><span>${newLemmas(id).length} новых слов${extraLemmas(id).length ? ' + ' + extraLemmas(id).length + ' частотных' : ''} · ${p === 100 ? '✓ пройден полностью' : p ? 'пройдено ' + p + '%' : 'не начат'}</span></div></div></a>`;
 }
 function gtitle(g) { const G = GRAMMAR.find(x => x.id === g); return G ? G.title : g; }
 function gnoteHtml(id, num, lid) {
@@ -112,7 +120,7 @@ const PAGES = {
       <div class="wrap">
       <section>${focusHtml()}</section>
       <section><div class="sec-head"><h2>Уровни</h2><a class="more" href="#/topics">Все темы</a></div>
-        <div class="cards4">${LEVELS.map((lv, k) => { const done = lv.lessons.filter(x => Store.lessonState(x).done).length; return `<a class="rcard ${k === 7 ? 'dark' : ''}" href="#/level/${lv.id}">${ART.pattern(k)}
+        <div class="cards4">${LEVELS.map((lv, k) => { const done = lv.lessons.filter(lessonFull).length; return `<a class="rcard ${k === 7 ? 'dark' : ''}" href="#/level/${lv.id}">${ART.pattern(k)}
           <span class="n">${lv.id}</span><span class="t">${esc(lv.name)}</span><span class="d">${esc(lv.short)}</span>
           <span class="f"><span>${lv.lessons.length ? `${done}/${lv.lessons.length} уроков` : 'скоро'}</span><span>Открыть</span></span>
           ${lv.lessons.length ? `<i class="bar" style="width:${done / lv.lessons.length * 100}%"></i>` : ''}</a>`; }).join('')}
@@ -157,6 +165,7 @@ const PAGES = {
     const sec = [['cards', 'Карточки слов', 'Wörter'], ['reading', 'Чтение', 'Lesen'], ['listening', 'Слушание', 'Hören'], ['writing', 'Письмо', 'Schreiben'], ['speaking', 'Говорение', 'Sprechen'], ...(L.tasks && L.tasks.length ? [['tasks', 'Задания как на экзамене', 'Prüfung']] : []), ['test', 'Итоговый тест', 'Test']];
     return `<div class="wrap page" data-lesson="${id}">
       <section class="page-head"><span class="eyebrow">${levelOf(id).id} · Урок ${lessonNo(id)} · ${esc(L.topic)}</span><h1>${esc(L.title)}</h1><p class="lead">${esc(L.ru)}</p>
+        <div class="lprog"><div class="vbar"><i style="width:${lessonPct(id)}%"></i></div><span class="small muted">${lessonPct(id) === 100 ? '✓ Урок пройден полностью' : 'Пройдено ' + lessonPct(id) + '% · чтение, слушание, письмо, говорение' + (L.tasks && L.tasks.length ? ', задания' : '') + ' и итоговый тест от 70%'}</span></div>
         ${m.k !== 'new' ? `<p class="small muted"><i class="mdot m-${m.k}"></i>Память: ${m.label}${Memory.days(id) != null ? ' · занимались ' + ago(Memory.days(id)) : ''} · <a href="#/check/lessons-${id}">проверить себя</a></p>` : ''}</section>
       <section class="notes">
         <h4 class="label">00 · Конспект урока</h4><p class="lead">${esc(L.scene)}</p>
@@ -442,7 +451,7 @@ const AFTER = {
 };
 
 /* ---------- словарь уровня: заполняется по мере прохождения ---------- */
-const lessonOpened = id => !!(Store.data.lessons[id] && (Store.data.lessons[id].ts || Store.data.lessons[id].done));
+const lessonOpened = () => true; // словарь уровня открыт целиком, без прохождения уроков
 function levelWords(lv) { return lv.lessons.map(id => [id, newLemmas(id).filter(w => !NAMES.test(w)), extraLemmas(id)]); }
 function dictLevel(lvId) { return LEVELS.find(l => l.id === lvId) || levelOf(nextLesson()) || LEVELS[0]; }
 Object.assign(PAGES, {
@@ -452,10 +461,10 @@ Object.assign(PAGES, {
     const open = groups.filter(([id]) => lessonOpened(id)); const nOpen = open.reduce((a, g) => a + g[1].length + g[2].length, 0);
     const learned = open.flatMap(g => [...g[1], ...g[2]]).filter(learnedW).length;
     return `<div class="wrap"><section class="page-head"><span class="eyebrow">Словарь уровня</span><h1>${lv.id} · ${esc(lv.name)}</h1>
-      <p class="lead">Слова открываются, когда вы начинаете урок. Открыто ${nOpen} из ${total}, выучено ${learned}.</p>${nx ? `<p class="small muted">В том числе частотный словарь уровня — ${nx} самых употребительных слов сверх лексики уроков.</p>` : ''}
-      <div class="qbar" style="max-width:420px"><i style="width:${total ? nOpen / total * 100 : 0}%"></i></div>
+      <p class="lead">Все слова уровня: ${total}, выучено ${learned}. Можно учить любой урок в любом порядке.</p>${nx ? `<p class="small muted">В том числе частотный словарь уровня — ${nx} самых употребительных слов сверх лексики уроков.</p>` : ''}
+      <div class="qbar" style="max-width:420px"><i style="width:${total ? learned / total * 100 : 0}%"></i></div>
       <div class="row tabs">${LEVELS.filter(l => l.lessons.length).map(l => `<a class="chip${l.id === lv.id ? ' on' : ''}" href="#/dict/${l.id}">${l.id}</a>`).join('')}</div></section>
-      <section><div class="row"><input class="field" id="dq" placeholder="Поиск: слово или перевод" style="max-width:340px">${nOpen ? `<button class="btn red" id="dCards">Карточки: открытые слова ${arrow}</button>` : ''}</div><div class="cbox" id="dBox"></div><div id="dRes"></div></section>
+      <section><div class="row"><input class="field" id="dq" placeholder="Поиск: слово или перевод" style="max-width:340px"><button class="btn red" id="dCards">Карточки: 20 слов ${arrow}</button></div><div class="cbox" id="dBox"></div><div id="dRes"></div></section>
       ${groups.map(([id, ws, xs]) => `<section class="dgroup" data-l="${id}"><h4 class="label"><a href="#/lesson/${id}">Урок ${lessonNo(id)} · ${esc(LESSONS[id].title)}</a> <span class="muted">· ${ws.length} слов${xs.length ? ' + ' + xs.length + ' частотных' : ''}</span></h4>
         ${lessonOpened(id) ? wordTable(ws, id) + (xs.length ? `<button class="btn ghost" data-dx="${id}">Частотные слова (${xs.length})</button><div class="dx-tab"></div>` : '') : `<p class="muted small">🔒 Откроется, когда начнёте урок. <a href="#/lesson/${id}">Начать →</a></p>`}</section>`).join('')}
       ${nx ? `<section><p class="small muted">Частотный словарь: отбор по частоте — wordfreq и Tatoeba; переводы проверены вручную. Формы слов — Викисловарь (CC BY-SA 4.0), примеры — Tatoeba (CC BY 2.0 FR) и собственные.</p></section>` : ''}</div>`;
@@ -469,5 +478,5 @@ AFTER.dict = lvId => {
     $$('.dgroup').forEach(g => g.style.display = v ? 'none' : '');
     if (!v) { res.innerHTML = ''; return; }
     const hit = ws.filter(w => w.toLowerCase().includes(v) || lemmaLabel(w).toLowerCase().includes(v) || DICT[w][0].toLowerCase().includes(v));
-    res.innerHTML = hit.length ? `<p class="small muted">Найдено: ${hit.length}${hit.length > 150 ? ' (показаны первые 150)' : ''}</p>` + wordTable(hit.slice(0, 150)) : '<p class="muted">Ничего не найдено среди открытых слов.</p>'; };
+    res.innerHTML = hit.length ? `<p class="small muted">Найдено: ${hit.length}${hit.length > 150 ? ' (показаны первые 150)' : ''}</p>` + wordTable(hit.slice(0, 150)) : '<p class="muted">Ничего не найдено.</p>'; };
 };

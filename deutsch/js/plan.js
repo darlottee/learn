@@ -90,7 +90,7 @@ function checkScope(scope) {
 Object.assign(PAGES, {
   topics() {
     return `<div class="wrap"><section class="page-head"><span class="eyebrow">Темы</span><h1>Темы экзамена</h1><p class="lead">Темы, которые чаще всего встречаются в TestDaF, — от простого к сложному. На C2 добавляются бизнес, нейробиология, государство и ветеринария. Всё открыто: можно начать с любой темы.</p></section>
-      <section class="strip" style="grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));overflow:visible">${THEMES.map((T, k) => { const ls = themeLessons(T); const done = ls.filter(l => Store.lessonState(l).done).length; return `<a class="tcard" href="#/topic/${T.id}"><div class="ph" style="background:linear-gradient(160deg,${['#8a8d92', '#6f7277', '#9b9ea3', '#5f6267'][k % 4]},#4d5055)">${ART.pattern(k)}<b>${esc(T.de)}</b><i>${esc(T.lv)}</i></div><h4>${esc(T.name)}</h4><span>${ls.length} ${plural(ls.length, 'урок', 'урока', 'уроков')} · ${themeTexts(T).length} текстов${done ? ` · пройдено ${done}` : ''}</span></a>`; }).join('')}</section>
+      <section class="strip" style="grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));overflow:visible">${THEMES.map((T, k) => { const ls = themeLessons(T); const done = ls.filter(lessonFull).length; return `<a class="tcard" href="#/topic/${T.id}"><div class="ph" style="background:linear-gradient(160deg,${['#8a8d92', '#6f7277', '#9b9ea3', '#5f6267'][k % 4]},#4d5055)">${ART.pattern(k)}<b>${esc(T.de)}</b><i>${esc(T.lv)}</i></div><h4>${esc(T.name)}</h4><span>${ls.length} ${plural(ls.length, 'урок', 'урока', 'уроков')} · ${themeTexts(T).length} текстов${done ? ` · пройдено ${done}` : ''}</span></a>`; }).join('')}</section>
       <section class="split2"><h2>Что я уже забыла?</h2><div><p>Короткий тест по урокам, которые вы давно не открывали. В конце — разбор по каждому уроку.</p><div class="lines red"><a href="#/check/auto">Проверить себя</a><a href="#/check/all">Весь курс</a></div></div></section></div>`;
   },
   topic(id) {
@@ -116,7 +116,7 @@ Object.assign(PAGES, {
   },
   progress() {
     const d = Store.data; const tot = Store.skillTotals(); const all = lessonOrder();
-    const done = all.filter(id => Store.lessonState(id).done).length;
+    const done = all.filter(lessonFull).length;
     const started = all.filter(id => Memory.status(id).k !== 'new'); const fresh = started.filter(id => ['fresh', 'wip'].includes(Memory.status(id).k)).length;
     const memP = started.length ? Math.round(fresh / started.length * 100) : 0;
     const ans = Object.keys(SKILLS).reduce((a, k) => a + tot[k].t, 0), cor = Object.keys(SKILLS).reduce((a, k) => a + tot[k].c, 0); const accP = ans ? Math.round(cor / ans * 100) : 0;
