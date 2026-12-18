@@ -75,6 +75,7 @@ function mergeProgress(a, b) {
     const sec = { ...x.sections }; Object.entries(l.sections || {}).forEach(([k, v]) => sec[k] = Math.max(sec[k] || 0, v));
     out.lessons[id] = { sections: sec, test: Math.max(x.test || 0, l.test || 0) || null, done: !!(x.done || l.done), ts: Math.max(x.ts || 0, l.ts || 0), last: Math.max(x.last || 0, l.last || 0) || undefined, reps: Math.max(x.reps || 0, l.reps || 0) };
   });
+  Object.entries(b.mock || {}).forEach(([k, v]) => { out.mock = out.mock || {}; if (!out.mock[k] || v.ts > out.mock[k].ts) out.mock[k] = v; });
   Object.entries(b.varDone || {}).forEach(([k, v]) => { out.varDone = out.varDone || {}; out.varDone[k] = Math.max(out.varDone[k] || 0, v); });
   Object.entries(b.srs || {}).forEach(([w, c]) => { const x = out.srs[w]; if (!x || c.reps > x.reps || (c.reps === x.reps && c.due > x.due)) out.srs[w] = c; });
   const best = key => Object.entries(b[key] || {}).forEach(([k, v]) => { out[key] = out[key] || {}; const x = out[key][k]; if (!x || (v.t || 0) > (x.t || 0)) out[key][k] = v; });

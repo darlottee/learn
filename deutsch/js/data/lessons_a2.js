@@ -41,6 +41,7 @@ Object.assign(LESSONS, {
     text: [
       { t: 'Am achtzehnten März wird meine Oma achtzig Jahre alt.', ru: 'Восемнадцатого марта моей бабушке исполнится восемьдесят лет.' },
       { t: 'Die ganze Familie feiert in einem Restaurant am See.', ru: 'Вся семья празднует в ресторане у озера.' },
+      { t: 'Mein Vater hat dort schon einen großen Tisch reserviert.', ru: 'Папа уже забронировал там большой стол.' },
       { t: 'Meine Tante kommt mit ihrem Mann und ihren Kindern aus Bremen.', ru: 'Моя тётя приезжает с мужем и детьми из Бремена.' },
       { t: 'Mein Onkel hilft meinen Eltern bei der Organisation.', ru: 'Мой дядя помогает родителям с организацией.' },
       { t: 'Was schenken wir der Oma?', ru: 'Что подарим бабушке?' },

@@ -379,3 +379,9 @@ textarea.field { border: 1px solid var(--line); padding: 12px; font-size: 13px; 
 .pvar { font-size: 13px; margin: 6px 0; line-height: 1.4; }
 .vhint { margin: 8px 0; padding: 10px 12px; border-radius: 10px; background: #fff7e6; border: 1px solid #f3d9a4; font-size: 13px; line-height: 1.5; }
 .ok-mark { color: #1fb45a; }
+/* пробный экзамен */
+.mkbar { position: sticky; top: 64px; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; margin-bottom: 16px; background: #fff; border: 1px solid #e3e3e3; border-radius: 12px; }
+.mkbar #mkT { font-variant-numeric: tabular-nums; font-size: 18px; } .mkbar #mkT.low { color: #d93025; }
+.mkt { margin: 18px 0 26px; } .mkq { margin: 12px 0; padding: 10px 12px; border-radius: 10px; background: var(--bg2, #f5f5f5); }
+.mkq.ok { background: #eefaf2; } .mkq.bad { background: #fdeeee; } .mkq p { margin: 0 0 6px; font-weight: 500; }
+.mko { display: block; padding: 4px 0; cursor: pointer; } .mkwhy { margin-top: 4px; color: #555; } .mkself { margin-top: 18px; }

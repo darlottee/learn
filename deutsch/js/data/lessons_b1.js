@@ -204,6 +204,8 @@ Object.assign(LESSONS, {
       { t: 'Meine Eltern sind nervös. „Du wirst bestimmt dein Handy verlieren!“', ru: 'Родители нервничают. «Ты наверняка потеряешь телефон!»' },
       { t: 'Das wird schon nicht passieren, ich bin ja vorsichtig.', ru: 'Ничего такого не случится, я ведь осторожная.' },
       { t: 'Innerhalb einer Woche habe ich alle Tickets gebucht.', ru: 'В течение недели я забронировала все билеты.' },
+      { t: 'Mein Ticket gilt einen Monat lang in fast allen Ländern.', ru: 'Мой билет действует целый месяц почти во всех странах.' },
+      { t: 'Nur für die Nachtzüge muss ich einen Platz reservieren.', ru: 'Только в ночных поездах нужно бронировать место.' },
       { t: 'Es wird sicher eine unvergessliche Reise!', ru: 'Это наверняка будет незабываемое путешествие!' },
     ],
     read: [

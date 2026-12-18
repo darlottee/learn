@@ -157,7 +157,7 @@ const PAGES = {
       ${lv.lessons.length ? `<section class="vids">${lv.lessons.map((x, k) => { const c = ckptOf(x); return vidCard(x, k) + (c ? ckptCard(c) : ''); }).join('')}</section>` : `<section><p class="lead">Уроки этого уровня готовятся. Уже сейчас доступны грамматика уровня, темы и тексты.</p></section>`}
       ${lv.plan ? `<section><h4 class="label">Программа уровня</h4><div class="glist">${lv.plan.map(p => `<div class="gitem ${LESSONS[p[0]] ? '' : 'soon'}">${LESSONS[p[0]] ? `<a href="#/lesson/${p[0]}"><b>${esc(p[1])}</b></a>` : `<b>${esc(p[1])}</b>`}<span>${esc(p[2])}${LESSONS[p[0]] ? '' : ' · скоро'}</span></div>`).join('')}</div></section>` : ''}
       <section><h4 class="label">Грамматика ${lv.id}</h4><div class="glist">${gs.map(g => `<a class="gitem" href="#/grammar/${g.id}"><b>${esc(g.title)}</b><span>${esc(g.struct)}</span></a>`).join('') || '<p class="muted">—</p>'}</div></section>
-      ${lv.lessons.length ? `<section class="row"><a class="btn ghost" href="#/check/level-${lv.id}">Что забылось на уровне?</a>${['B2', 'C1', 'C2'].includes(lv.id) ? '<a class="btn ghost" href="#/variants">Как сказать иначе</a>' : ''}<a class="btn ghost" href="#/dict/${lv.id}">Словарь уровня</a><a class="btn red" href="#/exam/${lv.id}">Тест уровня ${lv.id} ${arrow}</a></section>` : ''}</div>`;
+      ${lv.lessons.length ? `<section class="row"><a class="btn ghost" href="#/check/level-${lv.id}">Что забылось на уровне?</a>${MOCK_MIN[lv.id] ? `<a class="btn ghost" href="#/mock/${lv.id}">Пробный экзамен с таймером</a>` : ''}${['B2', 'C1', 'C2'].includes(lv.id) ? '<a class="btn ghost" href="#/variants">Как сказать иначе</a>' : ''}<a class="btn ghost" href="#/dict/${lv.id}">Словарь уровня</a><a class="btn red" href="#/exam/${lv.id}">Тест уровня ${lv.id} ${arrow}</a></section>` : ''}</div>`;
   },
   lesson(id) {
     const L = LESSONS[id]; if (!L) return notFound();
@@ -228,7 +228,7 @@ const PAGES = {
   },
   exam(lv) {
     const L = LEVELS.find(l => l.id === lv); if (!L || !L.lessons.length) return notFound();
-    return `<div class="wrap"><section class="page-head"><span class="eyebrow">Тест уровня</span><h1>${L.id} · ${esc(L.name)}</h1><p class="lead">Задания из всех уроков уровня вперемешку. Проходной балл — 75%.</p></section><section id="examBox"><button class="btn red" id="startExam">Начать ${arrow}</button></section></div>`;
+    return `<div class="wrap"><section class="page-head"><span class="eyebrow">Тест уровня</span><h1>${L.id} · ${esc(L.name)}</h1><p class="lead">Задания из всех уроков уровня вперемешку. Проходной балл — 75%.${MOCK_MIN[L.id] ? ` Хотите в формате настоящего экзамена, по модулям и со временем? — <a href="#/mock/${L.id}">пробный экзамен с таймером</a>.` : ''}</p></section><section id="examBox"><button class="btn red" id="startExam">Начать ${arrow}</button></section></div>`;
   },
   placement() { return `<div class="wrap"><section class="page-head"><span class="eyebrow">Тест на уровень</span><h1>Определим ваш уровень</h1><p class="lead">Задания идут от A0 к C2. Не знаете — выбирайте наугад. Результат не влияет на статистику.</p></section><section id="placeBox"></section></div>`; },
   profile() {
@@ -385,7 +385,7 @@ function route() {
   let page = p && Object.prototype.hasOwnProperty.call(PAGES, p) ? p : 'home';
   if (!Store.data.profile.name && page !== 'placement') page = 'welcome';
   view().innerHTML = PAGES[page](a, b);
-  const nav = { dict: 'dict', lesson: 'home', level: 'home', topic: 'topics', check: 'progress', practice: 'progress', exam: 'home' }[page] || page;
+  const nav = { dict: 'dict', lesson: 'home', level: 'home', topic: 'topics', check: 'progress', practice: 'progress', exam: 'home', mock: 'home' }[page] || page;
   $$('.nav a').forEach(x => x.classList.toggle('active', x.dataset.p === nav));
   window.scrollTo(0, 0); updateBadge();
   AFTER[page] && AFTER[page](a, b);
