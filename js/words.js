@@ -103,7 +103,7 @@ Object.assign(AFTER, {
   words(lv) {
     if (!lv) {
       const inp = $('#wSearch'); const out = $('#wFound');
-      const all = Object.keys(HSK).flatMap(l => HSK[l]);
+      const all = [...new Set(Object.keys(HSK).flatMap(l => HSK[l]))];
       inp.oninput = () => {
         const q = inp.value.trim(); if (!q) { out.innerHTML = ''; return; }
         const qp = stripTones(q); const qr = stripRu(q);
