@@ -28,6 +28,7 @@ function showWordPop(el) {
     <div class="pr">${esc(e[0])}</div>${e[2] ? `<div class="pi">${esc(e[2])}</div>` : ''}
     <div class="row"><button class="btn ghost sm" data-say="${esc(f)}">▶ ${esc(f)}</button>${l !== f ? `<button class="btn ghost sm" data-say="${esc(lemmaLabel(l))}">▶ ${esc(lemmaLabel(l))}</button>` : ''}
     ${FUNC.has(l) ? '' : `<button class="btn sm ${Store.data.srs[l] ? 'ghost' : 'red'}" id="popAdd">${Store.data.srs[l] ? '✓ В повторении' : '+ В повторение'}</button>`}</div>
+    ${typeof varPopHtml === 'function' ? varPopHtml(l) : ''}
     <a class="small muted" target="_blank" rel="noopener" href="https://www.multitran.com/m.exe?l1=3&l2=2&s=${encodeURIComponent(l)}">Подробнее в Мультитране ↗</a>`
     : `<div class="pw">${esc(f)}</div><div class="pr muted">Слова пока нет во встроенном словаре.</div><div class="row"><button class="btn ghost sm" data-say="${esc(f)}">▶ Звук</button></div>
     <a class="small" target="_blank" rel="noopener" href="https://www.multitran.com/m.exe?l1=3&l2=2&s=${encodeURIComponent(f)}">Открыть в Мультитране ↗</a>`;
@@ -156,7 +157,7 @@ const PAGES = {
       ${lv.lessons.length ? `<section class="vids">${lv.lessons.map((x, k) => { const c = ckptOf(x); return vidCard(x, k) + (c ? ckptCard(c) : ''); }).join('')}</section>` : `<section><p class="lead">Уроки этого уровня готовятся. Уже сейчас доступны грамматика уровня, темы и тексты.</p></section>`}
       ${lv.plan ? `<section><h4 class="label">Программа уровня</h4><div class="glist">${lv.plan.map(p => `<div class="gitem ${LESSONS[p[0]] ? '' : 'soon'}">${LESSONS[p[0]] ? `<a href="#/lesson/${p[0]}"><b>${esc(p[1])}</b></a>` : `<b>${esc(p[1])}</b>`}<span>${esc(p[2])}${LESSONS[p[0]] ? '' : ' · скоро'}</span></div>`).join('')}</div></section>` : ''}
       <section><h4 class="label">Грамматика ${lv.id}</h4><div class="glist">${gs.map(g => `<a class="gitem" href="#/grammar/${g.id}"><b>${esc(g.title)}</b><span>${esc(g.struct)}</span></a>`).join('') || '<p class="muted">—</p>'}</div></section>
-      ${lv.lessons.length ? `<section class="row"><a class="btn ghost" href="#/check/level-${lv.id}">Что забылось на уровне?</a><a class="btn ghost" href="#/dict/${lv.id}">Словарь уровня</a><a class="btn red" href="#/exam/${lv.id}">Тест уровня ${lv.id} ${arrow}</a></section>` : ''}</div>`;
+      ${lv.lessons.length ? `<section class="row"><a class="btn ghost" href="#/check/level-${lv.id}">Что забылось на уровне?</a>${['B2', 'C1', 'C2'].includes(lv.id) ? '<a class="btn ghost" href="#/variants">Как сказать иначе</a>' : ''}<a class="btn ghost" href="#/dict/${lv.id}">Словарь уровня</a><a class="btn red" href="#/exam/${lv.id}">Тест уровня ${lv.id} ${arrow}</a></section>` : ''}</div>`;
   },
   lesson(id) {
     const L = LESSONS[id]; if (!L) return notFound();
@@ -177,6 +178,7 @@ const PAGES = {
         <h2 class="n-h"><span>3</span>Текст урока</h2><p class="muted">Нажмите на любое слово — перевод, форма и звук. ▶ — прослушать фразу, «перевод» — увидеть перевод фразы.</p>
         ${textHtml(L.text)}
         ${typeof rmHtml === 'function' ? rmHtml(L) : ''}
+        ${['B2', 'C1', 'C2'].includes(levelOf(id).id) ? '<p class="small">Чтобы не повторять одни и те же слова в письме и в устной речи: <a href="#/variants">Как сказать иначе — синонимы B2–C2</a>.</p>' : ''}
         <h2 class="n-h"><span>4</span>Шпаргалка</h2>${L.grammar.map(g => { const G = GRAMMAR.find(x => x.id === g); return G ? `<div class="gitem"><b>${esc(G.title)}</b><span>${esc(G.struct)}</span></div>` : ''; }).join('')}
       </section>
       <section class="acc">${sec.map(([key, name, de], n) => { const v = key === 'test' ? st.test : key === 'tasks' ? (L.tasks.map((t, i) => taskScore(id, i)).filter(x => x != null).length ? Math.round(L.tasks.reduce((a, t, i) => a + (taskScore(id, i) || 0), 0) / L.tasks.length) : null) : st.sections[key]; return `<div class="acc-item" data-mount="${key}" data-lesson="${id}">

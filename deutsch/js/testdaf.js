@@ -120,7 +120,7 @@ Object.assign(PAGES, {
         <div class="row"><button class="btn red" id="tdPlay">▶ Слушать интервью</button><button class="btn ghost" id="tdGo">Вопросы ${arrow}</button></div><div id="tdQ"></div><div id="tdScript" class="hidden">${textHtml(H.text)}</div></section></div>`; }
     if (part === 'schreiben') { const S = TDF.schreiben; const pr = tdfPrompt('schreiben'); return `<div class="wrap page">${head}<section class="notes"><h4 class="label">Тренировка · ${S.lv} ${tdfResult('schreiben')}</h4><h2>${esc(S.title)}</h2><p>${esc(S.task)}</p>${chartSvg(S.chart)}
         <h4 class="label">Полезные фразы</h4><div class="glist">${S.redemittel.map(r => `<div class="gitem"><b>${deHtml(r)}</b></div>`).join('')}</div>
-        <h4 class="label">Ваш текст</h4><textarea class="field" id="tdText" rows="12" placeholder="Schreiben Sie hier …">${esc(localStorage.getItem('klar-tdf-text') || '')}</textarea><p class="small muted" id="tdCount"></p>
+        <h4 class="label">Ваш текст</h4><textarea class="field" id="tdText" rows="12" placeholder="Schreiben Sie hier …">${esc(localStorage.getItem('klar-tdf-text') || '')}</textarea><p class="small muted" id="tdCount"></p><div id="tdVar"></div>
         <h4 class="label">Проверка с ChatGPT</h4><p class="muted">Скопируйте промт, затем отправьте свой текст. ChatGPT оценит по критериям TestDaF и поставит «ИТОГ: X/10».</p>
         <textarea class="field prompt" readonly rows="8">${esc(pr)}</textarea>
         <div class="row"><button class="btn red" data-copy>Скопировать промт</button><a class="btn ghost" target="_blank" rel="noopener" href="https://chatgpt.com/?q=${encodeURIComponent(pr)}">Открыть в ChatGPT ↗</a></div>
@@ -164,7 +164,7 @@ Object.assign(AFTER, {
       $('#tdSave').onclick = () => { const v = parseFloat($('#gs').value); if (isNaN(v) || v < 0 || v > 10) return toast('Оценка от 0 до 10'); save(part, v, 10); Store.record(part === 'schreiben' ? 'writing' : 'speaking', v >= 6, 'tdf'); toast('Оценка сохранена'); route(); };
     }
     if (part === 'schreiben') {
-      const t = $('#tdText'), c = () => { const n = (t.value.match(/\S+/g) || []).length; $('#tdCount').textContent = `${n} слов${n < 200 ? ' · цель ~250' : ''}`; try { localStorage.setItem('klar-tdf-text', t.value); } catch (e) {} };
+      const t = $('#tdText'), c = () => { const n = (t.value.match(/\S+/g) || []).length; $('#tdCount').textContent = `${n} слов${n < 200 ? ' · цель ~250' : ''}`; try { localStorage.setItem('klar-tdf-text', t.value); } catch (e) {} if (typeof varHint === 'function') varHint(t.value, $('#tdVar')); };
       t.oninput = c; c(); $('#tdMuster').onclick = () => $('#tdM').classList.toggle('hidden');
     }
     if (part === 'sprechen') {

@@ -5,7 +5,7 @@ const root = path.join(__dirname, '..', 'js');
 const files = [...fs.readFileSync(path.join(root, '..', 'index.html'), 'utf8').matchAll(/src="js\/(data\/[^"]+)"/g)].map(m => m[1]);
 const ctx = {}; vm.createContext(ctx);
 let src = files.filter(f => fs.existsSync(path.join(root, f))).map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
-src += '\n;this.LEVELS=LEVELS;this.GRAMMAR=GRAMMAR;this.LESSONS=LESSONS;this.DICT=typeof DICT!=="undefined"?DICT:{};this.FUNC=typeof FUNC!=="undefined"?FUNC:new Set();this.stdStatus=typeof stdStatus!=="undefined"?stdStatus:null;this.STD=typeof STD!=="undefined"?STD:{};this.STD_CAT=typeof STD_CAT!=="undefined"?STD_CAT:{};this.WORDS=typeof WORDS!=="undefined"?WORDS:{};this.READER=typeof READER!=="undefined"?READER:[];';
+src += '\n;this.LEVELS=LEVELS;this.GRAMMAR=GRAMMAR;this.LESSONS=LESSONS;this.DICT=typeof DICT!=="undefined"?DICT:{};this.FUNC=typeof FUNC!=="undefined"?FUNC:new Set();this.stdStatus=typeof stdStatus!=="undefined"?stdStatus:null;this.STD=typeof STD!=="undefined"?STD:{};this.STD_CAT=typeof STD_CAT!=="undefined"?STD_CAT:{};this.WORDS=typeof WORDS!=="undefined"?WORDS:{};this.READER=typeof READER!=="undefined"?READER:[];this.VARIANTS=typeof VARIANTS!=="undefined"?VARIANTS:null;';
 vm.runInContext(src, ctx);
 const { LEVELS, GRAMMAR, LESSONS, DICT, FUNC, READER } = ctx;
 const FORMS = {}; Object.entries(DICT).forEach(([l, e]) => [l, ...(e[3] || '').split(/\s+/).filter(Boolean)].forEach(f => (FORMS[f.toLowerCase()] = FORMS[f.toLowerCase()] || []).push(l)));
@@ -64,6 +64,15 @@ READER.filter(r => ['A0', 'A1'].includes(r.level)).forEach(r => r.text.forEach(l
 READER.forEach(r => { if (!LEVELS.find(l => l.id === r.level)) errs.push(`текст ${r.id}: неизвестный уровень`); r.text.forEach(l => { if (!l.ru) errs.push(`текст ${r.id}: нет перевода`); }); (r.q || []).forEach(q => { if (!q.why) errs.push(`текст ${r.id}: вопрос без объяснения`); }); });
 // примеры в тематических словарях уроков
 Object.entries(ctx.WORDS || {}).forEach(([id, ws]) => { if (!LESSONS[id]) errs.push(`словарь для несуществующего урока ${id}`); ws.forEach(w => { const e = DICT[w]; if (e && e[4]) { scan(e[4], 'ws:' + id); if (!e[5]) errs.push(`${w}: пример без перевода`); } else errs.push(`${id}: слово ${w} без примера`); }); });
+// «Как сказать иначе»: у каждой группы — «почему так», варианты с переводом и примером, упражнение с верным ответом и объяснением ошибок
+if (ctx.VARIANTS) Object.values(ctx.VARIANTS.groups).forEach(g => { const w = 'var:' + g.id;
+  if (!g.why) errs.push(`${w}: нет «почему так»`); if (g.items.length < 6) errs.push(`${w}: мало вариантов`); if (!g.keys.length) errs.push(`${w}: нет ключевых слов`);
+  g.keys.forEach(k => { if (!DICT[k]) errs.push(`${w}: ключ ${k} не в словаре`); });
+  g.items.forEach(it => { if (!it.ru || !it.ex || !it.exru || !it.note) errs.push(`${w}: неполный вариант ${it.de}`); if (!['р', 'у', 'н', 'п', 'ф'].includes(it.st)) errs.push(`${w}: стиль ${it.st}`);
+    if (!LEVELS.find(l => l.id === it.lv)) errs.push(`${w}: уровень ${it.lv}`); scan(it.de.replace(/\+ ?(Dat|Akk|Gen)\.?/g, ''), w); scan(it.ex, w); });
+  if (!g.drill) errs.push(`${w}: нет упражнения`); else { const slots = g.drill.filter(p => typeof p !== 'string'); if (slots.length < 3) errs.push(`${w}: в упражнении меньше 3 пропусков`);
+    g.drill.forEach(p => { if (typeof p === 'string') return scan(p, w); if (!p.opts.some(o => o.ok)) errs.push(`${w}: пропуск без верного ответа`); if (new Set(p.opts.map(o => o.t)).size !== p.opts.length) errs.push(`${w}: повтор варианта`);
+      p.opts.forEach(o => { if (!o.ok && !o.why) errs.push(`${w}: неверный вариант без объяснения: ${o.t}`); if (o.ok) scan(o.t, w); }); }); } });
 // соответствие официальным требованиям
 const std = {}; const gaps = [];
 Object.keys(ctx.STD).forEach(lv => { const st = ctx.stdStatus(lv); const by = {};

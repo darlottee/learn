@@ -360,3 +360,22 @@ textarea.field { border: 1px solid var(--line); padding: 12px; font-size: 13px; 
 .frow .fwhy { grid-column: 1 / -1; color: var(--red); }
 .freew { margin: 16px 0; } .freew summary { cursor: pointer; padding: 8px 0; }
 .tplres { margin: 10px 0; }
+/* Как сказать иначе */
+.vlist { display: grid; gap: 10px; margin: 18px 0; }
+.vitem { display: grid; grid-template-columns: auto 1fr; gap: 12px; padding: 14px 16px; border: 1px solid var(--line, #e3e3e3); border-radius: 14px; background: #fff; }
+.vitem .vde b { font-size: 17px; }
+.vitem .vru { color: #666; }
+.vtags { display: flex; gap: 6px; margin: 6px 0; flex-wrap: wrap; }
+.vstyle { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eee; }
+.vs-r { background: #fde7e7; color: #a12020; } .vs-u { background: #fff2dc; color: #8a5a00; } .vs-n { background: #ececec; color: #444; } .vs-p { background: #e4f1ff; color: #1b4f8a; } .vs-f { background: #ece6ff; color: #4b2a9a; }
+.vex { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e3e3e3; }
+.play.sm { width: 26px; height: 26px; font-size: 11px; }
+.vdrill { line-height: 2.4; }
+.vslot { display: inline-flex; flex-direction: column; vertical-align: top; max-width: 100%; margin: 0 2px; }
+.vsel { width: auto; max-width: 100%; padding: 4px 8px; font-size: 15px; display: inline-block; }
+.vsel.ok { border-color: #1fb45a; background: #eefaf2; } .vsel.bad { border-color: #d93025; background: #fdeeee; }
+.vwhy { line-height: 1.35; max-width: 320px; font-size: 12px; color: #555; }
+.vwhy-top { margin-bottom: 8px; }
+.pvar { font-size: 13px; margin: 6px 0; line-height: 1.4; }
+.vhint { margin: 8px 0; padding: 10px 12px; border-radius: 10px; background: #fff7e6; border: 1px solid #f3d9a4; font-size: 13px; line-height: 1.5; }
+.ok-mark { color: #1fb45a; }

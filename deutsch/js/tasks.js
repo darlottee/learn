@@ -36,7 +36,7 @@ function openTask(id, n, box) {
     const tpl = t.tpl ? `<h4 class="label">${essay ? 'Шаг 1 — ' : ''}Шаблон ответа: заполните пропуски, сайт проверит сам</h4><p class="small muted">Под пропуском — подсказка. Регистр букв и ä/ae не важны.</p>
       <div class="doc tpl">${t.tpl.map((line, li) => `<p>${tplLine(line, li)}</p>`).join('')}</div>
       <div class="row"><button class="btn red" id="tplCheck">Проверить</button><button class="btn ghost" id="tplShow">Показать ответы</button></div><div class="tplres"></div>` : '';
-    const free = `<textarea class="field" id="tW" rows="${essay ? 10 : 6}" placeholder="Schreiben Sie hier…">${esc(saved)}</textarea><p class="small muted" id="tWc"></p>
+    const free = `<textarea class="field" id="tW" rows="${essay ? 10 : 6}" placeholder="Schreiben Sie hier…">${esc(saved)}</textarea><p class="small muted" id="tWc"></p>${['B2', 'C1', 'C2'].includes((levelOf(id) || {}).id) ? '<div id="tWv"></div>' : ''}
       <h4 class="label">Промт для проверки в ChatGPT</h4><p class="small muted">Сочинение автоматически не проверить: у каждого свой текст. Кнопка копирует промт вместе с вашим текстом — вставьте его в ChatGPT.</p>
       <textarea class="field prompt" readonly rows="5" id="tP"></textarea><div class="row"><button class="btn red" data-copy>Скопировать промт с моим текстом</button></div>`;
     box.innerHTML = `${head}${t.points ? `<h4 class="label">Что должно быть в тексте</h4><ul class="pts">${t.points.map(p => `<li><label><input type="checkbox"> ${esc(p)}</label></li>`).join('')}</ul>` : ''}
@@ -47,7 +47,7 @@ function openTask(id, n, box) {
       <div id="tM" class="hidden"><h4 class="label">Образец (Musterlösung)</h4><div class="doc">${textHtml(t.model)}</div>${t.why ? `<p class="small">${esc(t.why)}</p>` : ''}</div>`;
     if (!form) {
       const prompt = () => writePrompt(id, t, $('#tW', box).value);
-      const wc = () => { const v = $('#tW', box).value; localStorage.setItem('klar-task-' + taskKey(id, n), v); $('#tWc', box).textContent = `Слов: ${(v.match(/\S+/g) || []).length}${t.words ? ' из ~' + t.words : ''}`; $('#tP', box).value = prompt(); };
+      const wc = () => { const v = $('#tW', box).value; localStorage.setItem('klar-task-' + taskKey(id, n), v); $('#tWc', box).textContent = `Слов: ${(v.match(/\S+/g) || []).length}${t.words ? ' из ~' + t.words : ''}`; $('#tP', box).value = prompt(); if (typeof varHint === 'function') varHint(v, $('#tWv', box)); };
       $('#tW', box).oninput = wc; wc();
       $('[data-copy]', box).onclick = () => navigator.clipboard.writeText(prompt()).then(() => toast('Промт с вашим текстом скопирован — вставьте в ChatGPT'), () => { $('#tP', box).select(); toast('Скопируйте промт вручную'); });
     }
