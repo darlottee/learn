@@ -356,7 +356,8 @@ function wordTable(ws, id, opts = {}) {
 /* выбор голоса: список обновляется сам, когда iPad догружает скачанные голоса */
 function voiceBoxHtml() {
   const vs = Audio.voices; const cnt = {}; vs.forEach(v => cnt[v.name] = (cnt[v.name] || 0) + 1);
-  const lab = v => `${v.name}${cnt[v.name] > 1 ? (/enhanced|premium/i.test(v.voiceURI) ? ' ★' : '') : ''} · ${v.lang} · ${Audio.quality(v)}`;
+  const tail = v => { const m = (v.voiceURI || '').match(/(compact|enhanced|premium|siri|eloquence)/i); return m ? ' (' + m[1].toLowerCase() + ')' : ''; };
+  const lab = v => `${v.name}${cnt[v.name] > 1 ? tail(v) : ''} · ${v.lang} · ${Audio.quality(v)}`;
   return `${vs.length ? `<select class="field" id="pVoice">${vs.map((v, i) => `<option value="${i}" ${Audio.voice === v ? 'selected' : ''}>${esc(lab(v))}</option>`).join('')}</select>` : '<p class="small muted">Немецкий голос не найден.</p>'}
     <div class="row"><button class="btn ghost" id="pVoiceRe">Обновить список голосов</button></div>
     <p class="small muted">Скачали новый голос (например, Markus улучшенный)? Настройки → Универсальный доступ → Устное содержимое → Голоса → Немецкий. Затем полностью закройте Safari или приложение (смахнуть вверх) и откройте снова — голос появится здесь с пометкой «улучшенный» или «премиум». Если не появился, нажмите «Обновить список голосов».</p>

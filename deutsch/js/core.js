@@ -173,7 +173,8 @@ const Audio = {
   init() {
     if (!('speechSynthesis' in window)) return;
     const pick = () => {
-      this.voices = speechSynthesis.getVoices().filter(v => /^de([-_]|$)/i.test(v.lang)).sort((a, b) => this.score(b) - this.score(a));
+      const seen = new Set(); // iPad часто отдаёт один и тот же голос дважды — оставляем один
+      this.voices = speechSynthesis.getVoices().filter(v => /^de([-_]|$)/i.test(v.lang)).filter(v => { const k = this.key(v); if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => this.score(b) - this.score(a));
       const want = Store.data.profile && Store.data.profile.voice;
       this.voice = (want && (this.voices.find(v => this.key(v) === want) || this.voices.find(v => v.voiceURI === want || v.name === want))) || this.voices[0] || null;
       if (typeof this.onChange === 'function') this.onChange();
