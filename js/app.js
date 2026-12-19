@@ -194,7 +194,7 @@ function showWordPop(el) {
   pop.style.top = (window.scrollY + r.bottom + 8) + 'px';
   pop.style.left = Math.max(8, Math.min(window.innerWidth - pop.offsetWidth - 8, window.scrollX + r.left - 20)) + 'px';
   const add = $('#popAdd', pop);
-  if (add) add.onclick = () => { SRS.add(w, 'click'); Store.save(); add.textContent = '✓ В повторении'; add.className = 'btn sm ghost'; updateBadge(); };
+  if (add) add.onclick = () => { SRS.add(w, 'click'); if (typeof OWN !== 'undefined') OWN.markIfEarly(w); Store.save(); add.textContent = '✓ В повторении'; add.className = 'btn sm ghost'; updateBadge(); };
   Audio.say(w);
 }
 function closePop() { $$('.pop').forEach(p => p.remove()); }

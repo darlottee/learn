@@ -396,3 +396,14 @@ textarea.field { border: 1px solid var(--line); padding: 12px; font-size: 13px; 
 .use-ww .uw i { font-style: normal; color: var(--mut); font-size: 11px; }
 .use-ww .uw.hit b { background: #ffe58a; }
 .use-ru { font-size: 14px; color: var(--mut); }
+
+/* ---------- Свои слова ---------- */
+.own .field { width: 100%; }
+.own-list { margin-top: 10px; }
+.own-row { position: relative; }
+.own-row .wtab .wrow { padding-right: 90px; }
+.own-lv { position: absolute; top: 12px; right: 34px; font-size: 12px; color: var(--mut); }
+.own-x { all: unset; cursor: pointer; position: absolute; top: 8px; right: 6px; font-size: 20px; line-height: 1; color: var(--mut); padding: 2px 4px; }
+.own-x:hover { color: var(--red, #e2001a); }
+.wrow.own .wl b::after { content: 'взято'; margin-left: 8px; font-size: 11px; font-weight: 500; color: var(--red, #e2001a); border: 1px solid currentColor; border-radius: 3px; padding: 0 4px; vertical-align: 2px; }
+.own-list .wrow.own .wl b::after { display: none; }

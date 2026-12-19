@@ -246,33 +246,36 @@ Object.assign(PAGES, {
       ...all.filter(id => (Memory.strength(id) || 0) >= 85).map(id => ({ zh: LESSONS[id].title, ru: 'урок ' + lessonNo(id), v: Memory.strength(id) + '%' })),
     ].slice(0, 3);
     const date = new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
-    return `<div class="dash">
-      <header class="d-head"><span>${date}</span><h1>Сводка</h1></header>
-      <section class="d-card d-hero">
-        ${rings([[courseP, '#ff3b4f'], [memP, '#b6f24a'], [accP, '#3fd0ff']], 220)}
-        <div class="d-hero-stats">
-          <div><span style="color:#ff3b4f">Курс</span><b>${done}<small>/${all.length} уроков</small></b></div>
-          <div><span style="color:#b6f24a">Память</span><b>${started.length ? memP + '<small>% помнится</small>' : '—'}</b></div>
-          <div><span style="color:#3fd0ff">Точность</span><b>${answers ? accP + '<small>% верно</small>' : '—'}</b></div>
-        </div>
+    const ensoP = courseP; const R = 92, L = 2 * Math.PI * R;
+    const SKZ = { reading: '读', listening: '听', writing: '写', speaking: '说' };
+        return `<div class="zen">
+      <header class="z-head"><span class="z-date">${date}</span><h1>Сводка</h1><span class="z-seal zh" aria-hidden="true">概</span></header>
+      <section class="z-hero">
+        <svg class="z-enso" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="${R}" class="z-enso-bg"/>
+          <circle cx="110" cy="110" r="${R}" class="z-enso-fg" stroke-dasharray="${Math.max(0.001, L * Math.min(100, ensoP) / 100)} ${L}" transform="rotate(-90 110 110)"/>
+          <text x="110" y="118" text-anchor="middle" class="z-enso-n">${courseP}<tspan dx="2" class="z-enso-u">%</tspan></text></svg>
+        <dl class="z-stats">
+          <div><dt><span class="zh">课</span>Курс</dt><dd>${done}<small> / ${all.length} уроков</small></dd></div>
+          <div><dt><span class="zh">记</span>Память</dt><dd>${started.length ? memP + '<small> % помнится</small>' : '<small>появится после первого урока</small>'}</dd></div>
+          <div><dt><span class="zh">准</span>Точность</dt><dd>${answers ? accP + '<small> % верно</small>' : '<small>появится после первых ответов</small>'}</dd></div>
+        </dl>
       </section>
-      ${top ? `<section class="d-card d-focus ${top.k}"><span class="d-k">Сейчас важно</span><p>${esc(top.t)}</p>
-        <a class="d-btn" href="${top.href}">${top.b}</a>
-        ${recs.length > 1 ? `<details class="d-more"><summary>Ещё ${recs.length - 1} ${plural(recs.length - 1, 'совет', 'совета', 'советов')}</summary>${recs.slice(1).map(r => `<a class="d-rec" href="${r.href}"><i class="${r.k}"></i><span>${esc(r.t)}</span><b>›</b></a>`).join('')}</details>` : ''}</section>` : ''}
-      <section class="d-skills">${Object.keys(SKILLS).map(k => { const p = pct(tot[k].c, tot[k].t); return `<a class="d-card d-skill" href="#/practice/skill-${k}">
-        ${rings([[p || 0, SKILL_COL[k]]], 64, 9)}<b>${p == null ? '—' : p + '<small>%</small>'}</b><span>${SKILLS[k].ru}</span></a>`; }).join('')}</section>
-      <section class="d-card d-map"><div class="d-row"><span class="d-k">Курс</span><a href="#/check/auto">Проверить память ›</a></div>
-        <div class="d-grid">${LEVELS.filter(l => l.lessons.length).map(l => `<span class="d-lv">${l.id}</span>${l.lessons.map(id => { const s = Memory.status(id); return `<a class="d-sq m-${s.k}" href="#/lesson/${id}" title="${lessonNo(id)} ${esc(LESSONS[id].ru)} — ${s.label}"></a>`; }).join('')}`).join('')}</div>
-        <div class="d-legend"><span><i class="m-fresh"></i>помнится</span><span><i class="m-review"></i>повторить</span><span><i class="m-forgot"></i>забывается</span><span><i class="m-new"></i>впереди</span></div></section>
-      <section class="d-two">
-        <div class="d-card d-list"><span class="d-k">Ошибки</span>${bad.length ? bad.map(x => `<a href="${x.href}"><b class="zh">${esc(x.zh)}</b><span>${esc(x.ru)}</span><em>×${x.n}</em></a>`).join('') : '<p class="d-empty">Пока чисто</p>'}
-          ${d.mistakes.length ? `<a class="d-link" href="#/practice/mistakes">Работа над ошибками · ${d.mistakes.length} ›</a>` : ''}</div>
-        <div class="d-card d-list ok"><span class="d-k">Получается</span>${good.length ? good.map(x => `<div><b class="zh">${esc(x.zh)}</b><span>${esc(x.ru)}</span><em>${x.v}</em></div>`).join('') : '<p class="d-empty">Появится после первых тестов</p>'}</div>
+      ${top ? `<section class="z-now ${top.k}"><span class="z-k">Сейчас важно</span><p>${esc(top.t)}</p>
+        <a class="z-go" href="${top.href}">${top.b} <span aria-hidden="true">→</span></a>
+        ${recs.length > 1 ? `<details class="z-more"><summary>Ещё ${recs.length - 1} ${plural(recs.length - 1, 'совет', 'совета', 'советов')}</summary>${recs.slice(1).map(r => `<a class="z-rec" href="${r.href}"><i class="${r.k}"></i><span>${esc(r.t)}</span><b>›</b></a>`).join('')}</details>` : ''}</section>` : ''}
+      <section class="z-skills">${Object.keys(SKILLS).map(k => { const p = pct(tot[k].c, tot[k].t); return `<a class="z-skill" href="#/practice/skill-${k}">
+        <span class="zh">${SKZ[k]}</span><b>${p == null ? '—' : p + '<small>%</small>'}</b><em>${SKILLS[k].ru}</em><i style="--p:${p || 0}%"></i></a>`; }).join('')}</section>
+      <section class="z-block"><div class="z-row"><span class="z-k">Путь</span><a href="#/check/auto">Проверить память ›</a></div>
+        <div class="z-grid">${LEVELS.filter(l => l.lessons.length).map(l => `<span class="z-lv">${l.id}</span><div class="z-sqs">${l.lessons.map(id => { const s = Memory.status(id); return `<a class="z-sq m-${s.k}" href="#/lesson/${id}" title="${lessonNo(id)} ${esc(LESSONS[id].ru)} — ${s.label}"></a>`; }).join('')}</div>`).join('')}</div>
+        <div class="z-legend"><span><i class="m-fresh"></i>помнится</span><span><i class="m-review"></i>повторить</span><span><i class="m-forgot"></i>забывается</span><span><i class="m-new"></i>впереди</span></div></section>
+      <section class="z-two">
+        <div class="z-list"><span class="z-k">Ошибки</span>${bad.length ? bad.map(x => `<a href="${x.href}"><b class="zh">${esc(x.zh)}</b><span>${esc(x.ru)}</span><em>×${x.n}</em></a>`).join('') : '<p class="z-empty">Пока чисто</p>'}
+          ${d.mistakes.length ? `<a class="z-link" href="#/practice/mistakes">Работа над ошибками · ${d.mistakes.length} ›</a>` : ''}</div>
+        <div class="z-list ok"><span class="z-k">Получается</span>${good.length ? good.map(x => `<div><b class="zh">${esc(x.zh)}</b><span>${esc(x.ru)}</span><em>${x.v}</em></div>`).join('') : '<p class="z-empty">Появится после первых тестов</p>'}</div>
       </section>
-      <section class="d-card d-week"><div class="d-row"><span class="d-k">Неделя</span><span class="d-sub">серия ${Store.streak()} ${plural(Store.streak(), 'день', 'дня', 'дней')}</span></div>
-        <b class="d-big">${wSum}<small> ответов</small></b>
-        <div class="d-bars">${week.map(x => `<div><i style="height:${Math.max(4, x.v / wMax * 100)}%" class="${x.v ? 'on' : ''}"></i><span>${x.l}</span></div>`).join('')}</div></section>
-      <details class="d-detail"><summary>Подробно по урокам</summary><table class="tbl"><tr><th>Урок</th>${Object.keys(SKILLS).map(k => `<th>${SKILLS[k].ru}</th>`).join('')}<th>Тест</th><th>Память</th></tr>
+      <section class="z-block z-week"><div class="z-row"><span class="z-k">Неделя</span><span class="z-sub">серия ${Store.streak()} ${plural(Store.streak(), 'день', 'дня', 'дней')} · ${wSum} ${plural(wSum, 'ответ', 'ответа', 'ответов')}</span></div>
+        <div class="z-bars">${week.map((x, k) => `<div><i style="height:${Math.max(2, x.v / wMax * 100)}%" class="${x.v ? 'on' : ''}${k === 6 ? ' today' : ''}"></i><span>${x.l}</span></div>`).join('')}</div></section>
+      <details class="z-detail"><summary>Подробно по урокам</summary><table class="tbl"><tr><th>Урок</th>${Object.keys(SKILLS).map(k => `<th>${SKILLS[k].ru}</th>`).join('')}<th>Тест</th><th>Память</th></tr>
         ${all.map(l => { const st = Store.lessonState(l); const s = Memory.status(l); return `<tr><td><a href="#/lesson/${l}">${lessonNo(l)} <span class="zh">${LESSONS[l].title}</span></a></td>${Object.keys(SKILLS).map(k => `<td>${pctLabel(st.sections[k])}</td>`).join('')}<td>${pctLabel(st.test)}${st.done ? ' ✓' : ''}</td><td>${STATUS_DOT(s.k)} ${s.label}</td></tr>`; }).join('')}</table></details>
     </div>`;
   },

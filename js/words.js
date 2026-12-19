@@ -62,6 +62,68 @@ Object.assign(Gen, {
   };
 })();
 
+
+/* ---------- Свои слова: слово из другого уровня раньше времени или своё (например, от преподавателя) ----------
+   own[w] = {ts, lv?}            — слово HSK, взятое заранее: учится сейчас, на своём уровне помечено «взято»
+   own[w] = {ts, py, ru}         — своё слово, которого нет в словаре HSK: добавляется в словарь этого устройства */
+const OWN = {
+  get d() { return Store.data.own || (Store.data.own = {}); },
+  isCustom(w) { const o = this.d[w]; return !!(o && o.ru); },
+  charPy(w) { return [...w].map(c => DICT[c] ? DICT[c][0].split(/[,;/ ]/)[0] : '').join(' ').trim(); },
+  inject() { const own = Store.data && Store.data.own; if (!own) return; Object.entries(own).forEach(([w, o]) => { if (o.ru && (!DICT[w] || DICT[w]._own)) { const e = [o.py || this.charPy(w), o.ru]; e._own = 1; DICT[w] = e; } }); },
+  take(w, ru, pyv) { // → 'hsk' | 'custom' | 'had' | 'noru'
+    if (DICT[w] && !DICT[w]._own) { const had = !!Store.data.srs[w]; if (!this.d[w]) this.d[w] = { ts: Date.now(), lv: HSKW.levelOf(w) }; SRS.add(w, 'own'); return had ? 'had' : 'hsk'; }
+    const old = this.d[w]; ru = (ru || (old && old.ru) || '').trim(); if (!ru) return 'noru';
+    this.d[w] = { ts: (old && old.ts) || Date.now(), py: (pyv || (old && old.py) || '').trim(), ru };
+    if (DICT[w] && DICT[w]._own) delete DICT[w];
+    this.inject(); SRS.add(w, 'own'); return 'custom';
+  },
+  markIfEarly(w) { const lv = HSKW.levelOf(w); if (lv && lv > userLevel() && !this.d[w]) this.d[w] = { ts: Date.now(), lv }; },
+  remove(w) { const custom = this.isCustom(w); delete this.d[w]; if (custom) { delete DICT[w]; delete Store.data.srs[w]; } else if (Store.data.srs[w] && Store.data.srs[w].src === 'own' && !Store.data.srs[w].reps) delete Store.data.srs[w]; Store.save(); },
+  list() { return Object.entries(this.d).sort((a, b) => b[1].ts - a[1].ts).map(([w]) => w).filter(w => DICT[w]); },
+  parse(text) { // строка: «学习» | «电脑 — компьютер» | «打卡 dǎkǎ — отмечаться» | «学习, 电脑, 打卡»
+    const lines = text.split(/\n/).flatMap(l => /[—–:=\t]| - /.test(l) ? [l] : l.split(/[,，、;；\s]+/));
+    return lines.map(l => l.trim()).filter(Boolean).map(l => {
+      const m = l.match(/^([\u3400-\u9fff\uf900-\ufaff]+)\s*[（(]?([a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü' ]*?)[）)]?\s*(?:(?:[—–:=\t]| - |-)\s*(.*))?$/);
+      return m ? { w: m[1], py: (m[2] || '').trim(), ru: (m[3] || '').trim() } : { bad: l };
+    });
+  },
+};
+(function () { // свои слова попадают в словарь сразу после загрузки и после синхронизации
+  const load = Store.load.bind(Store); Store.load = function () { const d = load(); OWN.inject(); return d; };
+  const save = Store.save.bind(Store); Store.save = function () { OWN.inject(); return save(); };
+  const merge = mergeProgress; mergeProgress = function (a, b) { const out = merge(a, b); if (out && a && b) out.own = Object.assign({}, b.own || {}, a.own || {}); return out; };
+})();
+
+function ownBlockHtml() {
+  const ws = OWN.list(); const fresh = ws.filter(w => Store.data.srs[w] && !Store.data.srs[w].reps).length;
+  return `<section class="own" id="ownBlock"><h4 class="label">Свои слова</h4>
+    <p class="muted">Нужно слово раньше его уровня или преподаватель дал своё? Впишите — оно сразу пойдёт в изучение и повторение. Слово из HSK будет отмечено «взято» на своём уровне; слово не из HSK — добавится в ваш словарь (с переводом).</p>
+    <textarea class="field" id="ownIn" rows="4" placeholder="По одному слову в строке или через запятую:&#10;学习&#10;电脑 — компьютер&#10;打卡 dǎkǎ — отмечаться"></textarea>
+    <div class="row"><button class="btn pill" id="ownAdd">Добавить в изучение</button><span class="muted small" id="ownMsg"></span></div>
+    ${ws.length ? `<div class="row"><b>Мои слова · ${ws.length}</b>${fresh ? `<button class="btn pill" id="ownLearn">Учить новые · ${fresh} ${arrow}</button>` : ''}<button class="btn pill ghost" id="ownRev">Повторить мои слова</button></div>
+    <div class="words own-list">${ws.map(w => `<div class="wcard-wrap">${wcard(w).replace('</button>', `<i class="lv">${OWN.isCustom(w) ? 'своё' : 'HSK ' + HSKW.levelOf(w)}</i></button>`)}<button class="own-x" data-ownx="${esc(w)}" aria-label="Убрать" title="Убрать из моих слов">×</button></div>`).join('')}</div>
+    <div id="ownBox"></div>` : ''}</section>`;
+}
+function ownBlockAfter() {
+  const blk = $('#ownBlock'); if (!blk) return;
+  const redraw = () => { const y = window.scrollY; route(); window.scrollTo(0, y); }; // перерисовать всю страницу: счётчики уровней тоже меняются
+  $('#ownAdd').onclick = () => {
+    const items = OWN.parse($('#ownIn').value); if (!items.length) return toast('Впишите слово');
+    const r = { hsk: [], custom: [], had: [], noru: [], bad: [] };
+    items.forEach(x => { if (x.bad) r.bad.push(x.bad); else r[OWN.take(x.w, x.ru, x.py)].push(x.w); });
+    Store.save(); updateBadge();
+    const msg = [r.hsk.length && `из HSK: ${r.hsk.map(w => w + ' (HSK ' + HSKW.levelOf(w) + ')').join(', ')}`, r.custom.length && `свои: ${r.custom.join(', ')}`, r.had.length && `уже были в повторении: ${r.had.join(', ')}`,
+      r.noru.length && `нет в словаре HSK — добавьте перевод: ${r.noru.join(', ')}`, r.bad.length && `не распознано: ${r.bad.join(', ')}`].filter(Boolean).join(' · ');
+    const keep = [...r.noru.map(w => w + ' — '), ...r.bad].join('\n');
+    redraw(); $('#ownIn').value = keep; $('#ownMsg').textContent = msg; if (keep) $('#ownIn').focus();
+  };
+  $$('[data-ownx]', blk).forEach(b => b.onclick = () => { OWN.remove(b.dataset.ownx); updateBadge(); redraw(); });
+  const box = () => $('#ownBox');
+  const l = $('#ownLearn'); if (l) l.onclick = () => learnSession(box(), userLevel(), OWN.list().filter(w => Store.data.srs[w] && !Store.data.srs[w].reps), { tag: 'Мои слова', more: false });
+  const rv = $('#ownRev'); if (rv) rv.onclick = () => { srsSession(box(), OWN.list().filter(w => Store.data.srs[w])); box().scrollIntoView({ behavior: 'smooth' }); };
+}
+
 /* ---------- страницы ---------- */
 Object.assign(PAGES, {
   words(lv) {
@@ -70,10 +132,11 @@ Object.assign(PAGES, {
     const deck = all.reduce((a, x) => a + x.s.deck, 0); const learned = all.reduce((a, x) => a + x.s.learned, 0);
     return `<section class="page-head"><span class="eyebrow">Словарь HSK 3.0 · ${HSKW.cumulative(9)} слов</span><h1>Слова</h1>
       <p class="lead">Полный официальный список слов HSK. Внутри уровня слова идут от самых частотных к редким. Учите порциями по 5–20 слов: карточки → проверка → интервальное повторение. У вас в повторении ${deck} слов, выучено ${learned}.</p></section>
+      ${ownBlockHtml()}
+      <section class="own-search"><h4 class="label">Найти слово в словаре HSK — и взять сразу</h4><input class="field" id="wSearch" placeholder="汉字, pinyin (без тонов) или слово по-русски"><div id="wFound" class="words"></div></section>
       <section class="acc">${all.map(({ l, s }) => `<div class="acc-item"><a class="acc-head" href="#/words/${l.id}"><span class="num grad">${pad2(l.id)}</span><span class="label-sm">${l.code}</span>
         <h3>${s.total} слов <small>в повторении ${s.deck} · выучено ${s.learned} · всего к ${l.code}: ${HSKW.cumulative(l.id)}</small></h3>${arrow}</a>
-        <div class="wbar"><i style="width:${s.deck / s.total * 100}%"></i><b style="width:${s.learned / s.total * 100}%"></b></div></div>`).join('')}</section>
-      <section><h4 class="label">Поиск по словарю</h4><input class="field" id="wSearch" placeholder="汉字, pinyin (без тонов) или слово по-русски"><div id="wFound" class="words"></div></section>`;
+        <div class="wbar"><i style="width:${s.deck / s.total * 100}%"></i><b style="width:${s.learned / s.total * 100}%"></b></div></div>`).join('')}</section>`;
   },
 });
 
@@ -82,6 +145,7 @@ function wordsLevelPage(lv) {
   const s = HSKW.stats(lv);
   return `<section class="page-head"><span class="eyebrow">Словарь · ${L.code} · ${L.name}</span><h1>${s.total} слов ${L.code}</h1>
     <p class="lead">В повторении ${s.deck}, выучено ${s.learned}, новых ${s.fresh}. ${s.fresh ? `При 10 новых словах в день уровень займёт ~${Math.ceil(s.fresh / 10)} дн.` : 'Все слова уровня в работе!'}</p>
+    ${(() => { const n = HSK[lv].filter(w => Store.data.own && Store.data.own[w]).length; return `<p class="muted small">${n ? `Взято заранее: ${n} ${plural(n, 'слово', 'слова', 'слов')} (отмечены значком 取). ` : ''}Слово с другого уровня или своё — <a href="#/words">«Свои слова»</a>.</p>`; })()}
     <div class="wbar big"><i style="width:${s.deck / s.total * 100}%"></i><b style="width:${s.learned / s.total * 100}%"></b></div></section>
     <section class="row">
       <label class="inline">Новых слов за раз: <select class="field" id="wN">${[5, 10, 15, 20].map(n => `<option ${n === (Store.data.profile.wordsN || 10) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
@@ -92,23 +156,25 @@ function wordsLevelPage(lv) {
     <section id="wordsBox"></section>
     <section><div class="row tabs">${[['all', 'Все'], ['new', 'Новые'], ['learning', 'Изучаются'], ['learned', 'Выучены']].map(([k, t], i) => `<button class="btn sm ghost ${i ? '' : 'on'}" data-wf="${k}">${t}</button>`).join('')}</div>
     <div class="words" id="wList"></div></section>
-    <nav class="pager">${lv > 1 ? `<a href="#/words/${lv - 1}">← HSK ${lv - 1}</a>` : '<span></span>'}<a href="#/words">Все уровни</a>${lv < 6 ? `<a href="#/words/${lv + 1}">HSK ${lv + 1} →</a>` : '<span></span>'}</nav>`;
+    <nav class="pager">${lv > 1 ? `<a href="#/words/${lv - 1}">← HSK ${lv - 1}</a>` : '<span></span>'}<a href="#/words">Все уровни</a>${lv < 9 ? `<a href="#/words/${lv + 1}">HSK ${lv + 1} →</a>` : '<span></span>'}</nav>`;
 }
 
-const wcard = w => { const st = HSKW.status(w); return `<button class="wcard w ${st}" data-w="${w}"><span class="zh">${w}</span><span class="py">${esc(py(w))}</span><span class="ru">${esc(tr(w))}</span></button>`; };
+const wcard = w => { const st = HSKW.status(w); const own = Store.data.own && Store.data.own[w]; return `<button class="wcard w ${st}${own ? ' own' : ''}" data-w="${w}"${own ? ' title="Взято заранее — в «Своих словах»"' : ''}><span class="zh">${w}</span><span class="py">${esc(py(w))}</span><span class="ru">${esc(tr(w))}</span></button>`; };
 
 function stripRu(s) { return s.toLowerCase().replace(/ё/g, 'е'); }
 
 Object.assign(AFTER, {
   words(lv) {
     if (!lv) {
+      ownBlockAfter();
       const inp = $('#wSearch'); const out = $('#wFound');
       const all = [...new Set(Object.keys(HSK).flatMap(l => HSK[l]))];
       inp.oninput = () => {
         const q = inp.value.trim(); if (!q) { out.innerHTML = ''; return; }
         const qp = stripTones(q); const qr = stripRu(q);
         const res = all.filter(w => w.includes(q) || (qp && stripTones(py(w)) === qp) || (qp.length > 2 && stripTones(py(w)).startsWith(qp)) || (/[а-я]/i.test(q) && stripRu(tr(w)).includes(qr))).slice(0, 60);
-        out.innerHTML = res.length ? res.map(w => wcard(w).replace('</button>', `<i class="lv">HSK ${HSKW.levelOf(w)}</i></button>`)).join('') : '<p class="muted">Ничего не найдено.</p>';
+        out.innerHTML = res.length ? res.map(w => `<div class="wcard-wrap">${wcard(w).replace('</button>', `<i class="lv">HSK ${HSKW.levelOf(w)}</i></button>`)}${Store.data.srs[w] ? '' : `<button class="own-take" data-take="${w}" title="Учить сейчас">+ учить</button>`}</div>`).join('') : `<p class="muted">В словаре HSK не найдено.${/[\u3400-\u9fff]/.test(q) ? ' Можно добавить как своё слово — выше, в «Свои слова», с переводом.' : ''}</p>`;
+        $$('[data-take]', out).forEach(b => b.onclick = () => { OWN.take(b.dataset.take); Store.save(); updateBadge(); toast(`${b.dataset.take} — в изучении`); b.remove(); const y = window.scrollY; route(); window.scrollTo(0, y); });
       };
       return;
     }
