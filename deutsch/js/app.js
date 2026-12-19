@@ -208,10 +208,10 @@ const PAGES = {
         ${m.k !== 'new' ? `<p class="small muted"><i class="mdot m-${m.k}"></i>Память: ${m.label}${Memory.days(id) != null ? ' · занимались ' + ago(Memory.days(id)) : ''} · <a href="#/check/lessons-${id}">проверить себя</a></p>` : ''}</section>
       <section class="notes">
         <h4 class="label">00 · Конспект урока</h4><p class="lead">${esc(L.scene)}</p>
-        <p>В этом уроке: ${L.grammar.map(g => { const G = GRAMMAR.find(x => x.id === g); return `<a href="#gn-${g}" data-jump="gn-${g}">${esc(gtitle(g))}</a>${G && G.in && G.in !== id ? ' (повторение)' : ''}`; }).join(' · ')} и ${nw.length} новых слов. Прочитайте конспект сверху вниз — здесь объяснено всё, что встретится в тексте и заданиях.</p>
-        <h2 class="n-h"><span>1</span>Новые слова</h2>
+        <p>В этом уроке: ${L.grammar.map(g => { const G = GRAMMAR.find(x => x.id === g); return `<a href="#gn-${g}" data-jump="gn-${g}">${esc(gtitle(g))}</a>${G && G.in && G.in !== id ? ' (повторение)' : ''}`; }).join(' · ')} и ${nw.length} новых слов. Прочитайте конспект сверху вниз: сначала грамматика, затем новые слова — прямо перед текстом, где они встретятся. Здесь объяснено всё, что будет в тексте и заданиях.</p>
+        <h2 class="n-h"><span>1</span>Грамматика</h2>${L.grammar.map((g, i) => gnoteHtml(g, '1.' + (i + 1), id)).join('')}
+        <h2 class="n-h"><span>2</span>Новые слова</h2>
         <div class="row">${trBtn()}</div><div class="vocab">${nw.map(w => `<div class="v-row"><button class="play" data-say="${esc(lemmaLabel(w))}">▶</button><div><b class="w" data-w="${esc(w)}">${esc(lemmaLabel(w))}</b> ${ruTrHtml(w)}<i>${esc(ru(w))}${DICT[w][2] ? ' · ' + esc(DICT[w][2]) : ''}</i></div></div>`).join('')}</div>
-        <h2 class="n-h"><span>2</span>Грамматика</h2>${L.grammar.map((g, i) => gnoteHtml(g, '2.' + (i + 1), id)).join('')}
         <h2 class="n-h"><span>3</span>Текст урока</h2><p class="muted">Нажмите на любое слово — перевод, форма и звук. ▶ — прослушать фразу, «перевод» — увидеть перевод фразы.</p>
         ${textHtml(L.text)}
         ${typeof rmHtml === 'function' ? rmHtml(L) : ''}
