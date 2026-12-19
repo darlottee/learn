@@ -187,15 +187,20 @@ const Audio = {
   },
   key(v) { return [v.voiceURI, v.name, v.lang, v.localService ? 1 : 0].join('|'); }, // у обычного и улучшенного голоса iOS бывает одинаковое имя
   quality(v) { const s = this.score(v); return s >= 60 ? 'премиум' : s >= 40 ? 'улучшенный' : s >= 10 ? 'обычный' : 'не рекомендуется'; },
+  utter(t, rate) { const u = new SpeechSynthesisUtterance(t); u.lang = this.voice ? this.voice.lang : 'de-DE'; if (this.voice && !this.system) u.voice = this.voice; u.rate = rate || Store.data.profile.rate || 0.9; return u; },
+  play(lines, rate) {
+    /* iPad «жуёт» начало фразы, если speak() идёт сразу после cancel(), и обрывает фразу, если объект фразы собран сборщиком мусора:
+       ждём, пока движок остановится, и держим ссылки на фразы до конца озвучки */
+    const busy = speechSynthesis.speaking || speechSynthesis.pending; speechSynthesis.cancel();
+    clearTimeout(this._t); const us = lines.map(t => this.utter(t, rate)); this._q = us;
+    this._t = setTimeout(() => { if (speechSynthesis.paused) speechSynthesis.resume(); us.forEach(u => speechSynthesis.speak(u)); }, busy ? 280 : 60);
+  },
   say(text, rate) {
     if (!('speechSynthesis' in window)) { toast('Браузер не поддерживает озвучку'); return; }
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text); u.lang = this.voice ? this.voice.lang : 'de-DE'; if (this.voice && !this.system) u.voice = this.voice;
-    u.rate = rate || Store.data.profile.rate || 0.9; speechSynthesis.speak(u);
+    this.play([text], rate);
   },
   sayMany(lines, rate) { // диалог: фразы подряд
-    if (!('speechSynthesis' in window)) return; speechSynthesis.cancel();
-    lines.forEach(t => { const u = new SpeechSynthesisUtterance(t); u.lang = this.voice ? this.voice.lang : 'de-DE'; if (this.voice && !this.system) u.voice = this.voice; u.rate = rate || Store.data.profile.rate || 0.9; speechSynthesis.speak(u); });
+    if (!('speechSynthesis' in window)) return; this.play(lines, rate);
   },
   canListen() { return !(typeof Cloud !== 'undefined' && Cloud.on) && !!(window.SpeechRecognition || window.webkitSpeechRecognition); },
   listen() {
