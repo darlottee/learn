@@ -151,7 +151,7 @@ function wordsLevelPage(lv) {
       <label class="inline">Новых слов за раз: <select class="field" id="wN">${[5, 10, 15, 20].map(n => `<option ${n === (Store.data.profile.wordsN || 10) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <button class="btn pill" id="wLearn" ${s.fresh ? '' : 'disabled'}>Учить новые слова ${arrow}</button>
       <button class="btn pill ghost" id="wReview" ${s.deck ? '' : 'disabled'}>Повторить слова уровня${s.due ? ` (${s.due})` : ''}</button>
-      <button class="btn pill ghost" id="wTest">Тест по словам · 20</button>
+      <button class="btn pill ghost" id="wTest">Тест по словам · 20</button>${trBtn()}
     </section>
     <section id="wordsBox"></section>
     <section><div class="row tabs">${[['all', 'Все'], ['new', 'Новые'], ['learning', 'Изучаются'], ['learned', 'Выучены']].map(([k, t], i) => `<button class="btn sm ghost ${i ? '' : 'on'}" data-wf="${k}">${t}</button>`).join('')}</div>
@@ -159,7 +159,7 @@ function wordsLevelPage(lv) {
     <nav class="pager">${lv > 1 ? `<a href="#/words/${lv - 1}">← HSK ${lv - 1}</a>` : '<span></span>'}<a href="#/words">Все уровни</a>${lv < 9 ? `<a href="#/words/${lv + 1}">HSK ${lv + 1} →</a>` : '<span></span>'}</nav>`;
 }
 
-const wcard = w => { const st = HSKW.status(w); const own = Store.data.own && Store.data.own[w]; return `<button class="wcard w ${st}${own ? ' own' : ''}" data-w="${w}"${own ? ' title="Взято заранее — в «Своих словах»"' : ''}><span class="zh">${w}</span><span class="py">${esc(py(w))}</span><span class="ru">${esc(tr(w))}</span></button>`; };
+const wcard = w => { const st = HSKW.status(w); const own = Store.data.own && Store.data.own[w]; return `<button class="wcard w ${st}${own ? ' own' : ''}" data-w="${w}"${own ? ' title="Взято заранее — в «Своих словах»"' : ''}><span class="zh">${w}</span><span class="py">${esc(py(w))}${ruZhHtml(w)}</span><span class="ru">${esc(tr(w))}</span></button>`; };
 
 function stripRu(s) { return s.toLowerCase().replace(/ё/g, 'е'); }
 
@@ -206,7 +206,7 @@ function learnSession(box, lv, words, opts = {}) {
     const w = words[k];
     box.innerHTML = `<div class="quiz card"><div class="quiz-top"><span class="tag">${esc(opts.tag || 'Новые слова · HSK ' + lv)}</span><span class="muted">${pad2(k + 1)} / ${pad2(words.length)}</span></div>
       <div class="bar"><i style="width:${k / words.length * 100}%"></i></div>
-      <div class="q-body"><div class="q-zh huge">${w}</div><div class="pinyin">${esc(py(w))}</div><div class="q-ru">${esc(tr(w))}</div>
+      <div class="q-body"><div class="q-zh huge">${w}</div><div class="pinyin">${esc(py(w))} ${ruZhHtml(w)}</div><div class="q-ru">${esc(tr(w))}</div>
         <div class="row"><button class="btn sm ghost" data-say="${w}">▶ Ещё раз</button>${useHtml(w)}</div></div>
       <div class="q-actions"><button class="btn ghost" id="lBack" ${k ? '' : 'disabled'}>←</button><button class="btn ghost" id="lKnow">Уже знаю</button><button class="btn primary" id="lNext">${k + 1 < words.length ? 'Дальше →' : 'Проверить себя →'}</button></div></div>`;
     setTimeout(() => Audio.say(w), 150);

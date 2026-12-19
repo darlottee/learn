@@ -10,7 +10,7 @@ function hzFormula(c) {
   const parts = H.f.map(([g, m, r]) => `<span class="hp ${r === 's' ? 'snd' : 'mean'}"><b class="zh">${esc(g)}</b><i>${esc(m)}</i></span>`).join('<span class="op">+</span>');
   const T = HZ_TYPES[H.t];
   return `<article class="hzf">
-    <div class="hz-res"><button class="play sm" data-say="${esc(c)}" aria-label="Прослушать">▶</button><b class="zh">${esc(c)}</b><span class="py">${esc(H.py)}</span><span class="ru">${esc(H.m)}</span></div>
+    <div class="hz-res"><button class="play sm" data-say="${esc(c)}" aria-label="Прослушать">▶</button><b class="zh">${esc(c)}</b><span class="py">${esc(H.py)}${ruPyHtml(H.py)}</span><span class="ru">${esc(H.m)}</span></div>
     <div class="hz-eq">${parts}<span class="op">=</span><span class="hp res"><b class="zh">${esc(c)}</b><i>${esc(H.m)}</i></span></div>
     <div class="hz-why"><span class="hz-t t-${H.t}" title="${esc(T[1])}">${esc(T[0])}</span> ${esc(H.why)}</div>
   </article>`;
@@ -38,7 +38,7 @@ function zInline(s) { // «[[汉字|pīnyīn]]» внутри русского �
 }
 function noteOf(id) { return typeof GNOTES !== 'undefined' ? GNOTES[id] : null; }
 function exHtml(e) {
-  return `<div class="ex"><button class="play sm" data-say="${esc(e[0])}" aria-label="Прослушать">▶</button><div><div class="zh big2">${tokHtml(e[3] ? e[3].split(' ') : segment(e[0]))}</div><div class="py">${esc(e[1])}</div><div class="muted">${esc(e[2])}</div></div></div>`;
+  return `<div class="ex"><button class="play sm" data-say="${esc(e[0])}" aria-label="Прослушать">▶</button><div><div class="zh big2">${tokHtml(e[3] ? e[3].split(' ') : segment(e[0]))}</div><div class="py">${esc(e[1])} ${ruPyHtml(e[1])}</div><div class="muted">${esc(e[2])}</div></div></div>`;
 }
 function gnoteHtml(id, num) {
   const G = GRAMMAR.find(x => x.id === id); if (!G) return '';
@@ -69,7 +69,7 @@ function zhAuto(s) { // китайские куски внутри русско�
 }
 function zhRich(tok, ru) { // готовая фраза в разборе: слова кликабельны, пиньинь по словам и перевод целиком
   const t = Array.isArray(tok) ? tok.join(' ') : tok;
-  return `<div class="line zrich"><button class="play sm" data-say="${esc(t.replace(/\s+/g, ''))}" aria-label="Прослушать">▶</button><div><span class="zh">${tokHtml(t)}</span><div class="bd-py">${esc(pinyinLine(t))}</div>${ru ? `<div class="bd-ru">${esc(ru)}</div>` : ''}</div></div>`;
+  return `<div class="line zrich"><button class="play sm" data-say="${esc(t.replace(/\s+/g, ''))}" aria-label="Прослушать">▶</button><div><span class="zh">${tokHtml(t)}</span><div class="bd-py">${esc(pinyinLine(t))} ${ruPyHtml(pinyinLine(t))}</div>${ru ? `<div class="bd-ru">${esc(ru)}</div>` : ''}</div></div>`;
 }
 function grammarIn(line, ids) { // какие темы урока встречаются в строке
   const toks = new Set(line.split(' '));
@@ -183,7 +183,7 @@ function showWordPop(el) {
   const pop = document.createElement('div'); pop.className = 'pop';
   const inSrs = !!Store.data.srs[w];
   pop.innerHTML = d ? `
-    <div class="pop-zh">${w}</div><div class="pop-py">${d[0]}</div><div class="pop-ru">${esc(d[1])}</div>
+    <div class="pop-zh">${w}</div><div class="pop-py">${d[0]} ${ruPyHtml(d[0])}</div><div class="pop-ru">${esc(d[1])}</div>
     <div class="row"><button class="btn sm ghost" data-say="${w}">▶ Звук</button>
     <button class="btn sm ${inSrs ? 'ghost' : 'primary'}" id="popAdd">${inSrs ? '✓ В повторении' : '+ В повторение'}</button>${useHtml(w)}</div>
 `
@@ -199,8 +199,12 @@ function showWordPop(el) {
 }
 function closePop() { $$('.pop').forEach(p => p.remove()); }
 
+/* ---------- транскрипция русскими буквами (Палладий) ---------- */
+const trBtn = () => `<button class="btn ghost sm tr-btn${Store.data.profile.showTr ? ' on' : ''}" data-trt title="Чтение русскими буквами по системе Палладия">аб · по-русски</button>`;
+function applyTr() { document.body.classList.toggle('show-tr', !!Store.data.profile.showTr); $$('.tr-btn').forEach(b => b.classList.toggle('on', !!Store.data.profile.showTr)); }
 /* ---------- общие обработчики ---------- */
 document.addEventListener('click', e => {
+  const trt = e.target.closest('[data-trt]'); if (trt) { e.stopPropagation(); Store.data.profile.showTr = !Store.data.profile.showTr; Store.save(); applyTr(); return; }
   const cert = e.target.closest('a[href^="certificate.html"]');
   if (cert && Cloud.on) { e.preventDefault(); location.href = cert.getAttribute('href'); return; }
   const say = e.target.closest('[data-say]'); if (say) { Audio.say(say.dataset.say); return; }
@@ -418,7 +422,7 @@ const PAGES = {
         Прочитайте конспект сверху вниз — здесь объяснено всё, что встретится в тексте. Потом закрепите слова на карточках и переходите к упражнениям.</p>
       </div>
       <h2 class="n-h"><span>1</span>Новые слова</h2>
-      <div class="vocab">${nw.map(w => `<div class="v-row"><button class="play sm" data-say="${w}" aria-label="Прослушать">▶</button><span class="w zh" data-w="${w}">${w}</span><span class="py">${esc(py(w))}</span><span class="ru">${esc(tr(w))}</span>${useHtml(w, true)}</div>`).join('')}</div>
+      <div class="row">${trBtn()}</div><div class="vocab">${nw.map(w => `<div class="v-row"><button class="play sm" data-say="${w}" aria-label="Прослушать">▶</button><span class="w zh" data-w="${w}">${w}</span><span class="py">${esc(py(w))}${ruZhHtml(w)}</span><span class="ru">${esc(tr(w))}</span>${useHtml(w, true)}</div>`).join('')}</div>
       <p class="small muted">Все слова урока уже добавлены в интервальное повторение. Нажмите на слово — откроется карточка со звуком.</p>
       <h2 class="n-h"><span>2</span>Иероглифы как формулы</h2>
       ${formulasHtml(id, L)}
@@ -429,7 +433,7 @@ const PAGES = {
       <div class="breakdown">${L.text.map((l, k) => { const gs = grammarIn(l.t, L.grammar); return `<div class="bd-line">
         <span class="bd-n">${pad2(k + 1)}</span>
         <div><div class="bd-zh"><button class="play sm" data-say="${esc(sentenceOf(l))}" aria-label="Прослушать">▶</button>${l.s ? `<span class="spk">${tokHtml(l.s)}：</span>` : ''}<span class="zh">${tokHtml(l.t)}</span></div>
-        <div class="bd-py">${esc(pinyinLine(l.t))}</div><div class="bd-ru">${esc(l.ru)}</div>
+        <div class="bd-py">${esc(pinyinLine(l.t))} ${ruPyHtml(pinyinLine(l.t))}</div><div class="bd-ru">${esc(l.ru)}</div>
         ${gs.length ? `<div class="bd-g">${gs.map(g => `<button class="gchip" data-jump="gn-${g}">${esc(gt(g).title)}</button>`).join('')}</div>` : ''}</div></div>`; }).join('')}</div>
       <h2 class="n-h"><span>5</span>Шпаргалка</h2>
       <div class="cheat">${L.grammar.map(g => `<div><b class="zh">${esc(gt(g).title)}</b><span class="zh">${esc(gt(g).struct)}</span></div>`).join('')}</div>
@@ -559,7 +563,7 @@ function essayHtml(id) {
     <div class="es-ans hidden">
       <h4 class="label">Образец</h4>
       <div class="line"><button class="play sm" data-say="${esc(E.a.replace(/\s+/g, ''))}" aria-label="Прослушать">▶</button>
-        <div><span class="zh">${tokHtml(E.a)}</span><div class="bd-py">${esc(pinyinLine(E.a))}</div><div class="bd-ru">${esc(E.ru)}</div></div></div>
+        <div><span class="zh">${tokHtml(E.a)}</span><div class="bd-py">${esc(pinyinLine(E.a))} ${ruPyHtml(pinyinLine(E.a))}</div><div class="bd-ru">${esc(E.ru)}</div></div></div>
       <p class="muted small">Сравните с образцом: те же ли конструкции, нет ли пропущенных 的/了, верный ли порядок слов. Для подробной проверки отправьте свой текст ChatGPT-экзаменатору.</p>
       <div class="row"><a class="btn pill ghost" id="esGpt" target="_blank" rel="noopener" href="#">Проверить у ChatGPT ${arrow}</a></div>
       <p class="muted small">Как получилось?</p>
@@ -659,7 +663,7 @@ const MOUNT = {
       <p class="muted">Скажите вслух 2–3 фразы по-китайски, потом откройте образец и сравните.</p>
       <div class="row"><button class="btn pill ghost" id="picShow">Показать образец</button></div>
       <div class="pic-ans hidden"><div class="line"><button class="play sm" data-say="${esc(P.a.replace(/\s+/g, ''))}" aria-label="Прослушать">▶</button>
-        <div><span class="zh">${tokHtml(P.a)}</span><div class="bd-py">${esc(pinyinLine(P.a))}</div><div class="bd-ru">${esc(P.ru)}</div></div></div>
+        <div><span class="zh">${tokHtml(P.a)}</span><div class="bd-py">${esc(pinyinLine(P.a))} ${ruPyHtml(pinyinLine(P.a))}</div><div class="bd-ru">${esc(P.ru)}</div></div></div>
         <p class="muted small">Как получилось?</p>
         <div class="row"><button class="btn sm ghost" data-pic="10">Сказал(а) похоже</button><button class="btn sm ghost" data-pic="6">Частично</button><button class="btn sm ghost" data-pic="2">Не получилось</button></div></div>` : ''}
       <h4 class="label">${P ? 'Шаг 2' : 'Шаг 1'} · Шэдоуинг</h4><p class="muted">Слушайте фразу и повторяйте за диктором. В Chrome, Edge и Safari речь распознаётся автоматически, а в любом браузере можно записать себя и сравнить с образцом.</p><div class="qbox"></div>
@@ -793,7 +797,7 @@ ${weakG.length ? '- Грамматика: ' + weakG.map(g => g.title).join('; ')
    Роутер
    ===================================================================== */
 function route() {
-  closePop();
+  closePop(); applyTr();
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   const parts = (location.hash.replace(/^#\/?/, '') || '').split('/');
   const [p, a] = parts;
@@ -910,7 +914,7 @@ function srsSession(box, list) {
     const ivs = [0, 1, 2, 3].map(g => { const sim = { ...c }; const save = Store.data.srs[w]; Store.data.srs[w] = sim; const s = Store.save; Store.save = () => {}; SRS.grade(w, g); const iv = Store.data.srs[w].iv; Store.data.srs[w] = save; Store.save = s; return g === 0 ? '<1 мин' : iv + ' дн'; });
     box.innerHTML = `<div class="quiz card"><div class="quiz-top"><span class="tag">Карточки</span><span class="muted">осталось ${queue.length}</span></div>
       <div class="q-body">${front}</div>
-      <div class="back hidden"><div class="q-zh big">${w}</div><div class="pinyin">${py(w)}</div><div class="q-ru">${esc(tr(w))}</div><div class="row"><button class="btn sm ghost" data-say="${w}">▶</button>${useHtml(w)}</div></div>
+      <div class="back hidden"><div class="q-zh big">${w}</div><div class="pinyin">${py(w)} ${ruZhHtml(w)}</div><div class="q-ru">${esc(tr(w))}</div><div class="row"><button class="btn sm ghost" data-say="${w}">▶</button>${trBtn()}${useHtml(w)}</div></div>
       <div class="q-actions"><button class="btn primary" id="show">Показать ответ</button>
       <div class="grades hidden">${['Не помню', 'Трудно', 'Хорошо', 'Легко'].map((t, g) => `<button class="btn grade g${g}" data-g="${g}">${t}<small>${ivs[g]}</small></button>`).join('')}</div></div></div>`;
     if (mode === 'audio') setTimeout(() => Audio.say(w), 200);

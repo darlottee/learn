@@ -24,9 +24,9 @@ function textHtml(lines) {
 function showWordPop(el) {
   closePop(); const f = el.dataset.w; const ctx = el.closest('.de, .q-de, .ex, .gw, td, li, p'); const l = lemmaIn(f, ...(ctx ? clauseOf(ctx.textContent, f) : [[f], 0])); const e = l && DICT[l];
   const pop = document.createElement('div'); pop.className = 'pop';
-  pop.innerHTML = e ? `<div class="pw">${esc(f)}</div>${l.toLowerCase() !== f.toLowerCase() ? `<div class="pl">← ${esc(lemmaLabel(l))}</div>` : e[1] && e[1] !== 'V' ? `<div class="pl">${esc(lemmaLabel(l))}</div>` : ''}
+  pop.innerHTML = e ? `<div class="pw">${esc(f)} <span class="ru-tr">[${esc(l.toLowerCase() === f.toLowerCase() ? ruTr(l) : DE_RU.of(f))}]</span></div>${l.toLowerCase() !== f.toLowerCase() ? `<div class="pl">← ${esc(lemmaLabel(l))} ${ruTrHtml(l)}</div>` : e[1] && e[1] !== 'V' ? `<div class="pl">${esc(lemmaLabel(l))}</div>` : ''}
     <div class="pr">${esc(e[0])}</div>${e[2] ? `<div class="pi">${esc(e[2])}</div>` : ''}
-    <div class="row"><button class="btn ghost sm" data-say="${esc(f)}">▶ ${esc(f)}</button>${l !== f ? `<button class="btn ghost sm" data-say="${esc(lemmaLabel(l))}">▶ ${esc(lemmaLabel(l))}</button>` : ''}
+    <div class="row"><button class="btn ghost sm" data-say="${esc(f)}">▶ ${esc(f)}</button>${trBtn()}${l !== f ? `<button class="btn ghost sm" data-say="${esc(lemmaLabel(l))}">▶ ${esc(lemmaLabel(l))}</button>` : ''}
     ${FUNC.has(l) ? '' : `<button class="btn sm ${Store.data.srs[l] ? 'ghost' : 'red'}" id="popAdd">${Store.data.srs[l] ? '✓ В повторении' : '+ В повторение'}</button>`}</div>
     ${typeof varPopHtml === 'function' ? varPopHtml(l) : ''}
     ${useBtnHtml(l)}`
@@ -74,7 +74,11 @@ function useHtml(l) { // фраза с выделенным словом, пер
 }
 function closePop() { $$('.pop').forEach(p => p.remove()); }
 
+/* транскрипция русскими буквами: одна кнопка включает её во всех словах; выбор запоминается */
+const trBtn = () => `<button class="btn ghost sm tr-btn${Store.data.profile.showTr ? ' on' : ''}" data-trt title="Транскрипция русскими буквами, ударная гласная — заглавная">аб · транскрипция</button>`;
+function applyTr() { document.body.classList.toggle('show-tr', !!Store.data.profile.showTr); $$('.tr-btn').forEach(b => b.classList.toggle('on', !!Store.data.profile.showTr)); }
 document.addEventListener('click', e => {
+  const trt = e.target.closest('[data-trt]'); if (trt) { e.stopPropagation(); Store.data.profile.showTr = !Store.data.profile.showTr; Store.save(); applyTr(); return; }
   const say = e.target.closest('[data-say]'); if (say) { Audio.say(say.dataset.say); return; }
   const slow = e.target.closest('[data-slow]'); if (slow) { Audio.say(slow.dataset.slow, 0.6); return; }
   const all = e.target.closest('[data-all]'); if (all) { Audio.sayMany(JSON.parse(all.dataset.all)); return; }
@@ -206,7 +210,7 @@ const PAGES = {
         <h4 class="label">00 · Конспект урока</h4><p class="lead">${esc(L.scene)}</p>
         <p>В этом уроке: ${L.grammar.map(g => { const G = GRAMMAR.find(x => x.id === g); return `<a href="#gn-${g}" data-jump="gn-${g}">${esc(gtitle(g))}</a>${G && G.in && G.in !== id ? ' (повторение)' : ''}`; }).join(' · ')} и ${nw.length} новых слов. Прочитайте конспект сверху вниз — здесь объяснено всё, что встретится в тексте и заданиях.</p>
         <h2 class="n-h"><span>1</span>Новые слова</h2>
-        <div class="vocab">${nw.map(w => `<div class="v-row"><button class="play" data-say="${esc(lemmaLabel(w))}">▶</button><div><b class="w" data-w="${esc(w)}">${esc(lemmaLabel(w))}</b><i>${esc(ru(w))}${DICT[w][2] ? ' · ' + esc(DICT[w][2]) : ''}</i></div></div>`).join('')}</div>
+        <div class="row">${trBtn()}</div><div class="vocab">${nw.map(w => `<div class="v-row"><button class="play" data-say="${esc(lemmaLabel(w))}">▶</button><div><b class="w" data-w="${esc(w)}">${esc(lemmaLabel(w))}</b> ${ruTrHtml(w)}<i>${esc(ru(w))}${DICT[w][2] ? ' · ' + esc(DICT[w][2]) : ''}</i></div></div>`).join('')}</div>
         <h2 class="n-h"><span>2</span>Грамматика</h2>${L.grammar.map((g, i) => gnoteHtml(g, '2.' + (i + 1), id)).join('')}
         <h2 class="n-h"><span>3</span>Текст урока</h2><p class="muted">Нажмите на любое слово — перевод, форма и звук. ▶ — прослушать фразу, «перевод» — увидеть перевод фразы.</p>
         ${textHtml(L.text)}
@@ -350,7 +354,7 @@ function bindFreq(m, id) {
 function wordTable(ws, id, opts = {}) {
   return `<div class="wtab">${ws.map(w => { const e = DICT[w]; const ex = exampleOf(w, id); const c = Store.data.srs[w];
     return `<div class="wrow${opts.lock ? ' lock' : ''}" data-w="${esc(w)}"><button class="play" data-say="${esc(lemmaLabel(w))}">▶</button>
-      <div class="wl"><b>${esc(lemmaLabel(w))}</b>${c ? `<i class="st st-${['новое', 'изучается', 'закрепляется', 'выучено'].indexOf(SRS.stage(c))}" title="${SRS.stage(c)}"></i>` : ''}<span class="ru">${esc(e[0])}</span>${e[2] ? `<span class="small muted">${esc(e[2])}</span>` : ''}</div>
+      <div class="wl"><b>${esc(lemmaLabel(w))}</b>${ruTrHtml(w)}${c ? `<i class="st st-${['новое', 'изучается', 'закрепляется', 'выучено'].indexOf(SRS.stage(c))}" title="${SRS.stage(c)}"></i>` : ''}<span class="ru">${esc(e[0])}</span>${e[2] ? `<span class="small muted">${esc(e[2])}</span>` : ''}</div>
       ${ex && !opts.lock ? `<div class="wx"><span class="de">${deHtml(ex[0])}</span>${ex[1] ? `<span class="small muted">${esc(ex[1])}</span>` : ''}</div>` : '<div></div>'}</div>`; }).join('')}</div>`;
 }
 /* выбор голоса: список обновляется сам, когда iPad догружает скачанные голоса */
@@ -377,7 +381,7 @@ function flashSession(box, list, lessonId) {
     if (i >= list.length) { box.innerHTML = `<div class="quiz"><p class="lead">Готово: ${list.length} ${plural(list.length, 'слово', 'слова', 'слов')}.</p></div>`; updateBadge(); return; }
     const w = list[i]; const e = DICT[w]; const ex = exampleOf(w, lessonId);
     box.innerHTML = `<div class="quiz"><div class="quiz-top"><span class="tag">Карточка</span><span class="muted small">${pad2(i + 1)} / ${pad2(list.length)}</span></div><div class="qbar"><i style="width:${i / list.length * 100}%"></i></div>
-      <div class="row"><button class="play big" data-say="${esc(lemmaLabel(w))}">▶</button><div class="q-de" style="font-size:34px">${esc(lemmaLabel(w))}</div></div>
+      <div class="row"><button class="play big" data-say="${esc(lemmaLabel(w))}">▶</button><div class="q-de" style="font-size:34px">${esc(lemmaLabel(w))} ${ruTrHtml(w)}</div>${trBtn()}</div>
       <div id="back" class="hidden"><div class="q-ru">${esc(e[0])}</div>${e[2] ? `<div class="muted">${esc(e[2])}</div>` : ''}${ex ? `<div class="ex"><button class="play" data-say="${esc(ex[0])}">▶</button><div><div class="de">${deHtml(ex[0])}</div>${ex[1] ? `<div class="ru">${esc(ex[1])}</div>` : ''}</div></div>` : ''}</div>
       <div class="q-actions" id="front"><button class="btn red" id="flip">Показать перевод</button></div>
       <div class="q-actions hidden" id="grade"><button class="btn ghost" data-g="0">Не помню</button><button class="btn ghost" data-g="1">Трудно</button><button class="btn ghost" data-g="2">Хорошо</button><button class="btn ghost" data-g="3">Легко</button></div></div>`;
@@ -428,6 +432,7 @@ Fang bitte jetzt an: begrüße mich und stelle die erste Frage.`;
    Роутер и обработчики страниц
    ===================================================================== */
 function route() {
+  applyTr();
   closePop(); if ('speechSynthesis' in window) speechSynthesis.cancel();
   const parts = (location.hash.replace(/^#\/?/, '') || '').split('/'); const [p, a, b] = parts;
   let page = p && Object.prototype.hasOwnProperty.call(PAGES, p) ? p : 'home';
@@ -514,11 +519,11 @@ Object.assign(PAGES, {
     return `<div class="wrap"><section class="page-head"><span class="eyebrow">Словарь уровня</span><h1>${lv.id} · ${esc(lv.name)}</h1>
       <p class="lead">Все слова уровня: ${total}, выучено ${learned}. Можно учить любой урок в любом порядке.</p>${nx ? `<p class="small muted">В том числе частотный словарь уровня — ${nx} самых употребительных слов сверх лексики уроков.</p>` : ''}
       <div class="qbar" style="max-width:420px"><i style="width:${total ? learned / total * 100 : 0}%"></i></div>
-      <div class="row tabs">${LEVELS.filter(l => l.lessons.length).map(l => `<a class="chip${l.id === lv.id ? ' on' : ''}" href="#/dict/${l.id}">${l.id}</a>`).join('')}</div></section>
+      <div class="row">${trBtn()}</div><div class="row tabs">${LEVELS.filter(l => l.lessons.length).map(l => `<a class="chip${l.id === lv.id ? ' on' : ''}" href="#/dict/${l.id}">${l.id}</a>`).join('')}</div></section>
       <section><div class="row"><input class="field" id="dq" placeholder="Поиск: слово или перевод" style="max-width:340px"><button class="btn red" id="dCards">Карточки: 20 слов ${arrow}</button></div><div class="cbox" id="dBox"></div><div id="dRes"></div></section>
       ${groups.map(([id, ws, xs]) => `<section class="dgroup" data-l="${id}"><h4 class="label"><a href="#/lesson/${id}">Урок ${lessonNo(id)} · ${esc(LESSONS[id].title)}</a> <span class="muted">· ${ws.length} слов${xs.length ? ' + ' + xs.length + ' частотных' : ''}</span></h4>
         ${lessonOpened(id) ? wordTable(ws, id) + (xs.length ? `<button class="btn ghost" data-dx="${id}">Частотные слова (${xs.length})</button><div class="dx-tab"></div>` : '') : `<p class="muted small">🔒 Откроется, когда начнёте урок. <a href="#/lesson/${id}">Начать →</a></p>`}</section>`).join('')}
-      ${nx ? `<section><p class="small muted">Частотный словарь: отбор по частоте — wordfreq и Tatoeba; переводы проверены вручную. Формы слов — Викисловарь (CC BY-SA 4.0), примеры — Tatoeba (CC BY 2.0 FR) и собственные.</p></section>` : ''}</div>`;
+      <section><p class="small muted">${nx ? 'Частотный словарь: отбор по частоте — wordfreq и Tatoeba; переводы проверены вручную. Формы слов — Викисловарь (CC BY-SA 4.0), примеры — Tatoeba (CC BY 2.0 FR) и собственные. ' : ''}Транскрипция русскими буквами (кнопка «аб · транскрипция», ударная гласная — заглавная): по произношению из Викисловаря (IPA, CC BY-SA 4.0, через kaikki.org); редкие слова без записи — по правилам чтения.</p></section></div>`;
   },
 });
 AFTER.dict = lvId => {

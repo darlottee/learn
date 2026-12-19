@@ -257,7 +257,7 @@ function runQuiz(root, questions, opts = {}) {
       mountHanzi(root, q.char, r => { state.hanziResult = r; $('#qCheck', root).textContent = 'Проверить'; });
     } else if (q.type === 'speak') {
       inp.innerHTML = `<div class="speak">
-        <div class="q-zh big">${esc(q.text)}</div><div class="pinyin">${esc(q.pinyin)}</div><div class="muted">${esc(q.ru)}</div>
+        <div class="q-zh big">${esc(q.text)}</div><div class="pinyin">${esc(q.pinyin)} ${ruPyHtml(q.pinyin)}</div><div class="muted">${esc(q.ru)}</div>
         <div class="row"><button class="btn ghost" data-say="${esc(q.text)}">▶ Образец</button>
         ${Audio.canListen() ? '<button class="btn ghost" id="rec">● Распознать мою речь</button>' : ''}
         ${Audio.canRecord() ? '<button class="btn ghost" id="mine">🎙 Записать себя</button>' : ''}</div>

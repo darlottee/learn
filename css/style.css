@@ -752,3 +752,12 @@ b.kw { color: var(--lime); font-weight: 500; margin: 0 3px; }
 .wcard.own::after { content: '取'; font-family: var(--zh); position: absolute; top: 6px; right: 8px; font-size: 11px; color: #d2412f; border: 1px solid #d2412f; border-radius: 3px; padding: 0 3px; line-height: 1.4; }
 .own-list .wcard.own::after { display: none; }
 .wcard.own:has(.lv)::after { display: none; }
+
+/* ---------- чтение русскими буквами (Палладий) ---------- */
+.ru-tr { display: none; color: var(--mut); font-weight: 400; font-size: .88em; margin-left: 6px; white-space: nowrap; }
+body.show-tr .ru-tr { display: inline; }
+.wcard .ru-tr { margin-left: 0; font-size: 12px; }
+body.show-tr .wcard .ru-tr { display: block; }
+.bd-py .ru-tr { white-space: normal; }
+body.show-tr .bd-py .ru-tr { display: block; margin-left: 0; }
+.tr-btn.on { background: var(--lime); color: #000; border-color: var(--lime); }
