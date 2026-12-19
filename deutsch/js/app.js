@@ -356,7 +356,7 @@ function wordTable(ws, id, opts = {}) {
 /* выбор голоса: список обновляется сам, когда iPad догружает скачанные голоса */
 function voiceBoxHtml() {
   const vs = Audio.voices; const cnt = {}; vs.forEach(v => cnt[v.name] = (cnt[v.name] || 0) + 1);
-  const tail = v => { const m = (v.voiceURI || '').match(/(compact|enhanced|premium|siri|eloquence)/i); return m ? ' (' + m[1].toLowerCase() + ')' : ''; };
+  const tail = v => { const u = v.voiceURI || ''; const m = u.match(/(compact|enhanced|premium|siri|eloquence)/i); return ' (' + (m ? m[1].toLowerCase() : (v.localService ? 'на устройстве' : 'онлайн') + ' · ' + (u.split(/[./:]/).filter(Boolean).slice(-2).join('.') || '?')) + ')'; };
   const lab = v => `${v.name}${cnt[v.name] > 1 ? tail(v) : ''} · ${v.lang} · ${Audio.quality(v)}`;
   return `${vs.length ? `<select class="field" id="pVoice">${vs.map((v, i) => `<option value="${i}" ${Audio.voice === v ? 'selected' : ''}>${esc(lab(v))}</option>`).join('')}</select>` : '<p class="small muted">Немецкий голос не найден.</p>'}
     <div class="row"><button class="btn ghost" id="pVoiceRe">Обновить список голосов</button></div>
