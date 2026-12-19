@@ -29,15 +29,48 @@ function showWordPop(el) {
     <div class="row"><button class="btn ghost sm" data-say="${esc(f)}">▶ ${esc(f)}</button>${l !== f ? `<button class="btn ghost sm" data-say="${esc(lemmaLabel(l))}">▶ ${esc(lemmaLabel(l))}</button>` : ''}
     ${FUNC.has(l) ? '' : `<button class="btn sm ${Store.data.srs[l] ? 'ghost' : 'red'}" id="popAdd">${Store.data.srs[l] ? '✓ В повторении' : '+ В повторение'}</button>`}</div>
     ${typeof varPopHtml === 'function' ? varPopHtml(l) : ''}
-    <a class="small muted" target="_blank" rel="noopener" href="https://www.multitran.com/m.exe?l1=3&l2=2&s=${encodeURIComponent(l)}">Подробнее в Мультитране ↗</a>`
-    : `<div class="pw">${esc(f)}</div><div class="pr muted">Слова пока нет во встроенном словаре.</div><div class="row"><button class="btn ghost sm" data-say="${esc(f)}">▶ Звук</button></div>
-    <a class="small" target="_blank" rel="noopener" href="https://www.multitran.com/m.exe?l1=3&l2=2&s=${encodeURIComponent(f)}">Открыть в Мультитране ↗</a>`;
+    ${useBtnHtml(l)}`
+    : `<div class="pw">${esc(f)}</div><div class="pr muted">Слова пока нет во встроенном словаре.</div><div class="row"><button class="btn ghost sm" data-say="${esc(f)}">▶ Звук</button></div>`;
   document.body.appendChild(pop);
   const r = el.getBoundingClientRect();
   pop.style.top = (window.scrollY + r.bottom + 8) + 'px';
   pop.style.left = Math.max(8, Math.min(window.innerWidth - pop.offsetWidth - 8, window.scrollX + r.left - 20)) + 'px';
+  const ub = $('[data-use]', pop); if (ub) ub.onclick = ev => { ev.stopPropagation(); const box = $('.use-box', pop); box.hidden = !box.hidden; if (!box.innerHTML) box.innerHTML = useHtml(l); ub.classList.toggle('on', !box.hidden);
+    pop.style.left = Math.max(8, Math.min(window.innerWidth - pop.offsetWidth - 8, parseFloat(pop.style.left))) + 'px'; };
   const add = $('#popAdd', pop); if (add) add.onclick = () => { SRS.add(l, 'click'); Store.save(); add.textContent = '✓ В повторении'; add.className = 'btn ghost sm'; updateBadge(); };
   Audio.say(f);
+}
+/* ---------- «Как используется»: примеры к трудным словам (глаголы, наречия, союзы, предлоги…) из текстов уроков ---------- */
+let USE_IDX = null, WORD_LV = null;
+const LV_N = id => LEVELS.findIndex(x => x.id === id);
+function wordLv(l) { // уровень слова: тематический словарь урока, иначе первое появление в тексте урока
+  if (!WORD_LV) { WORD_LV = {}; lessonOrder().forEach(id => { const n = LV_N(levelOf(id).id); (WORDS[id] || []).forEach(w => { if (!(w in WORD_LV)) WORD_LV[w] = n; }); }); }
+  if (l in WORD_LV) return WORD_LV[l]; const a = useIndex()[l]; return a && a.length ? a[0].n : 99;
+}
+function useIndex() { // лемма → фразы уроков и заданий с переводом, по порядку курса
+  if (USE_IDX) return USE_IDX; USE_IDX = {};
+  const put = (t, ru, id) => { if (!t || !ru) return; const n = LV_N(levelOf(id).id); lemmasOf(t).forEach(l => (USE_IDX[l] = USE_IDX[l] || []).push({ t, ru, n })); };
+  lessonOrder().forEach(id => { const L = LESSONS[id]; if (L && L.text) L.text.forEach(x => put(x.t, x.ru, id));
+    if (L && L.rm) L.rm.forEach(x => put(x.de, x.ru, id)); });
+  return USE_IDX;
+}
+const useHard = l => { const e = DICT[l]; return !!e && (e[1] === 'V' || e[1] === ''); }; // существительные и имена — без примеров
+function useList(l) { // свой пример из словаря урока — первым; затем короткие фразы не выше уровня слова
+  const e = DICT[l]; const out = []; if (e && e[4] && e[5]) out.push({ t: e[4], ru: e[5] });
+  const lv = wordLv(l);
+  const a = (useIndex()[l] || []).filter(x => x.n <= lv && wordsOf(x.t).length <= 16).sort((x, y) => wordsOf(x.t).length - wordsOf(y.t).length);
+  a.forEach(x => { if (out.length < 2 && !out.some(o => o.t === x.t)) out.push(x); }); return out;
+}
+function useBtnHtml(l) { return useHard(l) && useList(l).length ? `<div class="row"><button class="btn ghost sm" data-use>Как используется</button></div><div class="use-box" hidden></div>` : ''; }
+function useHtml(l) { // фраза с выделенным словом, перевод по словам и целиком, озвучка
+  return useList(l).map(x => {
+    const words = []; clauses(x.t).forEach(c => { const ws = wordsOf(c); ws.forEach((w, i) => words.push([w, lemmaIn(w, ws, i)])); });
+    let k = 0; const de = tokens(x.t).map(tk => { if (!tk.w) return esc(tk.t); const [w, lm] = words[k++] || [tk.t, lemmaOf(tk.t)]; return lm === l ? `<mark>${esc(w)}</mark>` : esc(w); }).join('');
+    const ww = words.map(([w, lm]) => { const e = lm && DICT[lm]; let ru = e ? e[0].split(/[;,(]/)[0].trim() : '—'; if (/артикль/.test(ru)) ru = 'артикль'; else if (ru.length > 18) ru = ru.slice(0, 17) + '…';
+      return `<span class="uw${lm === l ? ' hit' : ''}"><b>${esc(w)}</b><i>${esc(ru)}</i></span>`; }).join('');
+    return `<div class="use-ex"><div class="use-de"><button class="play sm" data-say="${esc(x.t)}" aria-label="Прослушать">▶</button><span>${de}</span></div>
+      <div class="use-ww">${ww}</div><div class="use-ru">${esc(x.ru)}</div></div>`;
+  }).join('');
 }
 function closePop() { $$('.pop').forEach(p => p.remove()); }
 
