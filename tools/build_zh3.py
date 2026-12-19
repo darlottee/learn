@@ -250,8 +250,9 @@ def poly_py(arr, i, base):  # то же правило, что polyPy в app.js
     if t == '着' and (p in ('不', '得') or (p in ('睡', '找', '猜') and n == '了')): return 'zháo'
     if t == '干' and p == '不' and (arr[i - 2] if i > 1 else '') in ('都', '也', '就', '什么', '工作', '活'): return 'gàn'
     if t == '干' and (p in ('又', '很', '太', '真', '不', '比较', '特别', '非常', '最', '更', '这么', '那么', '容易', '晒', '吹') or n in ('干', '干净')): return 'gān'
-    if t == '量' and p in ('总', '产', '数', '质', '重', '大', '能', '流', '含', '销', '用', '储', '雨', '运', '少', '适', '资源') or (p == '的' and (not n or PUNC_RE.match(n))): return 'liàng'
+    if t == '量' and (p in ('总', '产', '数', '质', '重', '大', '能', '流', '含', '销', '用', '储', '雨', '运', '少', '适', '资源') or (p == '的' and (not n or PUNC_RE.match(n)))): return 'liàng'
     if t == '调' and n in ('高', '低', '好', '整', '节', '皮'): return 'tiáo'
+    if t == '地' and p in ('在', '到', '从', '往', '种', '土', '草', '片', '块', '这块', '那块', '一块') and n not in ('的', '得'): return 'dì'
     if t == '干' and n == '了' and p in ('如果', '一些', '河', '湖', '井', '快', '早就'): return 'gān'
     if t == '重' and n in ('来', '新', '复', '做', '写', '修', '建', '演', '读', '播', '装', '选', '开', '返', '游', '逢'): return 'chóng'
     if t == '只' and re.match(r'^[零一二两三四五六七八九十百千万几这那每多]+$', p or 'x'): return 'zhī'
@@ -458,6 +459,7 @@ def ex_level(toks, w):
         if t == w or not HAN.search(t): continue
         l = LV.get(t) or ALIAS.get(t) or (1 if NUM.match(t) else None)
         if l is None and t in GLOSS: l = 1  # имена и термины с пояснением в уроке
+        if l is None and t in DICT and comp_level(t) < 99: l = comp_level(t)  # связки сегментатора: 的时候, 很多, 一个
         if l is None: return None
         m = max(m, l)
     return m
@@ -482,6 +484,19 @@ for gid, N in nout.items():
         if len(e) >= 4 and e[3]: cand.append((e[3].split(' '), e[2], 'g:' + gid, 1))
 for g in SYN:
     for e in g['ex']: cand.append((e['t'].split(' '), e['ru'], 'syn', 1))
+for exf in sorted(SRC.glob('ex[0-9]*.txt')):  # свои примеры к трудным словам: «слово | фраза = перевод»
+    for ln, line in enumerate(exf.read_text(encoding='utf-8').split('\n'), 1):
+        line = line.strip(); w = f'{exf.name}:{ln}'
+        if not line or line.startswith('#'): continue
+        try:
+            word, rest = [x.strip() for x in line.split('|', 1)]; zh, ru = [x.strip() for x in rest.split(' = ', 1)]
+        except ValueError: err(f'{w}: формат «слово | фраза = перевод»'); continue
+        if word not in LV: err(f'{w}: {word} нет в списке HSK'); continue
+        toks = seg(zh, 9)
+        if word not in toks: err(f'{w}: слово {word} не выделилось во фразе ({" ".join(toks)})'); continue
+        cap = 9 if LV[word] >= 7 else max(LV[word], 3)
+        check_tokens(toks, w, cap, allow=(word,))
+        cand.append((toks, ru, 'ex:' + word, -1))
 tat_path = SRC / 'tatoeba_cmn_rus.tsv'
 if tat_path.exists():
     for line in tat_path.read_text(encoding='utf-8').split('\n'):
@@ -500,8 +515,9 @@ for w, lv_w in LV.items():
         cap = 9 if lv_w >= 7 else max(lv_w, 3)  # HSK 1–2: слова до HSK 3; 7–9 — одна официальная ступень
         if m is None: continue
         over = m > cap
-        if over and (pr != 0 or m > cap + 1): continue  # на уровень выше — только фраза из наших уроков и только если иначе нет примера
+        if over and (pr > 0 or m > cap + 1): continue  # на уровень выше — только фраза из наших уроков и только если иначе нет примера
         n = len(HAN.findall(''.join(toks)))
+        if src.startswith('ex:'): pr, src = (-2 if src == 'ex:' + w else -1), 'ex'  # свой пример к этому слову — первым
         best.append((over, pr, abs(n - 14), ' '.join(toks), ru, src))
     best.sort()
     seen = set(); pick = []

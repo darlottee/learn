@@ -88,8 +88,9 @@ function polyPy(arr, i, base) { // чтение многозначных иер�
   if (t === '着' && (p === '不' || p === '得' || (['睡','找','猜'].includes(p) && n === '了'))) return 'zháo';
   if (t === '干' && p === '不' && /^(都|也|就|什么|工作|活)$/.test(arr[i - 2] || '')) return 'gàn';
   if (t === '干' && (/^(又|很|太|真|不|比较|特别|非常|最|更|这么|那么|容易|晒|吹)$/.test(p) || /^(干|干净)$/.test(n))) return 'gān';
-  if (t === '量' && /^(总|产|数|质|重|大|能|流|含|销|用|储|雨|运|少|适|资源)$/.test(p) || (p === '的' && (!n || PUNCT.test(n)))) return 'liàng';
+  if (t === '量' && (/^(总|产|数|质|重|大|能|流|含|销|用|储|雨|运|少|适|资源)$/.test(p) || (p === '的' && (!n || PUNCT.test(n))))) return 'liàng';
   if (t === '调' && /^(高|低|好|整|节|皮)$/.test(n)) return 'tiáo';
+  if (t === '地' && /^(在|到|从|往|种|土|草|片|块|这块|那块|一块)$/.test(p) && !/^(的|得)$/.test(n)) return 'dì';
   if (t === '干' && n === '了' && /^(如果|一些|河|湖|井|快|早就)$/.test(p)) return 'gān';
   if (t === '重' && /^(来|新|复|做|写|修|建|演|读|播|装|选|开|返|游|逢)$/.test(n)) return 'chóng';
   if (t === '只' && (/^[零一二两三四五六七八九十百千万几这那每多]+$/.test(p))) return 'zhī';
@@ -180,8 +181,7 @@ function showWordPop(el) {
     <button class="btn sm ${inSrs ? 'ghost' : 'primary'}" id="popAdd">${inSrs ? '✓ В повторении' : '+ В повторение'}</button>${useHtml(w)}</div>
 `
     : `<div class="pop-zh">${w}</div><div class="pop-ru">Слова пока нет во встроенном словаре.</div>
-    <div class="row"><button class="btn sm ghost" data-say="${w}">▶ Звук</button></div>
-    <a class="small" target="_blank" rel="noopener" href="https://bkrs.info/slovo.php?ch=${encodeURIComponent(w)}">Открыть в БКРС ↗</a>`;
+    <div class="row"><button class="btn sm ghost" data-say="${w}">▶ Звук</button></div>`;
   document.body.appendChild(pop);
   const r = el.getBoundingClientRect();
   pop.style.top = (window.scrollY + r.bottom + 8) + 'px';

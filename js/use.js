@@ -11,6 +11,7 @@ function useBoxHtml(w) {
   return (EXAMPLES[w] || []).map(([t, ru, src]) => {
     const html = tokHtml(t).split(`class="w" data-w="${w}"`).join(`class="w hl" data-w="${w}"`);
     const from = /^t\d+$/.test(src) ? `<a href="https://tatoeba.org/ru/sentences/show/${src.slice(1)}" target="_blank" rel="noopener">Tatoeba №${src.slice(1)}</a>`
+      : src === 'ex' ? ''
       : src === 'syn' ? '<a href="#/syn">из раздела «Синонимы»</a>'
       : src.startsWith('g:') ? `<a href="#/grammar/${esc(src.slice(2))}">из грамматики</a>`
       : LESSONS[src] ? `<a href="#/lesson/${src}">из урока ${lessonNo(src)}</a>` : '';
