@@ -64,6 +64,13 @@ function pinyinLine(t) { // пиньинь строки по словам
     .replace(/ ([,.!?:;”])/g, '$1').replace(/“ /g, '“');
   return s.replace(/(^|[.!?“] *)([a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü])/g, (m, a, c) => a + c.toUpperCase());
 }
+function zhAuto(s) { // китайские куски внутри русского пояснения → кликабельные слова с пиньинем
+  return esc(s || '').replace(/[\u4e00-\u9fff][\u4e00-\u9fff，、]*/g, m => `<span class="zh zi-auto">${tokHtml(segment(m))}</span>`);
+}
+function zhRich(tok, ru) { // готовая фраза в разборе: слова кликабельны, пиньинь по словам и перевод целиком
+  const t = Array.isArray(tok) ? tok.join(' ') : tok;
+  return `<div class="line zrich"><button class="play sm" data-say="${esc(t.replace(/\s+/g, ''))}" aria-label="Прослушать">▶</button><div><span class="zh">${tokHtml(t)}</span><div class="bd-py">${esc(pinyinLine(t))}</div>${ru ? `<div class="bd-ru">${esc(ru)}</div>` : ''}</div></div>`;
+}
 function grammarIn(line, ids) { // какие темы урока встречаются в строке
   const toks = new Set(line.split(' '));
   return ids.filter(g => { const N = noteOf(g); return N && N.mark.some(m => m.split('+').every(x => toks.has(x))); });
@@ -82,12 +89,12 @@ function polyPy(arr, i, base) { // чтение многозначных иер�
     if (n === '了' && (/^[零一二三四五六七八九十百千万两第]/.test(n2) || /^(冠军|奖|病|感冒|重感冒)$/.test(n2) || /奖$/.test(n2))) return 'dé';
     if (p === '不' && (!n || PUNCT.test(n) || /^(啊|呀|的|吗|呢)$/.test(n))) return 'dé';
   }
-  if (t === '为') return /^(主|止|准)$/.test(n) || /(化|成|作|认|以|改|称|视|选)$/.test(p) || arr.slice(Math.max(0, i - 6), i).includes('以') ? 'wéi' : 'wèi';
-  if (t === '了' && p === '不' && !PUNCT.test(n) && n !== '吗' && n !== '吧') return 'liǎo';
+  if (t === '为') return /^(主|止|准)$/.test(n) || (/(化|成|作|认|以|改|称|视|选|置|造)$/.test(p) && !/^(可以|所以)$/.test(p)) || arr.slice(Math.max(0, i - 6), i).includes('以') ? 'wéi' : 'wèi';
+  if (t === '了' && p === '不' && ((n && !PUNCT.test(n) && n !== '吗' && n !== '吧') || (arr[i - 2] && !SUBJ.test(arr[i - 2]) && !PUNCT.test(arr[i - 2])))) return 'liǎo';
   if (t === '了' && p === '得' && arr[i - 2] && !SUBJ.test(arr[i - 2]) && !PUNCT.test(arr[i - 2]) && (!n || n === '吗' || PUNCT.test(n))) return 'liǎo';
   if (t === '着' && (p === '不' || p === '得' || (['睡','找','猜'].includes(p) && n === '了'))) return 'zháo';
   if (t === '干' && p === '不' && /^(都|也|就|什么|工作|活)$/.test(arr[i - 2] || '')) return 'gàn';
-  if (t === '干' && (/^(又|很|太|真|不|比较|特别|非常|最|更|这么|那么|容易|晒|吹)$/.test(p) || /^(干|干净)$/.test(n))) return 'gān';
+  if (t === '干' && (/^(又|很|太|真|不|比较|特别|非常|最|更|这么|那么|容易|晒|吹|晾|擦|烤)$/.test(p) || /^(干|干净)$/.test(n))) return 'gān';
   if (t === '量' && (/^(总|产|数|质|重|大|能|流|含|销|用|储|雨|运|少|适|资源)$/.test(p) || (p === '的' && (!n || PUNCT.test(n))))) return 'liàng';
   if (t === '调' && /^(高|低|好|整|节|皮)$/.test(n)) return 'tiáo';
   if (t === '地' && /^(在|到|从|往|种|土|草|片|块|这块|那块|一块)$/.test(p) && !/^(的|得)$/.test(n)) return 'dì';
@@ -100,8 +107,8 @@ function polyPy(arr, i, base) { // чтение многозначных иер�
   if (t === '假' && p === '了' && /^(请|放|休)$/.test(arr[i - 2] || '')) return 'jià';
   if (t === '处' && /^(远|到|各|住|深|何|此|别|多|一|两|几|高|低|好|坏|长|短|用|益|害|有害|无|难|之|心|痛)$/.test(p)) return 'chù';
   if (t === '背' && /^(着|起|上|包|到|在)$/.test(n)) return 'bēi';
-  if (t === '种' && !/^([零一二三四五六七八九十百千两几这那哪每多各]|这么|那么)$/.test(p) && (/^(树|花|菜|地|了|过|着|粮食|水果|苹果|的|不|出|下去|棉花|草|庄稼|水稻|回来|活)$/.test(n) || !n || PUNCT.test(n) || p === '用来' || p === '来' || p === '换')) return 'zhòng';
-  if (t === '长' && (/^(大|高|在|出|成|出来|起来)$/.test(n) || p === '难' || (n === '得' && n2 !== '多'))) return 'zhǎng';
+  if (t === '种' && !/^([零一二三四五六七八九十百千两几这那哪每多各]|这么|那么)$/.test(p) && (/^(树|花|菜|地|了|过|着|粮食|水果|苹果|的|不|出|下去|棉花|草|庄稼|水稻|回来|活|满)$/.test(n) || !n || PUNCT.test(n) || p === '用来' || p === '来' || p === '换')) return 'zhòng';
+  if (t === '长' && (/^(大|高|在|出|成|出来|起来|身体|个子)$/.test(n) || /^(组|班|校|部|市|县|局|科|院|处|社)$/.test(p) || p === '难' || (n === '得' && n2 !== '多'))) return 'zhǎng';
   return base;
 }
 function tokPy(arr, i) { // пиньинь слова с изменением тона 一 и 不 перед следующим слогом

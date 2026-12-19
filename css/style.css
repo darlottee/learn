@@ -655,3 +655,8 @@ b.kw { color: var(--lime); font-weight: 500; margin: 0 3px; }
 .v-row .use-btn { padding: 4px 10px; font-size: 12px; }
 .pop .use-box { max-width: 420px; }
 .v-row .use-btn { grid-column: 2 / 4; justify-self: start; }
+/* готовая фраза в разборе ответа и китайские цитаты в пояснениях */
+.line.zrich { border-bottom: none; padding: 8px 0 4px; text-align: left; }
+.line.zrich .zh { font-size: 22px; line-height: 2; }
+.zi-auto { font-size: 1.15em; line-height: 2; }
+.zi-auto ruby rt { font-size: .5em; }

@@ -57,7 +57,7 @@ const Gen = {
       qs.push({
         type: 'mc', skill: 'listening', lesson: id, audio: sentenceOf(line),
         prompt: '<div class="q-sub">Прослушайте фразу. Что она значит?</div>',
-        options: [line.ru, ...others.map(o => o.ru)], answer: 0, explain: `${sentenceOf(line)} — ${line.ru}`,
+        options: [line.ru, ...others.map(o => o.ru)], answer: 0, zx: line.t, zxRu: line.ru,
       });
     });
     sample(L.text, 1).forEach(line => {
@@ -65,7 +65,7 @@ const Gen = {
       qs.push({
         type: 'mc', skill: 'listening', lesson: id, audio: sentenceOf(line), zhOptions: true,
         prompt: '<div class="q-sub">Прослушайте и выберите, какую фразу вы услышали</div>',
-        options: [sentenceOf(line), ...others.map(sentenceOf)], answer: 0, explain: `${sentenceOf(line)} — ${line.ru}`,
+        options: [sentenceOf(line), ...others.map(sentenceOf)], answer: 0, zx: line.t, zxRu: line.ru,
       });
     });
     if (L.v3) sample(L.read, 1).forEach(r => qs.push({ // как в экзамене HSK: весь диалог на слух и вопрос по нему
@@ -87,10 +87,10 @@ const Gen = {
     sample(lines, 2).forEach(line => {
       const toks = line.t.split(' ').filter(t => !PUNCT.test(t));
       qs.push({ type: 'order', skill: 'writing', lesson: id, ru: line.ru, tokens: toks, answerText: toks.join(''),
-        prompt: `<div class="q-sub">Соберите фразу из слов</div><div class="q-ru">${esc(line.ru)}</div>`, explain: `${toks.join('')} · ${linePinyin(line)}` });
+        prompt: `<div class="q-sub">Соберите фразу из слов</div><div class="q-ru">${esc(line.ru)}</div>`, zx: line.t, zxRu: line.ru });
     });
     L.tr.forEach(t => qs.push({ type: 'type', skill: 'writing', lesson: id, ru: t.ru, answers: t.zh.split('|'),
-      prompt: `<div class="q-sub">Переведите на китайский (иероглифами)</div><div class="q-ru">${esc(t.ru)}</div>`, explain: t.zh.split('|')[0], why: t.why }));
+      prompt: `<div class="q-sub">Переведите на китайский (иероглифами)</div><div class="q-ru">${esc(t.ru)}</div>`, zx: t.zt || segment(t.zh.split('|')[0]).join(' '), zxRu: t.ru, why: t.why }));
     if (typeof HZ !== 'undefined') {
       const upto = lessonOrder().slice(0, lessonOrder().indexOf(id) + 1);
       const seenC = new Set(upto.flatMap(x => LESSONS[x].chars)), seenW = new Set(upto.flatMap(x => lessonTokens(x)));
@@ -119,7 +119,7 @@ const Gen = {
     return LESSONS[id].gap.map(g => ({
       type: 'mc', skill: 'grammar', lesson: id, g: g.g, zhOptions: true,
       prompt: `<div class="q-zh">${esc(g.q)}</div><div class="q-sub">${esc(g.ru)}</div>`,
-      options: g.o, answer: g.a, explain: `${g.q.replace('___', g.o[g.a])} — ${g.ru}`, why: g.why,
+      options: g.o, answer: g.a, zx: g.qt || segment(g.q.replace('___', g.o[g.a])).join(' '), zxRu: g.ru, why: g.why,
     }));
   },
   speaking(id, n = 3) {
@@ -332,9 +332,9 @@ function runQuiz(root, questions, opts = {}) {
     const correct = q.type === 'mc' ? q.options[q.answer] : q.type === 'order' ? q.answerText : q.type === 'type' || q.type === 'dictation' ? q.answers[0] + (q.pinyin ? ' · ' + q.pinyin : '') : '';
     fb.innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">
       <b>${ok ? 'Верно' : giveUp ? 'Ответ (вернётся в повторении)' : 'Ошибка'}</b>
-      ${!ok && correct ? `<div>Правильно: <span class="zh">${esc(correct)}</span></div>` : ''}
-      ${q.explain ? `<div class="muted zh">${esc(q.explain)}</div>` : ''}
-      ${q.why ? `<div class="why"><b>Почему так:</b> ${esc(q.why)}</div>` : ''}
+      ${!ok && correct && !q.zx ? `<div>Правильно: ${/[一-鿿]/.test(correct) ? zhAuto(correct) : esc(correct)}</div>` : !ok && q.zx && q.type === 'mc' ? `<div>Правильно: ${/[一-鿿]/.test(correct) ? zhAuto(correct) : esc(correct)}</div>` : ''}
+      ${q.zx ? zhRich(q.zx, q.zxRu) : q.explain ? `<div class="muted zh">${esc(q.explain)}</div>` : ''}
+      ${q.why ? `<div class="why"><b>Почему так:</b> ${zhAuto(q.why)}</div>` : ''}
       ${!ok && gl ? `<div>Повторите тему: <a href="#/grammar/${gl.id}" target="_blank">${esc(gl.title)} ↗</a></div>` : ''}
       ${!ok && q.hint ? `<div class="muted">${esc(q.hint)}</div>` : ''}
     </div>`;

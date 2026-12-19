@@ -58,10 +58,15 @@ GLOSS_LV = {}  # уровень, на котором слово впервые �
 def vocab(w): return w in DICT or w in GLOSS
 MAXW = 8
 ALIAS = {'没': 1}  # 没 — краткая форма 没有 (HSK1)
+FUNC1 = set('的了在是有会就都也不很和对给才把被让从向跟着过地得吗呢吧啊又还再最更太要能去来到说上下里中个们人')
 def cost(w, level):
     if w in GLOSS: return 1
     l = LV.get(w) or ALIAS.get(w)
-    if l: return 1 if l <= level else 10
+    if l:
+        if l > level: return 10
+        c = 1 + l * 0.01  # при равенстве — более частотное слово (所有+的, а не 所+有的)
+        if len(w) == 1 and w not in FUNC1: c += 0.05  # одиночный знаменательный иероглиф — хуже, чем служебный (的 话题, а не 的话 题)
+        return c
     if NUM.match(w): return 1
     if w in DICT: return 3 if level < 7 else 1.5
     return None
@@ -95,9 +100,20 @@ def seg_chunk(s, level=9):
         toks += best[n][1]
     return toks
 
+DEHUA_NEXT = {'，', ',', '就', '那', '那么', '再', '也', '还'}
+DEHUA_NOUN = set('我 你 他 她 它 您 我们 你们 他们 她们 咱们 别人 大家 老师 妈妈 爸爸 父母 朋友 医生 说 讲 过 听 这样 那样 这些 那些'.split())
 def seg(s, level=9):
     s = s.strip()
-    return [t for part in re.split(r'(?<=[\u4e00-\u9fff]) +(?=[\u4e00-\u9fff])', s) for t in seg_chunk(part, level)]
+    toks = [t for part in re.split(r'(?<=[\u4e00-\u9fff]) +(?=[\u4e00-\u9fff])', s) for t in seg_chunk(part, level)]
+    out = []
+    for i, t in enumerate(toks):
+        p = toks[i - 1] if i else ''
+        n = toks[i + 1] if i + 1 < len(toks) else ''
+        # «的话» — «если» только перед запятой или 就 и не после «他/老师/说…» («его слова»); иначе это 的 + 话
+        if t == '的话' and (n not in DEHUA_NEXT or p in DEHUA_NOUN): out += ['的', '话']
+        elif t == '个人' and re.match(r'^([零一二三四五六七八九十百千两几这那每]|这么|那么)$', p): out += ['个', '人']  # 两个人 — «два человека», не «личный»
+        else: out.append(t)
+    return out
 
 _COMP = {}
 def comp_level(t):
@@ -243,13 +259,13 @@ def poly_py(arr, i, base):  # то же правило, что polyPy в app.js
         if not p or SUBJ.match(p) or PUNC_RE.match(p): return 'dé' if n == '了' else 'děi'
         if n == '了' and (re.match(r'^[零一二三四五六七八九十百千万两第]', n2) or n2 in ('冠军', '奖', '病', '感冒', '重感冒') or n2.endswith('奖')): return 'dé'
         if p == '不' and (not n or PUNC_RE.match(n) or n in ('啊', '呀', '的', '吗', '呢')): return 'dé'
-    if t == '为': return 'wéi' if n in ('主', '止', '准') or re.search(r'(化|成|作|认|以|改|称|视|选)$', p) or '以' in arr[max(0, i - 6):i] else 'wèi'
-    if t == '了' and p == '不' and n and not PUNC_RE.match(n) and n not in ('吗', '吧'): return 'liǎo'
+    if t == '为': return 'wéi' if n in ('主', '止', '准') or (re.search(r'(化|成|作|认|以|改|称|视|选|置|造)$', p) and p not in ('可以', '所以')) or '以' in arr[max(0, i - 6):i] else 'wèi'
     pp = arr[i - 2] if i > 1 else ''
+    if t == '了' and p == '不' and ((n and not PUNC_RE.match(n) and n not in ('吗', '吧')) or (pp and not SUBJ.match(pp) and not PUNC_RE.match(pp))): return 'liǎo'
     if t == '了' and p == '得' and pp and not SUBJ.match(pp) and not PUNC_RE.match(pp) and (not n or n == '吗' or PUNC_RE.match(n)): return 'liǎo'
     if t == '着' and (p in ('不', '得') or (p in ('睡', '找', '猜') and n == '了')): return 'zháo'
     if t == '干' and p == '不' and (arr[i - 2] if i > 1 else '') in ('都', '也', '就', '什么', '工作', '活'): return 'gàn'
-    if t == '干' and (p in ('又', '很', '太', '真', '不', '比较', '特别', '非常', '最', '更', '这么', '那么', '容易', '晒', '吹') or n in ('干', '干净')): return 'gān'
+    if t == '干' and (p in ('又', '很', '太', '真', '不', '比较', '特别', '非常', '最', '更', '这么', '那么', '容易', '晒', '吹', '晾', '擦', '烤') or n in ('干', '干净')): return 'gān'
     if t == '量' and (p in ('总', '产', '数', '质', '重', '大', '能', '流', '含', '销', '用', '储', '雨', '运', '少', '适', '资源') or (p == '的' and (not n or PUNC_RE.match(n)))): return 'liàng'
     if t == '调' and n in ('高', '低', '好', '整', '节', '皮'): return 'tiáo'
     if t == '地' and p in ('在', '到', '从', '往', '种', '土', '草', '片', '块', '这块', '那块', '一块') and n not in ('的', '得'): return 'dì'
@@ -262,8 +278,8 @@ def poly_py(arr, i, base):  # то же правило, что polyPy в app.js
     if t == '假' and p == '了' and (arr[i - 2] if i > 1 else '') in ('请', '放', '休'): return 'jià'
     if t == '处' and p in ('远', '到', '各', '住', '深', '何', '此', '别', '多', '一', '两', '几', '高', '低', '好', '坏', '长', '短', '用', '益', '害', '有害', '无', '难', '之', '心', '痛'): return 'chù'
     if t == '背' and n in ('着', '起', '上', '包', '到', '在'): return 'bēi'
-    if t == '种' and not re.match(r'^([零一二三四五六七八九十百千两几这那哪每多各]|这么|那么)$', p) and (n in ('树', '花', '菜', '地', '了', '过', '着', '粮食', '水果', '苹果', '的', '不', '出', '下去', '棉花', '草', '庄稼', '水稻', '回来', '活') or not n or PUNC_RE.match(n) or p in ('用来', '来', '换')): return 'zhòng'
-    if t == '长' and (n in ('大', '高', '在', '出', '成', '出来', '起来') or p == '难' or (n == '得' and n2 != '多')): return 'zhǎng'
+    if t == '种' and not re.match(r'^([零一二三四五六七八九十百千两几这那哪每多各]|这么|那么)$', p) and (n in ('树', '花', '菜', '地', '了', '过', '着', '粮食', '水果', '苹果', '的', '不', '出', '下去', '棉花', '草', '庄稼', '水稻', '回来', '活', '满') or not n or PUNC_RE.match(n) or p in ('用来', '来', '换')): return 'zhòng'
+    if t == '长' and (n in ('大', '高', '在', '出', '成', '出来', '起来', '身体', '个子') or p in ('组', '班', '校', '部', '市', '县', '局', '科', '院', '处', '社') or p == '难' or (n == '得' and n2 != '多')): return 'zhǎng'
     return base
 
 def py_line(toks):
@@ -363,8 +379,8 @@ for lid in order:
             essay = {'q': E['q'], 'kw': E['kw'], 'min': lo, 'max': hi, 'a': ' '.join(toks), 'ru': E['ru']}
     out[lid] = {'level': lv, 'title': L['title'], 'ru': L['ru'], 'topic': L['topic'], 'scene': L['scene'], 'grammar': L['grammar'],
                 'text': text, 'read': [{k: q[k] for k in ('q', 'o', 'a', 'why')} for q in L['read']],
-                'gap': [{k: q[k] for k in ('q', 'ru', 'o', 'a', 'g', 'why')} for q in L['gap']],
-                'tr': [{k: q[k] for k in ('ru', 'zh', 'why')} for q in L['tr']], 'chars': L['chars'], 'pic': pic, 'essay': essay, 'v3': 1}
+                'gap': [{**{k: q[k] for k in ('q', 'ru', 'o', 'a', 'g', 'why')}, 'qt': ' '.join(seg(q['q'].replace('___', q['o'][q['a']]), lv))} for q in L['gap']],
+                'tr': [{**{k: q[k] for k in ('ru', 'zh', 'why')}, 'zt': ' '.join(seg(q['zh'].split('|')[0], lv))} for q in L['tr']], 'chars': L['chars'], 'pic': pic, 'essay': essay, 'v3': 1}
     levels.setdefault(lv, []).append(lid)
 
 # ---------- покрытие официальной грамматики (语法.csv) на собранных уровнях ----------

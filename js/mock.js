@@ -70,7 +70,7 @@ AFTER.mock = level => {
     };
     const qHtml = (j, i, q) => `<div class="mkq"><p>${j + 1}.${i + 1} ${esc(q.q)}</p>${shuffle(q.o.map((o, m) => m)).map(m => `<label class="mko"><input type="radio" name="q${j}_${i}" value="${m}"> <span class="${/[一-鿿]/.test(q.o[m]) ? 'zh' : ''}">${esc(q.o[m])}</span></label>`).join('')}<div class="mkwhy small"></div></div>`;
     const grade = (sel, q) => { const v = $(sel, box); return v && +v.value === q.a; };
-    const mark = (w, ok, q) => { w.classList.add(ok ? 'ok' : 'bad'); $('.mkwhy', w).textContent = `${ok ? '✓' : '✗ Верно: ' + q.o[q.a] + '.'} ${q.why || ''}`; };
+    const mark = (w, ok, q) => { w.classList.add(ok ? 'ok' : 'bad'); $('.mkwhy', w).innerHTML = `${ok ? '✓' : '✗ Верно: ' + zhAuto(q.o[q.a]) + '.'} ${zhAuto(q.why)}`; };
 
     const listen = () => {
       const items = tk.listen; const plays = {};
@@ -104,7 +104,7 @@ AFTER.mock = level => {
         items.forEach((id, j) => LESSONS[id].read.forEach((q, i) => { t++; const ok = grade(`input[name="q${j}_${i}"]:checked`, q); if (ok) c++;
           mark($$('.mkq', $$('.mkt', box)[j])[i], ok, q); Store.record('reading', ok, id); }));
         tk.gaps.forEach(({ id, g }, i) => { t++; const ok = grade(`input[name="q${items.length}_${i}"]:checked`, g); if (ok) c++;
-          const w = $$('.mkq', $('#mkGaps', box))[i]; mark(w, ok, g); $('.mkwhy', w).insertAdjacentHTML('afterbegin', `<span class="muted">${esc(g.ru)}</span><br>`); Store.record('reading', ok, id); });
+          const w = $$('.mkq', $('#mkGaps', box))[i]; mark(w, ok, g); $('.mkwhy', w).insertAdjacentHTML('beforeend', zhRich(g.qt || segment(g.q.replace('___', g.o[g.a])).join(' '), g.ru)); Store.record('reading', ok, id); });
         $$('.mkt', box).forEach((el, j) => { if (j < items.length) el.insertAdjacentHTML('beforeend', `<details><summary class="small">Текст с переводом</summary>${textHtml(LESSONS[items[j]].text)}</details>`); });
         afterPart('read', c, t);
       };
@@ -127,7 +127,7 @@ AFTER.mock = level => {
         clearInterval(mkTimer); let c = 0;
         tk.tr.forEach(({ id, t }, i) => { const inp = $(`[data-tr="${i}"]`, box); const alts = t.zh.split('|'); const ok = !!inp.value.trim() && alts.some(a => mkNorm(a) === mkNorm(inp.value)); if (ok) c++;
           inp.readOnly = true; const box2 = inp.closest('.mkq'); box2.classList.add(ok ? 'ok' : 'bad');
-          $('.mkwhy', box2).innerHTML = `${ok ? '✓' : '✗ Образец:'} <span class="zh">${esc(alts[0])}</span>${alts.length > 1 ? ` <span class="muted">(можно и: ${alts.slice(1).map(esc).join(' / ')})</span>` : ''} — ${esc(t.why || '')}`;
+          $('.mkwhy', box2).innerHTML = `${ok ? '✓' : '✗ Образец:'}${zhRich(t.zt || segment(alts[0]).join(' '))}${alts.length > 1 ? `<span class="muted">Можно и: <span class="zh">${alts.slice(1).map(esc).join(' / ')}</span></span><br>` : ''}${esc(t.why || '')}`;
           Store.record('writing', ok, id); });
         const trPct = pct(c, tk.tr.length);
         if (!E) { res.write = trPct; $('#mkDone', box).outerHTML = `<p class="lead">书写: ${c} из ${tk.tr.length} — ${res.write}% ${res.write >= MK_PASS ? '✓' : '✗'}</p><p class="small muted">Если ваш перевод верен, но записан иначе, чем образцы, засчитайте его себе мысленно — проверка сравнивает точный текст.</p><button class="btn pill" id="mkNext">Дальше ${arrow}</button>`; $('#mkNext', box).onclick = next; return; }
