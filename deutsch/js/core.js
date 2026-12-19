@@ -120,8 +120,15 @@ function lemmaIn(form, words, at) { // отделяемая приставка �
   const tail = new Set(); // слова, которые могут быть отделённой приставкой: стоят после глагола и закрывают часть предложения
   low.forEach((w, j) => { if (j > i && (j === low.length - 1 || SEP_NEXT.has(low[j + 1]))) tail.add(w); });
   for (const l of ls) for (const p of SEP) if (tail.has(p) && DICT[p + l] && (DICT[p + l][1] === 'V' || DICT[l][1] === 'V')) return p + l;
+  if (ls.length > 1 && i >= 0) { // «ich weiß» → wissen, а не weiß «белый»: рядом личное местоимение — значит глагол
+    const near = [low[i - 1], low[i + 1]]; const lf = form.toLowerCase(); const v = form === lf && lf.length > 2 && DICT[ls[0]] && DICT[ls[0]][1] === '' && ls.find(l => DICT[l] && DICT[l][1] === 'V' && !l.includes(lf) && !l.includes(' '));
+    const last = i === low.length - 1 && !COPULA.has(low[i - 1]) && low.slice(0, i).some(w => PRON_SUBJ.has(w)); // «…, was ich noch weiß»
+    if (v && (near.some(w => PRON_SUBJ.has(w)) || last)) return v;
+  }
   return ls[0];
 }
+const PRON_SUBJ = new Set(['ich', 'du', 'er', 'sie', 'es', 'man', 'wir', 'ihr', 'wer']);
+const COPULA = new Set(['ist', 'sind', 'bin', 'bist', 'seid', 'war', 'waren', 'wird', 'werden', 'wurde', 'wurden', 'sei', 'wäre', 'bleibt', 'blieb', 'sehr', 'ganz', 'so', 'zu', 'nicht']);
 const QUOTE_RE = /„[^“”"]*[“”"]|«[^»]*»|"[^"]*"/g;
 function clauses(text) { // части предложения; цитата в кавычках — отдельная часть: «sagt „TV an“» ≠ ansagen
   const q = []; const outer = text.replace(QUOTE_RE, m => { q.push(m.slice(1, -1)); return ' '; });

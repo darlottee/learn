@@ -45,7 +45,7 @@ let USE_IDX = null, WORD_LV = null;
 const LV_N = id => LEVELS.findIndex(x => x.id === id);
 function wordLv(l) { // уровень слова: тематический словарь урока, иначе первое появление в тексте урока
   if (!WORD_LV) { WORD_LV = {}; lessonOrder().forEach(id => { const n = LV_N(levelOf(id).id); (WORDS[id] || []).forEach(w => { if (!(w in WORD_LV)) WORD_LV[w] = n; }); }); }
-  if (l in WORD_LV) return WORD_LV[l]; const a = useIndex()[l]; return a && a.length ? a[0].n : 99;
+  const a = useIndex()[l]; const first = a && a.length ? a[0].n : 99; return l in WORD_LV ? Math.min(WORD_LV[l], first) : first;
 }
 function useIndex() { // лемма → фразы уроков и заданий с переводом, по порядку курса
   if (USE_IDX) return USE_IDX; USE_IDX = {};
@@ -54,7 +54,7 @@ function useIndex() { // лемма → фразы уроков и задани�
     if (L && L.rm) L.rm.forEach(x => put(x.de, x.ru, id)); });
   return USE_IDX;
 }
-const useHard = l => { const e = DICT[l]; return !!e && (e[1] === 'V' || e[1] === ''); }; // существительные и имена — без примеров
+const useHard = l => { const e = DICT[l]; return !!e && e[1] !== 'N' && e[1] !== 'L'; }; // все слова, кроме имён
 function useList(l) { // свой пример из словаря урока — первым; затем короткие фразы не выше уровня слова
   const e = DICT[l]; const out = []; if (e && e[4] && e[5]) out.push({ t: e[4], ru: e[5] });
   const lv = wordLv(l);
