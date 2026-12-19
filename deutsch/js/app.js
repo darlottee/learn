@@ -272,8 +272,7 @@ const PAGES = {
         <label class="label">Стартовый уровень</label><div class="lv-chips">${LEVELS.map(l => `<button class="chip ${p.startLevel === l.id ? 'on' : ''}" data-lv="${l.id}">${l.id}</button>`).join('')}</div>
         <label class="label">Скорость речи: <b id="rateV">${p.rate}</b></label><input type="range" id="pRate" min="0.6" max="1.2" step="0.05" value="${p.rate}" style="width:100%">
         <div class="row"><button class="btn red" id="pSave">Сохранить</button><button class="btn ghost" data-say="Guten Tag! Ich bin Ihre Deutschlehrerin.">▶ Проверить голос</button></div>
-        <label class="label">Голос</label>${Audio.voices.length ? `<select class="field" id="pVoice">${Audio.voices.map(v => `<option value="${esc(v.voiceURI)}" ${Audio.voice && v.voiceURI === Audio.voice.voiceURI ? 'selected' : ''}>${esc(v.name)} · ${esc(v.lang)} · ${Audio.quality(v)}</option>`).join('')}</select>` : '<p class="small muted">Немецкий голос не найден.</p>'}
-        <p class="small muted">Приложение само выбирает лучший немецкий голос. Чтобы звучало естественнее, на iPad: Настройки → Универсальный доступ → Устный контент → Голоса → Немецкий → скачайте голос с пометкой «Premium» или «Улучшенный» (например, Anna, Helena, Petra, Markus, Viktor). Затем полностью закройте и снова откройте приложение — новый голос появится в списке выше.</p>
+        <label class="label">Голос</label><div id="pVoiceBox">${voiceBoxHtml()}</div>
         <h4 class="label">Резервная копия</h4><p class="small muted">Прогресс хранится на этом устройстве. Файл переносит его на другое.</p>
         <div class="row"><button class="btn ghost" id="pExport">Скачать прогресс</button><label class="btn ghost">Загрузить прогресс<input type="file" id="pImport" accept=".json" hidden></label><button class="btn ghost" id="pReset">Сбросить всё</button></div>
       </section></div>`;
@@ -353,6 +352,20 @@ function wordTable(ws, id, opts = {}) {
     return `<div class="wrow${opts.lock ? ' lock' : ''}" data-w="${esc(w)}"><button class="play" data-say="${esc(lemmaLabel(w))}">▶</button>
       <div class="wl"><b>${esc(lemmaLabel(w))}</b>${c ? `<i class="st st-${['новое', 'изучается', 'закрепляется', 'выучено'].indexOf(SRS.stage(c))}" title="${SRS.stage(c)}"></i>` : ''}<span class="ru">${esc(e[0])}</span>${e[2] ? `<span class="small muted">${esc(e[2])}</span>` : ''}</div>
       ${ex && !opts.lock ? `<div class="wx"><span class="de">${deHtml(ex[0])}</span>${ex[1] ? `<span class="small muted">${esc(ex[1])}</span>` : ''}</div>` : '<div></div>'}</div>`; }).join('')}</div>`;
+}
+/* выбор голоса: список обновляется сам, когда iPad догружает скачанные голоса */
+function voiceBoxHtml() {
+  const vs = Audio.voices; const cnt = {}; vs.forEach(v => cnt[v.name] = (cnt[v.name] || 0) + 1);
+  const lab = v => `${v.name}${cnt[v.name] > 1 ? (/enhanced|premium/i.test(v.voiceURI) ? ' ★' : '') : ''} · ${v.lang} · ${Audio.quality(v)}`;
+  return `${vs.length ? `<select class="field" id="pVoice">${vs.map((v, i) => `<option value="${i}" ${Audio.voice === v ? 'selected' : ''}>${esc(lab(v))}</option>`).join('')}</select>` : '<p class="small muted">Немецкий голос не найден.</p>'}
+    <div class="row"><button class="btn ghost" id="pVoiceRe">Обновить список голосов</button></div>
+    <p class="small muted">Скачали новый голос (например, Markus улучшенный)? Настройки → Универсальный доступ → Устное содержимое → Голоса → Немецкий. Затем полностью закройте Safari или приложение (смахнуть вверх) и откройте снова — голос появится здесь с пометкой «улучшенный» или «премиум». Если не появился, нажмите «Обновить список голосов».</p>
+    <details class="small muted"><summary>Все немецкие голоса устройства (${vs.length})</summary>${vs.map(v => `<div>${esc(v.name)} · ${esc(v.lang)} · ${esc(v.voiceURI)}${v.localService ? '' : ' · онлайн'}</div>`).join('') || 'нет'}</details>`;
+}
+function voiceBoxAfter() {
+  const b = $('#pVoiceBox'); if (!b) return; b.dataset.n = Audio.voices.length;
+  const sel = $('#pVoice'); if (sel) sel.onchange = e => { const v = Audio.voices[+e.target.value]; if (!v) return; Audio.voice = v; Store.data.profile.voice = Audio.key(v); Store.save(); Audio.say('Guten Tag! So klingt diese Stimme.'); };
+  $('#pVoiceRe').onclick = () => { Audio.pick(); b.innerHTML = voiceBoxHtml(); voiceBoxAfter(); toast(`Немецких голосов: ${Audio.voices.length}`); };
 }
 /* карточки: слово → перевод → самооценка */
 function flashSession(box, list, lessonId) {
@@ -478,7 +491,7 @@ const AFTER = {
     let lv = Store.data.profile.startLevel;
     $$('[data-lv]').forEach(b => b.onclick = () => { lv = b.dataset.lv; $$('[data-lv]').forEach(x => x.classList.toggle('on', x === b)); });
     $('#pRate').oninput = e => $('#rateV').textContent = e.target.value;
-    if ($('#pVoice')) $('#pVoice').onchange = e => { Store.data.profile.voice = e.target.value; Store.save(); Audio.voice = Audio.voices.find(v => v.voiceURI === e.target.value) || Audio.voice; Audio.say('Guten Tag! So klingt diese Stimme.'); };
+    voiceBoxAfter(); Audio.onChange = () => { const b = $('#pVoiceBox'); if (!b) { Audio.onChange = null; return; } if (b.dataset.n !== String(Audio.voices.length)) { b.innerHTML = voiceBoxHtml(); voiceBoxAfter(); } };
     $('#pSave').onclick = () => { Object.assign(Store.data.profile, { name: $('#pName').value.trim() || Store.data.profile.name, startLevel: lv, rate: +$('#pRate').value }); Store.save(); toast('Сохранено'); route(); };
     $('#pExport').onclick = () => Cloud.saveFile(`klar-progress-${today()}.json`, JSON.stringify(Store.data));
     $('#pImport').onchange = e => { const f = e.target.files[0]; if (f) f.text().then(t => { try { Store.data = Object.assign(Store.defaults(), JSON.parse(t)); Store.save(); toast('Прогресс загружен'); route(); } catch (err) { toast('Файл не подходит'); } }); };

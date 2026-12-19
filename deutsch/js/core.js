@@ -162,7 +162,8 @@ const Audio = {
   score(v) {
     const id = (v.name + ' ' + (v.voiceURI || '')).toLowerCase(); let s = 0;
     if (/de[-_]de/i.test(v.lang)) s += 10; else if (/de[-_](at|ch)/i.test(v.lang)) s += 4;
-    if (/premium/.test(id)) s += 60; else if (/enhanced|erweitert|verbessert|natural|neural|online/.test(id)) s += 40;
+    if (/premium|преміум|премиум/.test(id)) s += 60; else if (/enhanced|erweitert|verbessert|natural|neural|online|улучш|покращ|amélior|mejorad|migliorat/.test(id)) s += 40;
+    else if (/\(.+\)/.test(v.name) && !/compact/.test(id)) s += 30; // iOS пишет качество в скобках на языке системы: «Markus (…)»
     if (/google/.test(id)) s += 20;
     if (/anna|helena|petra|markus|yannick|viktor|martin|katja|conrad|amala|seraphina|florian|vicki/.test(id)) s += 5;
     if (/eddy|flo\b|grandma|grandpa|oma|opa|reed|rocko|sandy|shelley|bad news|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|fred|junior|kathy|ralph/.test(id)) s -= 80;
@@ -174,20 +175,25 @@ const Audio = {
     const pick = () => {
       this.voices = speechSynthesis.getVoices().filter(v => /^de([-_]|$)/i.test(v.lang)).sort((a, b) => this.score(b) - this.score(a));
       const want = Store.data.profile && Store.data.profile.voice;
-      this.voice = (want && this.voices.find(v => v.voiceURI === want || v.name === want)) || this.voices[0] || null;
+      this.voice = (want && (this.voices.find(v => this.key(v) === want) || this.voices.find(v => v.voiceURI === want || v.name === want))) || this.voices[0] || null;
+      if (typeof this.onChange === 'function') this.onChange();
     };
-    pick(); speechSynthesis.onvoiceschanged = pick; setTimeout(pick, 800);
+    this.pick = pick;
+    pick(); speechSynthesis.addEventListener ? speechSynthesis.addEventListener('voiceschanged', pick) : (speechSynthesis.onvoiceschanged = pick);
+    [300, 800, 2000, 5000].forEach(t => setTimeout(pick, t)); // iPad отдаёт скачанные голоса не сразу
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) pick(); });
   },
+  key(v) { return [v.voiceURI, v.name, v.lang, v.localService ? 1 : 0].join('|'); }, // у обычного и улучшенного голоса iOS бывает одинаковое имя
   quality(v) { const s = this.score(v); return s >= 60 ? 'премиум' : s >= 40 ? 'улучшенный' : s >= 10 ? 'обычный' : 'не рекомендуется'; },
   say(text, rate) {
     if (!('speechSynthesis' in window)) { toast('Браузер не поддерживает озвучку'); return; }
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; if (this.voice) u.voice = this.voice;
+    const u = new SpeechSynthesisUtterance(text); u.lang = this.voice ? this.voice.lang : 'de-DE'; if (this.voice) u.voice = this.voice;
     u.rate = rate || Store.data.profile.rate || 0.9; speechSynthesis.speak(u);
   },
   sayMany(lines, rate) { // диалог: фразы подряд
     if (!('speechSynthesis' in window)) return; speechSynthesis.cancel();
-    lines.forEach(t => { const u = new SpeechSynthesisUtterance(t); u.lang = 'de-DE'; if (this.voice) u.voice = this.voice; u.rate = rate || Store.data.profile.rate || 0.9; speechSynthesis.speak(u); });
+    lines.forEach(t => { const u = new SpeechSynthesisUtterance(t); u.lang = this.voice ? this.voice.lang : 'de-DE'; if (this.voice) u.voice = this.voice; u.rate = rate || Store.data.profile.rate || 0.9; speechSynthesis.speak(u); });
   },
   canListen() { return !(typeof Cloud !== 'undefined' && Cloud.on) && !!(window.SpeechRecognition || window.webkitSpeechRecognition); },
   listen() {
