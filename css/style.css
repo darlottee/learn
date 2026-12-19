@@ -761,3 +761,4 @@ body.show-tr .wcard .ru-tr { display: block; }
 .bd-py .ru-tr { white-space: normal; }
 body.show-tr .bd-py .ru-tr { display: block; margin-left: 0; }
 .tr-btn.on { background: var(--lime); color: #000; border-color: var(--lime); }
+mark.ru-hl { color: var(--lime); background: rgba(200,240,101,.14); border-radius: 3px; padding: 0 1px; }

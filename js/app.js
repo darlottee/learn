@@ -185,7 +185,7 @@ function showWordPop(el) {
   pop.innerHTML = d ? `
     <div class="pop-zh">${w}</div><div class="pop-py">${d[0]} ${ruPyHtml(d[0])}</div><div class="pop-ru">${esc(d[1])}</div>
     <div class="row"><button class="btn sm ghost" data-say="${w}">▶ Звук</button>
-    <button class="btn sm ${inSrs ? 'ghost' : 'primary'}" id="popAdd">${inSrs ? '✓ В повторении' : '+ В повторение'}</button>${useHtml(w)}</div>
+    <button class="btn sm ${inSrs ? 'ghost' : 'primary'}" id="popAdd">${inSrs ? '✓ В повторении' : '+ В повторение'}</button>${trBtn()}${useHtml(w)}</div>
 `
     : `<div class="pop-zh">${w}</div><div class="pop-ru">Слова пока нет во встроенном словаре.</div>
     <div class="row"><button class="btn sm ghost" data-say="${w}">▶ Звук</button></div>`;
@@ -200,7 +200,7 @@ function showWordPop(el) {
 function closePop() { $$('.pop').forEach(p => p.remove()); }
 
 /* ---------- транскрипция русскими буквами (Палладий) ---------- */
-const trBtn = () => `<button class="btn ghost sm tr-btn${Store.data.profile.showTr ? ' on' : ''}" data-trt title="Чтение русскими буквами по системе Палладия">аб · по-русски</button>`;
+const trBtn = () => `<button class="btn ghost sm tr-btn${Store.data.profile.showTr ? ' on' : ''}" data-trt title="Транскрипция русскими буквами (система Палладия), ударная гласная — заглавная">транскрипция</button>`;
 function applyTr() { document.body.classList.toggle('show-tr', !!Store.data.profile.showTr); $$('.tr-btn').forEach(b => b.classList.toggle('on', !!Store.data.profile.showTr)); }
 /* ---------- общие обработчики ---------- */
 document.addEventListener('click', e => {

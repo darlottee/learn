@@ -1,7 +1,7 @@
 /* =====================================================================
    ZHI 中 — транскрипция русскими буквами по системе Палладия:
-   nǐ hǎo → ни хао, xuéxiào → сюэсяо. Ударения в китайском нет —
-   вместо него тон, его показывает пиньинь.
+   nǐ hǎo → нИ хАо, xuéxiào → сюэсЯо. Заглавная — ударная гласная:
+   в слове ударен последний слог с тоном, слог с лёгким тоном — нет.
    ===================================================================== */
 const PALL = (function () {
   const INI = { zh: 'чж', ch: 'ч', sh: 'ш', b: 'б', p: 'п', m: 'м', f: 'ф', d: 'д', t: 'т', n: 'н', l: 'л', g: 'г', k: 'к', h: 'х', j: 'цз', q: 'ц', x: 'с', r: 'ж', z: 'цз', c: 'ц', s: 'с' };
@@ -42,17 +42,44 @@ const PALL = (function () {
     return best[0];
   }
   // после -н (финаль -ng) перед гласной — ъ: péngyou → пэнъю, Cháng'ān → чанъань
-  const glue = a => a.reduce((acc, x) => acc + (/н$/.test(acc) && /^[аоэуияеёю]/.test(x) ? 'ъ' : '') + x, '');
-  function part(raw) {
-    let p = plain(raw); if (!p) return ''; if (SOLO[p]) return SOLO[p];
+  const glue = a => a.reduce((acc, x) => acc + (/н$/.test(acc) && /^[аоэуияеёю]/i.test(x) ? 'ъ' : '') + x, '');
+  // буквы слога с тоном: «xué» → p = 'xue', тон на 'e'
+  function letters(raw) {
+    let p = '', toned = [];
+    for (const c of raw.toLowerCase()) {
+      const d = c.normalize('NFD'); let base = d[0];
+      if (c === 'ü' || d.includes('\u0308')) base = 'v';
+      if (!/[a-z]/.test(base)) continue;
+      p += base; toned.push(/[\u0300\u0301\u0304\u030C]/.test(d));
+    }
+    return { p, toned };
+  }
+  const CAND = { a: 'ая', e: 'эе', o: 'оё', i: 'иы', u: 'ую', v: 'ю' }, CV = /[аеёиоуыэюя]/;
+  function syls(raw) { // [{cy, tone}]
+    let { p, toned } = letters(raw); if (!p) return [];
+    if (SOLO[p]) return [{ cy: SOLO[p], tone: toned.some(Boolean), tv: '' }];
     let er = false; // эризация: wánr, yìdiǎnr
     if (p.length > 2 && p.endsWith('r') && !split(p) && split(p.slice(0, -1))) { er = true; p = p.slice(0, -1); }
-    const ss = split(p);
-    return ss ? glue(ss.map(s => SYL[s])) + (er ? 'р' : '') : raw;
+    const ss = split(p); if (!ss) return [{ cy: raw, tone: false, tv: '' }];
+    let k = 0;
+    const out = ss.map(s => { const t = toned.slice(k, k + s.length); const j = t.indexOf(true); k += s.length; return { cy: SYL[s], tone: j >= 0, tv: j >= 0 ? s[j] : '' }; });
+    if (er) out[out.length - 1].cy += 'р';
+    return out;
   }
-  const SEP = /^[\s,，.。!?！？…·\-—/]*$/;
-  // «xuéxiào» → «сюэсяо»; пробелы и знаки сохраняются, апостроф — граница слога
-  const word = py => String(py).split(/([\s,，.。!?！？…·\-—/]+)/).map(ch => SEP.test(ch) ? ch : glue(ch.split(/['’]/).map(part))).join('');
+  function upVowel(x) { // заглавная — гласная, на которой в пиньине знак тона
+    const vs = [...x.cy].map((c, i) => [c, i]).filter(([c]) => CV.test(c)); if (!vs.length) return x.cy;
+    const hit = vs.find(([c]) => (CAND[x.tv] || '').includes(c)) || vs[vs.length - 1];
+    return x.cy.slice(0, hit[1]) + hit[0].toUpperCase() + x.cy.slice(hit[1] + 1);
+  }
+  // слово: ударный — последний слог с тоном (zhīdào → чжидАо), слог с лёгким тоном безударный (xièxie → сЕсе, péngyou → пЭнъю)
+  function chunk(ch) {
+    const ss = ch.split(/['’]/).flatMap(syls); if (!ss.length) return '';
+    let st = -1; ss.forEach((x, i) => { if (x.tone) st = i; }); if (st < 0) st = 0;
+    return glue(ss.map((x, i) => i === st ? upVowel(x) : x.cy));
+  }
+  const SEP = /^[\s,，.。!?！？…·\-—/:：;；“”"«»()（）]*$/;
+  // «xuéxiào» → «сюэсЯо»; пробелы и знаки сохраняются, апостроф — граница слога
+  const word = py => String(py).split(/([\s,，.。!?！？…·\-—/:：;；“”"«»()（）]+)/).map(ch => SEP.test(ch) ? ch : chunk(ch)).join('');
   return { word, split, SYL };
 })();
 const ruZh = w => { const e = typeof DICT !== 'undefined' && DICT[w]; return e && e[0] ? PALL.word(e[0]) : ''; };

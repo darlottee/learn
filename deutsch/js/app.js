@@ -75,7 +75,7 @@ function useHtml(l) { // фраза с выделенным словом, пер
 function closePop() { $$('.pop').forEach(p => p.remove()); }
 
 /* транскрипция русскими буквами: одна кнопка включает её во всех словах; выбор запоминается */
-const trBtn = () => `<button class="btn ghost sm tr-btn${Store.data.profile.showTr ? ' on' : ''}" data-trt title="Транскрипция русскими буквами, ударная гласная — заглавная">аб · транскрипция</button>`;
+const trBtn = () => `<button class="btn ghost sm tr-btn${Store.data.profile.showTr ? ' on' : ''}" data-trt title="Транскрипция русскими буквами, ударная гласная — заглавная">транскрипция</button>`;
 function applyTr() { document.body.classList.toggle('show-tr', !!Store.data.profile.showTr); $$('.tr-btn').forEach(b => b.classList.toggle('on', !!Store.data.profile.showTr)); }
 document.addEventListener('click', e => {
   const trt = e.target.closest('[data-trt]'); if (trt) { e.stopPropagation(); Store.data.profile.showTr = !Store.data.profile.showTr; Store.save(); applyTr(); return; }
@@ -523,7 +523,7 @@ Object.assign(PAGES, {
       <section><div class="row"><input class="field" id="dq" placeholder="Поиск: слово или перевод" style="max-width:340px"><button class="btn red" id="dCards">Карточки: 20 слов ${arrow}</button></div><div class="cbox" id="dBox"></div><div id="dRes"></div></section>
       ${groups.map(([id, ws, xs]) => `<section class="dgroup" data-l="${id}"><h4 class="label"><a href="#/lesson/${id}">Урок ${lessonNo(id)} · ${esc(LESSONS[id].title)}</a> <span class="muted">· ${ws.length} слов${xs.length ? ' + ' + xs.length + ' частотных' : ''}</span></h4>
         ${lessonOpened(id) ? wordTable(ws, id) + (xs.length ? `<button class="btn ghost" data-dx="${id}">Частотные слова (${xs.length})</button><div class="dx-tab"></div>` : '') : `<p class="muted small">🔒 Откроется, когда начнёте урок. <a href="#/lesson/${id}">Начать →</a></p>`}</section>`).join('')}
-      <section><p class="small muted">${nx ? 'Частотный словарь: отбор по частоте — wordfreq и Tatoeba; переводы проверены вручную. Формы слов — Викисловарь (CC BY-SA 4.0), примеры — Tatoeba (CC BY 2.0 FR) и собственные. ' : ''}Транскрипция русскими буквами (кнопка «аб · транскрипция», ударная гласная — заглавная): по произношению из Викисловаря (IPA, CC BY-SA 4.0, через kaikki.org); редкие слова без записи — по правилам чтения.</p></section></div>`;
+      <section><p class="small muted">${nx ? 'Частотный словарь: отбор по частоте — wordfreq и Tatoeba; переводы проверены вручную. Формы слов — Викисловарь (CC BY-SA 4.0), примеры — Tatoeba (CC BY 2.0 FR) и собственные. ' : ''}Транскрипция русскими буквами (кнопка «транскрипция», ударная гласная — заглавная): по произношению из Викисловаря (IPA, CC BY-SA 4.0, через kaikki.org); редкие слова без записи — по правилам чтения.</p></section></div>`;
   },
 });
 AFTER.dict = lvId => {
