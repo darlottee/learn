@@ -59,7 +59,8 @@ function gnoteHtml(id, num) {
 }
 function pinyinLine(t) { // пиньинь строки по словам
   const P = { '，': ',', '。': '.', '！': '!', '？': '?', '：': ':', '；': ';', '、': ',', '“': '“', '”': '”' };
-  const s = t.split(' ').map(w => /[一-鿿]/.test(w) ? (DICT[w] ? DICT[w][0] : '?') : (P[w] || w)).join(' ')
+  const arr = t.split(' ');
+  const s = arr.map((w, i) => /[一-鿿]/.test(w) ? tokPy(arr, i) : (P[w] || w)).join(' ')
     .replace(/ ([,.!?:;”])/g, '$1').replace(/“ /g, '“');
   return s.replace(/(^|[.!?“] *)([a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü])/g, (m, a, c) => a + c.toUpperCase());
 }
@@ -69,16 +70,90 @@ function grammarIn(line, ids) { // какие темы урока встреча
 }
 
 /* ---------- кликабельные слова ---------- */
+function toneOf(p) { // тон первого слога пиньиня
+  const c = (p || '').normalize('NFD').match(/[\u0304\u0301\u030c\u0300]/);
+  return c ? { '\u0304': 1, '\u0301': 2, '\u030c': 3, '\u0300': 4 }[c[0]] : 5;
+}
+const SUBJ = /^(我|你|您|他|她|它|我们|你们|他们|她们|咱们|大家|还|就|也|都|又|一定|先|可能|今天|明天|现在|以前|以后|时候|所以|但是|可是|必须|，)$/;
+function polyPy(arr, i, base) { // чтение многозначных иероглифов по соседним словам (得 děi/dé, 为 wèi, 着 zháo…)
+  const t = arr[i], p = arr[i - 1] || '', n = arr[i + 1] || '', n2 = arr[i + 2] || '';
+  if (t === '得') {
+    if (!p || SUBJ.test(p) || PUNCT.test(p)) return n === '了' ? 'dé' : 'děi';
+    if (n === '了' && (/^[零一二三四五六七八九十百千万两第]/.test(n2) || /^(冠军|奖|病|感冒|重感冒)$/.test(n2) || /奖$/.test(n2))) return 'dé';
+    if (p === '不' && (!n || PUNCT.test(n) || /^(啊|呀|的|吗|呢)$/.test(n))) return 'dé';
+  }
+  if (t === '为') return /^(主|止|准)$/.test(n) || /(化|成|作|认|以|改|称|视|选)$/.test(p) || arr.slice(Math.max(0, i - 6), i).includes('以') ? 'wéi' : 'wèi';
+  if (t === '了' && p === '不' && !PUNCT.test(n) && n !== '吗' && n !== '吧') return 'liǎo';
+  if (t === '了' && p === '得' && arr[i - 2] && !SUBJ.test(arr[i - 2]) && !PUNCT.test(arr[i - 2]) && (!n || n === '吗' || PUNCT.test(n))) return 'liǎo';
+  if (t === '着' && (p === '不' || p === '得' || (['睡','找','猜'].includes(p) && n === '了'))) return 'zháo';
+  if (t === '干' && p === '不' && /^(都|也|就|什么|工作|活)$/.test(arr[i - 2] || '')) return 'gàn';
+  if (t === '干' && (/^(又|很|太|真|不|比较|特别|非常|最|更|这么|那么|容易|晒|吹)$/.test(p) || /^(干|干净)$/.test(n))) return 'gān';
+  if (t === '量' && /^(总|产|数|质|重|大|能|流|含|销|用|储|雨|运|少|适|资源)$/.test(p) || (p === '的' && (!n || PUNCT.test(n)))) return 'liàng';
+  if (t === '调' && /^(高|低|好|整|节|皮)$/.test(n)) return 'tiáo';
+  if (t === '干' && n === '了' && /^(如果|一些|河|湖|井|快|早就)$/.test(p)) return 'gān';
+  if (t === '重' && /^(来|新|复|做|写|修|建|演|读|播|装|选|开|返|游|逢)$/.test(n)) return 'chóng';
+  if (t === '只' && (/^[零一二两三四五六七八九十百千万几这那每多]+$/.test(p))) return 'zhī';
+  if (t === '还' && (/^(钱|书)$/.test(n) || (n === '给' && (arr.slice(Math.max(0, i - 6), i).includes('把') || /^(要|去|得|该|会|能|没|没有|不|已经|马上|按时|及时|就)$/.test(p))))) return 'huán';
+  if (t === '假' && (/^(天|周|星期|个|月|年|放|请|休|病|产|暑|寒|长)$/.test(p) || /(天|星期|个月)$/.test(p) || n === '期')) return 'jià';
+  if (t === '空' && (/^(话|气|中|心|空)$/.test(n) || /^(夜|天|星|太|高|上|挖|空)$/.test(p))) return 'kōng';
+  if (t === '假' && p === '了' && /^(请|放|休)$/.test(arr[i - 2] || '')) return 'jià';
+  if (t === '处' && /^(远|到|各|住|深|何|此|别|多|一|两|几|高|低|好|坏|长|短|用|益|害|有害|无|难|之|心|痛)$/.test(p)) return 'chù';
+  if (t === '背' && /^(着|起|上|包|到|在)$/.test(n)) return 'bēi';
+  if (t === '种' && !/^([零一二三四五六七八九十百千两几这那哪每多各]|这么|那么)$/.test(p) && (/^(树|花|菜|地|了|过|着|粮食|水果|苹果|的|不|出|下去|棉花|草|庄稼|水稻|回来|活)$/.test(n) || !n || PUNCT.test(n) || p === '用来' || p === '来' || p === '换')) return 'zhòng';
+  if (t === '长' && (/^(大|高|在|出|成|出来|起来)$/.test(n) || p === '难' || (n === '得' && n2 !== '多'))) return 'zhǎng';
+  return base;
+}
+function tokPy(arr, i) { // пиньинь слова с изменением тона 一 и 不 перед следующим слогом
+  const t = arr[i], base = polyPy(arr, i, DICT[t] ? DICT[t][0] : (numPy(t) || '?'));
+  if (t !== '一' && t !== '不') return base;
+  const nx = arr[i + 1], prev = arr[i - 1];
+  if (!nx || !/[一-鿿]/.test(nx) || !DICT[nx]) return base;
+  if (t === '一' && (prev === '第' || /^[零一二三四五六七八九十百千万]+$/.test(nx) || /^[零二三四五六七八九十]$/.test(prev || ''))) return base;
+  const tn = toneOf(DICT[nx][0]);
+  if (t === '不') return tn === 4 ? 'bú' : base;
+  return tn === 4 ? 'yí' : tn === 5 ? base : 'yì';
+}
 function tokHtml(tokens) {
   const arr = Array.isArray(tokens) ? tokens : tokens.split(' ');
-  return arr.map(t => {
+  return arr.map((t, i) => {
     if (t === '\n') return '<br>';
     if (PUNCT.test(t) || !/[一-鿿]/.test(t)) return `<span class="p">${esc(t)}</span>`;
-    if (DICT[t]) return `<span class="w" data-w="${t}"><ruby>${t}<rt>${DICT[t][0]}</rt></ruby></span>`;
+    if (DICT[t] || numPy(t)) return `<span class="w" data-w="${t}"><ruby>${t}<rt>${tokPy(arr, i)}</rt></ruby></span>`;
     return `<span class="w unk" data-w="${t}"><ruby>${t}<rt>?</rt></ruby></span>`;
   }).join('');
 }
+
+/* ---------- герои диалогов (Open Peeps, CC0 — openpeeps.com) ---------- */
+const CAST = {
+  anna: { name: 'Аня', zh: '安娜', sk: '#F6D7C3', tp: '#9CC9EE', hr: '#E8C07A', base: 'hoodie' },
+  max: { name: 'Марк', zh: '马克', sk: '#F2CDB4', tp: '#CFE3F7', hr: '#8B5A2B', base: 'buttonshirt' },
+  liming: { name: 'Ли Мин', zh: '李明', sk: '#EBC29B', tp: '#F4A259', hr: '#2B2B2B', base: 'buttonpocketshirt' },
+  wangfang: { name: 'Ван Фан', zh: '王芳', sk: '#F0C8A6', tp: '#E86A6A', hr: '#2B2B2B', base: 'tee' },
+  zhang: { name: 'Учитель Чжан', zh: '张老师', sk: '#E9C3A0', tp: '#7A8B99', hr: '#CFCFCF', base: 'shirtcoat' },
+  chen: { name: 'Менеджер Чэнь', zh: '陈经理', sk: '#EEC6A8', tp: '#2F4858', hr: '#2B2B2B', base: 'blazerblacktee' },
+};
+const POSE_BODY = { ex: 'explaining', cf: 'coffee', pd: 'polkadotjacket', tee: 'tee' };
+const isName = w => /^(李明|安娜|达莉娅|王|马克|王芳|张老师|陈经理|张|北京|莫斯科|俄罗斯|上海)$/.test(w) || (typeof ZH_NAMES !== 'undefined' && ZH_NAMES.includes(w));
+function peep(who, pose = 'b', face = 'smile', cls = '') {
+  const c = CAST[who]; if (!c) return '';
+  const body = pose === 'b' || !POSE_BODY[pose] ? c.base : POSE_BODY[pose];
+  return `<svg class="peep ${cls}" viewBox="184 210 940 1130" role="img" aria-label="${esc(c.name)}" style="--sk:${c.sk};--tp:${c.tp};--hr:${c.hr}"><use href="img/cast.svg#b-${body}"/><use href="img/cast.svg#h-${who}"/><use href="img/cast.svg#f-${face}"/></svg>`;
+}
+function picHtml(P) { // сцена из нескольких героев
+  return `<div class="pic-scene">${P.who.map(([w, p, f]) => `<figure>${peep(w, p, f)}<figcaption>${esc(CAST[w] ? CAST[w].name : w)}</figcaption></figure>`).join('')}</div>`;
+}
+function comicHtml(lines) { // диалог-комикс: аватар, облачко с репликой; собеседники по разные стороны
+  const side = {}; let n = 0;
+  return `<div class="comic">${lines.map(l => {
+    const play = `<button class="play sm" data-say="${esc(sentenceOf(l))}" aria-label="Прослушать">▶</button>`;
+    if (!l.who) return `<div class="c-nar">${play}<div><span class="zh">${tokHtml(l.t)}</span><div class="tr">${esc(l.ru)}</div></div></div>`;
+    if (!(l.who in side)) side[l.who] = n++ % 2 ? 'r' : 'l';
+    return `<div class="c-row ${side[l.who]}"><div class="c-ava">${peep(l.who, l.pose, l.face)}<span>${esc(CAST[l.who].name)}</span></div>
+      <div class="c-bub">${play}<div><span class="zh">${tokHtml(l.t)}</span><div class="tr">${esc(l.ru)}</div></div></div></div>`;
+  }).join('')}</div>`;
+}
 function textHtml(lines) {
+  if (lines.some(l => l.who)) return comicHtml(lines);
   return `<div class="text">${lines.map((l, k) => `
     <div class="line">
       <button class="play sm" data-say="${esc(sentenceOf(l))}" aria-label="Прослушать">▶</button>
@@ -96,14 +171,14 @@ function textControls(lines) {
 
 function showWordPop(el) {
   closePop();
-  const w = el.dataset.w; const d = DICT[w];
+  const w = el.dataset.w; const d = DICT[w] || (numPy(w) ? [numPy(w), 'число'] : null);
   const pop = document.createElement('div'); pop.className = 'pop';
   const inSrs = !!Store.data.srs[w];
   pop.innerHTML = d ? `
     <div class="pop-zh">${w}</div><div class="pop-py">${d[0]}</div><div class="pop-ru">${esc(d[1])}</div>
     <div class="row"><button class="btn sm ghost" data-say="${w}">▶ Звук</button>
-    <button class="btn sm ${inSrs ? 'ghost' : 'primary'}" id="popAdd">${inSrs ? '✓ В повторении' : '+ В повторение'}</button></div>
-    <a class="small muted" target="_blank" rel="noopener" href="https://bkrs.info/slovo.php?ch=${encodeURIComponent(w)}">Подробнее в БКРС ↗</a>`
+    <button class="btn sm ${inSrs ? 'ghost' : 'primary'}" id="popAdd">${inSrs ? '✓ В повторении' : '+ В повторение'}</button>${useHtml(w)}</div>
+`
     : `<div class="pop-zh">${w}</div><div class="pop-ru">Слова пока нет во встроенном словаре.</div>
     <div class="row"><button class="btn sm ghost" data-say="${w}">▶ Звук</button></div>
     <a class="small" target="_blank" rel="noopener" href="https://bkrs.info/slovo.php?ch=${encodeURIComponent(w)}">Открыть в БКРС ↗</a>`;
@@ -140,12 +215,28 @@ function pctLabel(p) { return p == null ? '—' : p + '%'; }
 function nextLesson() {
   const start = Store.data.profile.startLevel || 1;
   const order = lessonOrder().filter(id => LESSONS[id].level >= start);
-  return order.find(id => !Store.lessonState(id).done) || order[0] || lessonOrder()[0];
+  return order.find(id => !lessonFull(id)) || order[0] || lessonOrder()[0];
 }
-function lessonPct(id) { // доля пройденного: 4 навыка + итоговый тест
-  const st = Store.lessonState(id); if (st.done) return 100;
-  const parts = ['reading', 'listening', 'writing', 'speaking'].filter(x => st.sections[x] != null).length + (st.test != null ? 1 : 0);
-  return Math.round(parts / 5 * 100);
+function lessonPct(id) { // доля пройденного: 4 навыка; итоговый тест — отдельно, ✓ или ✗
+  const st = Store.lessonState(id);
+  return Math.round(['reading', 'listening', 'writing', 'speaking'].filter(x => st.sections[x] != null).length / 4 * 100);
+}
+const testOk = id => (Store.lessonState(id).test || 0) >= 80;
+const testMark = id => Store.lessonState(id).test == null ? 'тест —' : testOk(id) ? 'тест ✓' : 'тест ✗';
+const lessonFull = id => lessonPct(id) === 100 && testOk(id);
+const levelOf = id => LEVELS.find(l => l.lessons.includes(id)) || LEVELS.find(l => l.id === LESSONS[id].level);
+function ckptOf(id) { // контрольная точка после каждых двух уроков и в конце уровня
+  const lv = levelOf(id), i = lv.lessons.indexOf(id), last = i === lv.lessons.length - 1;
+  if (i < 0 || (i % 2 === 0 && !last)) return null;
+  const ids = i % 2 === 1 ? lv.lessons.slice(i - 1, i + 1) : [id];
+  const res = ids.map(x => (Store.data.checks[x] || []).slice(-1)[0]).filter(Boolean);
+  const p = res.length === ids.length ? Math.min(...res.map(r => r.pct)) : null;
+  return { ids, last, lv, pct: p, href: '#/check/lessons-' + ids.join(','), label: ids.length > 1 ? `уроки ${lessonNo(ids[0])}–${lessonNo(ids[1])}` : `урок ${lessonNo(ids[0])}` };
+}
+function ckptCard(c) {
+  const st = c.pct == null ? '' : c.pct >= 80 ? '<span class="vtag ok">✓ ' + c.pct + '%</span>' : '<span class="vtag warn">↺ ' + c.pct + '%</span>';
+  return `<a class="ckpt" href="${c.href}"><small>Контрольная точка</small><b>Повторение: ${c.label}</b><span>Слова, грамматика и все четыре навыка этих уроков — чтобы ничего не забылось.</span>${st}</a>`
+    + (c.last ? `<a class="ckpt fin" href="#/check/level-${c.lv.id}"><small>Конец уровня</small><b>Повторение всего ${c.lv.code}</b><span>Все уроки уровня вперемешку. Затем — экзамен ${c.lv.code} в формате HSK.</span></a>` : '');
 }
 function vidCard(lid, k) { // урок как видео: заставка, крупный номер и название, полоска прогресса
   const L = LESSONS[lid], st = Store.lessonState(lid), pct = lessonPct(lid), nxt = nextLesson() === lid;
@@ -157,14 +248,14 @@ function vidCard(lid, k) { // урок как видео: заставка, кр
       <div class="vnum"><small>Урок</small><b>${pad2(k + 1)}</b></div>
       <div class="vtitle" lang="ru" style="font-size:${fs}cqw">${esc(L.ru)}</div>
       <span class="vseal" aria-hidden="true">课</span>
-      ${(() => { const m = Memory.status(lid).k; return m === 'forgot' || m === 'review' ? `<span class="vtag warn">↺ ${m === 'forgot' ? 'Забывается' : 'Повторить'}</span>` : st.done ? '<span class="vtag ok">✓ Пройден</span>' : nxt ? '<span class="vtag">▶ Дальше</span>' : ''; })()}
+      ${(() => { const m = Memory.status(lid).k; return m === 'forgot' || m === 'review' ? `<span class="vtag warn">↺ ${m === 'forgot' ? 'Забывается' : 'Повторить'}</span>` : lessonFull(lid) ? '<span class="vtag ok">✓ Пройден полностью</span>' : nxt ? `<span class="vtag">▶ Дальше (${pct}%)</span>` : ''; })()}
       <span class="vdur">${lessonNo(lid)}</span>
       <div class="vbar"><i style="width:${pct}%"></i></div>
     </div>
     <div class="vmeta"><span class="vava">${L.title.slice(0, 1)}</span><div>
       <b>${L.title} — ${esc(L.ru)}</b>
       <span>Урок ${lessonNo(lid)} · ${esc(L.topic)}</span>
-      <span>${newWords(lid).length} новых слов · ${pct ? `пройдено ${pct}%` : 'не начат'}</span>
+      <span>${newWords(lid).length} новых слов · ${pct ? `пройдено ${pct}%` : 'не начат'} · ${testMark(lid)}</span>
     </div></div>
   </a>`;
 }
@@ -182,7 +273,7 @@ const PAGES = {
     <section class="hero">
       <div class="blob"></div>
       <h1>Китайский для <span class="circled">жизни, работы${ellipse()}</span> и чтения настоящих статей</h1>
-      <div class="row"><a class="btn pill" href="#/lesson/${nl}">Продолжить: урок ${lessonNo(nl)} ${arrow}</a>
+      <div class="row"><a class="btn pill" href="#/lesson/${nl}">Дальше: урок ${lessonNo(nl)} (${lessonPct(nl)}%) ${arrow}</a>
       <a class="btn pill ghost" href="#/method">Как мы учимся</a></div>
     </section>
     <section class="home-recs">${focusHtml()}</section>
@@ -226,7 +317,7 @@ const PAGES = {
     return `<section class="hero welcome">
       <div class="blob"></div>
       <h1>Добро пожаловать в <span class="circled">ZHI 中${ellipse()}</span></h1>
-      <p class="lead">Китайский для жизни, работы и чтения статей. Шесть уровней HSK, конспект с подробной грамматикой в каждом уроке, четыре навыка в каждом уроке, интервальное повторение и сертификат после каждого уровня.</p>
+      <p class="lead">Китайский для жизни, работы и чтения статей. Девять уровней нового стандарта HSK 3.0, конспект с подробной грамматикой в каждом уроке, четыре навыка в каждом уроке, интервальное повторение и сертификат после каждого уровня.</p>
       <div class="form">
         <label>Как вас зовут?<input class="field" id="wName" placeholder="Имя и фамилия" autocomplete="name" value="${esc(nm)}"></label>
         <label>Имя латиницей — для сертификата на английском<input class="field" id="wNameEn" placeholder="Name Surname" value="${esc(nmEn)}"></label>
@@ -242,23 +333,31 @@ const PAGES = {
 
   placement() {
     return `<section class="page-head"><span class="eyebrow">Тест на уровень</span><h1>Определим ваш уровень</h1>
-      <p class="lead">Задания идут от HSK 1 к HSK 6. Если не знаете ответа — выбирайте наугад, это нормально. Результаты теста не влияют на статистику.</p></section>
+      <p class="lead">Задания идут от HSK 1 к HSK 9. Если не знаете ответа — выбирайте наугад, это нормально. Результаты теста не влияют на статистику.</p></section>
       <section id="placeRes"></section><section id="placeBox"></section>`;
   },
 
   method() {
     const P = [
-      ['Spaced repetition', 'Интервальное повторение', 'Каждое слово урока и весь словарь HSK 1–6 (≈5000 слов, раздел «Слова») попадают в колоду порциями. Алгоритм SM-2 показывает его через 1 → 3 → 7 → 15 → … дней. Ошибка в любом упражнении возвращает слово на сегодня.'],
+      ['Spaced repetition', 'Интервальное повторение', 'Каждое слово урока и весь словарь HSK 3.0 (11 000 слов, раздел «Слова») попадают в колоду порциями. Алгоритм SM-2 показывает его через 1 → 3 → 7 → 15 → … дней. Ошибка в любом упражнении возвращает слово на сегодня.'],
       ['Active recall', 'Активное припоминание', 'Карточки сначала скрывают ответ: вспомните сами, затем оцените себя. В упражнениях — набор иероглифов, диктант, сборка фраз вместо пассивного узнавания.'],
       ['Comprehensible input', 'Понятный ввод', 'Тексты на 90% из знакомых слов. Любое слово кликабельно: пиньинь, перевод, звук. Можно вставить свой текст — платформа разметит знакомые слова.'],
       ['Output practice', 'Практика речи', 'Письмо по чертам, перевод на китайский, шэдоуинг с распознаванием речи и подробный промт для разговора с ChatGPT по каждому уроку.'],
       ['Interleaving', 'Чередование', 'Итоговые тесты, экзамены и тренировки смешивают навыки: два задания одного типа подряд не идут.'],
       ['Adaptive learning', 'Адаптивность', 'Каждый ответ записывается по навыку и грамматической теме. Адаптивная тренировка собирается из ваших ошибок, слабого навыка и проблемной грамматики.'],
     ];
-    return `<section class="page-head"><h1>Как мы учимся</h1><p class="lead">Уровни HSK 1 → 6. Каждый урок проходит пять шагов, к любому можно вернуться.</p></section>
-    <section class="acc">${['Конспект: новые слова, подробная грамматика (что это, почему так, сборка по шагам, частые ошибки) и разбор текста строка за строкой', 'Карточки: каждое новое слово со звуком и пиньинем, затем короткая проверка и интервальное повторение', 'Чтение: текст урока, клик по слову, вопросы на понимание', 'Слушание: слова и фразы на слух, диктант', 'Письмо: прописи по чертам, сборка фраз, перевод на китайский', 'Говорение: шэдоуинг + промт для ChatGPT, оценка заносится в статистику', 'Итоговый тест: все навыки вперемешку, проходной балл 70%. После уровня — экзамен (75%) и сертификат PDF'].map((s, k) => `
+    return `<section class="page-head"><h1>Как мы учимся</h1><p class="lead">Уровни HSK 1 → 9 (стандарт HSK 3.0). Каждый урок проходит пять шагов, к любому можно вернуться.</p></section>
+    <section class="acc">${['Конспект: новые слова, подробная грамматика (что это, почему так, сборка по шагам, частые ошибки) и разбор текста строка за строкой', 'Карточки: каждое новое слово со звуком и пиньинем, затем короткая проверка и интервальное повторение', 'Чтение: текст урока, клик по слову, вопросы на понимание', 'Слушание: слова и фразы на слух, диктант', 'Письмо: прописи по чертам, сборка фраз, перевод на китайский', 'Говорение: шэдоуинг + промт для ChatGPT, оценка заносится в статистику', 'Итоговый тест: все навыки вперемешку, проходной балл 80%. После уровня — экзамен (80%) и сертификат PDF'].map((s, k) => `
       <div class="acc-item"><div class="acc-head static"><span class="num">${pad2(k)}</span><h3>${esc(s.split(':')[0])}</h3></div><div class="acc-note">${esc(s.split(':')[1])}</div></div>`).join('')}</section>
-    <section class="principles">${P.map(p => `<div class="pr"><b>${p[0]}</b><span>${p[1]}</span><p>${p[2]}</p></div>`).join('')}</section>`;
+    <section class="principles">${P.map(p => `<div class="pr"><b>${p[0]}</b><span>${p[1]}</span><p>${p[2]}</p></div>`).join('')}</section>
+    <section class="credits" id="credits"><h4 class="label">Источники и лицензии</h4>
+      <p class="small muted">Все тексты уроков, диалоги, задания, объяснения грамматики, синонимы и пробные экзамены написаны для ZHI; официальные списки HSK 3.0 используются только как контрольные перечни слов, грамматики и тем.</p>
+      <ul class="small muted">
+        <li>Списки слов, иероглифов, грамматики и тем HSK 3.0 — набор <a href="https://github.com/ofou/hsk" target="_blank" rel="noopener">ofou/hsk</a> (MIT), зеркало программы chinesetest.cn; прежний список HSK 2.0 — <a href="https://github.com/glxxyz/hskhsk.com" target="_blank" rel="noopener">hskhsk.com</a> (MIT). Русские переводы — ZHI.</li>
+        <li>Деление уровней 7–9 по частотности — <a href="https://github.com/rspeer/wordfreq" target="_blank" rel="noopener">wordfreq</a> (Apache 2.0; данные CC BY-SA 4.0).</li>
+        <li>Герои диалогов — <a href="https://www.openpeeps.com" target="_blank" rel="noopener">Open Peeps</a> Пабло Стэнли (CC0), сборка @opeepsfun/open-peeps (MIT).</li>
+        <li>Порядок черт — <a href="https://hanziwriter.org" target="_blank" rel="noopener">Hanzi Writer</a> (MIT), данные черт — Make Me a Hanzi (Arphic Public License); PDF-сертификаты — html2pdf.js (MIT).</li>
+      </ul></section>`;
   },
 
   level(id) {
@@ -267,7 +366,7 @@ const PAGES = {
     const allDone = lv.lessons.every(x => Store.lessonState(x).done);
     return `<section class="page-head"><span class="eyebrow">Уровень ${pad2(lv.id)}</span><h1>${lv.code} · ${lv.name}</h1><p class="lead">${esc(lv.desc)}</p></section>
     <section class="vids">
-      ${lv.lessons.map((lid, k) => vidCard(lid, k)).join('')}
+      ${lv.lessons.map((lid, k) => { const c = ckptOf(lid); return vidCard(lid, k) + (c ? ckptCard(c) : ''); }).join('')}
     </section>
     <section class="exam-block words-block">
       <div><span class="eyebrow">Словарь уровня</span><h2>${HSK[lv.id].length} слов ${lv.code}</h2>
@@ -276,12 +375,14 @@ const PAGES = {
     </section>
     <section class="exam-block">
       <div><span class="eyebrow">Итог уровня</span><h2>Экзамен ${lv.code}</h2>
-      <p>Около 28 заданий: все навыки из уроков уровня и слова ${lv.code} вперемешку. Проходной балл — 75%. После сдачи выдаётся именной сертификат в PDF.</p>
+      <p>Около 28 заданий: все навыки из уроков уровня и слова ${lv.code} вперемешку. Проходной балл — 80%. После сдачи выдаётся именной сертификат в PDF.</p>
       ${!allDone ? '<p class="muted small">Рекомендуем сначала пройти итоговые тесты всех уроков уровня.</p>' : ''}</div>
       <div class="row">
         <a class="btn pill ghost" href="#/check/level-${lv.id}">Что забылось на уровне?</a>
+        ${lv.id >= 4 ? `<a class="btn pill ghost" href="#/syn/${lv.id}">Синонимы HSK ${lv.id}</a>` : ''}
+        <a class="btn pill ghost" href="#/mock/${lv.id}">Пробный HSK + HSKK с таймером${(Store.data.mock || {})[lv.id] ? ((Store.data.mock[lv.id].ok) ? ' ✓' : ' ✗') : ''}</a>
         <a class="btn pill" href="#/exam/${lv.id}">${exam ? `Пересдать (лучший: ${exam.score}%)` : 'Сдать экзамен'} ${arrow}</a>
-        ${exam && exam.score >= 75 ? `<a class="btn pill red" href="certificate.html?level=${lv.id}" target="_blank">Сертификат PDF ${arrow}</a>` : ''}
+        ${exam && exam.score >= 80 ? `<a class="btn pill red" href="certificate.html?level=${lv.id}" target="_blank">Сертификат PDF ${arrow}</a>` : ''}
       </div>
     </section>`;
   },
@@ -310,7 +411,7 @@ const PAGES = {
         Прочитайте конспект сверху вниз — здесь объяснено всё, что встретится в тексте. Потом закрепите слова на карточках и переходите к упражнениям.</p>
       </div>
       <h2 class="n-h"><span>1</span>Новые слова</h2>
-      <div class="vocab">${nw.map(w => `<div class="v-row"><button class="play sm" data-say="${w}" aria-label="Прослушать">▶</button><span class="w zh" data-w="${w}">${w}</span><span class="py">${esc(py(w))}</span><span class="ru">${esc(tr(w))}</span></div>`).join('')}</div>
+      <div class="vocab">${nw.map(w => `<div class="v-row"><button class="play sm" data-say="${w}" aria-label="Прослушать">▶</button><span class="w zh" data-w="${w}">${w}</span><span class="py">${esc(py(w))}</span><span class="ru">${esc(tr(w))}</span>${useHtml(w, true)}</div>`).join('')}</div>
       <p class="small muted">Все слова урока уже добавлены в интервальное повторение. Нажмите на слово — откроется карточка со звуком.</p>
       <h2 class="n-h"><span>2</span>Иероглифы как формулы</h2>
       ${formulasHtml(id, L)}
@@ -335,6 +436,7 @@ const PAGES = {
           <div class="acc-body"><div class="mount"></div></div></div>`;
       }).join('')}
     </section>
+    ${ckptOf(id) ? `<section class="ckpt-box"><h4 class="label">Контрольная точка</h4>${ckptCard(ckptOf(id))}</section>` : ''}
     <nav class="pager">${k > 0 ? `<a href="#/lesson/${order[k - 1]}">← Урок ${lessonNo(order[k - 1])}</a>` : '<span></span>'}
       <a href="#/level/${L.level}">Все уроки уровня</a>
       ${k < order.length - 1 ? `<a href="#/lesson/${order[k + 1]}">Урок ${lessonNo(order[k + 1])} →</a>` : '<span></span>'}</nav>
@@ -363,7 +465,7 @@ const PAGES = {
         <p class="small">Встречается в уроках: ${used.map(l => `<a href="#/lesson/${l}">${lessonNo(l)} ${LESSONS[l].title}</a>`).join(' · ') || '—'}</p>
         <div class="row"><a class="btn pill" href="#/practice/grammar-${id}">Потренировать тему ${arrow}</a><a class="btn pill ghost" href="#/grammar">Все темы</a></div></section>`;
     }
-    return `<section class="page-head"><span class="eyebrow">Справочник</span><h1>Грамматика</h1><p class="lead">Любая тема доступна в любой момент. Красная метка — темы, где у вас были ошибки.</p></section>
+    return `<section class="page-head"><span class="eyebrow">Справочник</span><h1>Грамматика</h1><p class="lead">Любая тема доступна в любой момент. Красная метка — темы, где у вас были ошибки.</p><div class="row"><a class="btn pill ghost" href="#/syn">Синонимы 近义词 HSK 4–9: как не перепутать ${arrow}</a></div></section>
       ${LEVELS.map(l => l.id).map(lv => `<section><h4 class="label">HSK ${lv}</h4><div class="glist">${GRAMMAR.filter(g => g.level === lv).map(g => `<a class="gitem ${Store.data.grammarErr[g.id] ? 'err' : ''}" href="#/grammar/${g.id}"><b class="zh">${esc(g.title)}</b><span class="zh">${esc(g.struct)}</span>${Store.data.grammarErr[g.id] ? `<i>ошибок: ${Store.data.grammarErr[g.id]}</i>` : ''}</a>`).join('')}</div></section>`).join('')}
       <section><h4 class="label">Тематический указатель уроков</h4><div class="glist">${lessonOrder().map(l => `<a class="gitem" href="#/lesson/${l}"><b>${lessonNo(l)} <span class="zh">${LESSONS[l].title}</span></b><span>${LESSONS[l].ru} · ${LESSONS[l].topic}</span></a>`).join('')}</div></section>`;
   },
@@ -397,7 +499,7 @@ const PAGES = {
 
   exam(level) {
     const lv = LEVELS.find(l => l.id === +level); if (!lv || !lv.lessons.length) return notFound();
-    return `<section class="page-head"><span class="eyebrow">Экзамен</span><h1>${lv.code} · ${lv.name}</h1><p class="lead">Задания всех навыков вперемешку. Проходной балл — 75%. Не торопитесь: звук можно переслушать кнопкой ▶.</p></section><section id="examBox"><button class="btn pill" id="startExam">Начать экзамен ${arrow}</button></section>`;
+    return `<section class="page-head"><span class="eyebrow">Экзамен</span><h1>${lv.code} · ${lv.name}</h1><p class="lead">Задания всех навыков вперемешку. Проходной балл — 80%. Не торопитесь: звук можно переслушать кнопкой ▶.</p></section><section id="examBox"><button class="btn pill" id="startExam">Начать экзамен ${arrow}</button></section>`;
   },
 
   profile() {
@@ -424,7 +526,7 @@ const PAGES = {
         <div class="row"><button class="btn pill ghost" id="pExport">Скачать прогресс</button><label class="btn pill ghost">Загрузить прогресс<input type="file" id="pImport" accept=".json" hidden></label>
         <button class="btn pill ghost danger" id="pReset">Сбросить всё</button></div>
         <h4 class="label">Сертификаты</h4>
-        <div class="row">${LEVELS.map(l => { const e = Store.data.exams[l.id]; return e && e.score >= 75 ? `<a class="btn pill red" target="_blank" href="certificate.html?level=${l.id}">${l.code} ${arrow}</a>` : ''; }).join('') || '<span class="muted">Пока нет — сдайте экзамен уровня.</span>'}
+        <div class="row">${LEVELS.map(l => { const e = Store.data.exams[l.id]; return e && e.score >= 80 ? `<a class="btn pill red" target="_blank" href="certificate.html?level=${l.id}">${l.code} ${arrow}</a>` : ''; }).join('') || '<span class="muted">Пока нет — сдайте экзамен уровня.</span>'}
         <a class="btn pill ghost" target="_blank" href="certificate.html?level=1&preview=1">Пример сертификата ${arrow}</a></div>
       </section>`;
   },
@@ -435,6 +537,65 @@ function notFound() { return '<section class="page-head"><h1>Не найдено
 /* =====================================================================
    Разделы урока (монтируются при открытии аккордеона)
    ===================================================================== */
+/* ---------- письменное задание в формате HSK: связный текст с ключевыми словами ---------- */
+const hanCount = s => (s.match(/[一-鿿]/g) || []).length;
+function essayHtml(id) {
+  const E = LESSONS[id].essay; if (!E) return '';
+  const saved = (Store.data.essays || {})[id];
+  return `<h4 class="label">Шаг 3 · Короткий текст · как в письменной части HSK</h4>
+    <p class="q-ru">${esc(E.q)}</p>
+    <p class="muted">Напишите связный текст: ${E.min}–${E.max} иероглифов. Обязательно используйте: ${E.kw.map(k => `<b class="zh kw">${esc(k)}</b>`).join(' ')}</p>
+    <textarea class="field essay" rows="6" placeholder="写在这里……">${esc(saved ? saved.text : '')}</textarea>
+    <div class="essay-meta"><span class="ecount"></span><span class="ekw"></span></div>
+    <div class="row"><button class="btn pill" id="esCheck">Проверить</button><button class="btn pill ghost" id="esGive">Не помню — показать образец</button></div>
+    <div class="es-res"></div>
+    <div class="es-ans hidden">
+      <h4 class="label">Образец</h4>
+      <div class="line"><button class="play sm" data-say="${esc(E.a.replace(/\s+/g, ''))}" aria-label="Прослушать">▶</button>
+        <div><span class="zh">${tokHtml(E.a)}</span><div class="bd-py">${esc(pinyinLine(E.a))}</div><div class="bd-ru">${esc(E.ru)}</div></div></div>
+      <p class="muted small">Сравните с образцом: те же ли конструкции, нет ли пропущенных 的/了, верный ли порядок слов. Для подробной проверки отправьте свой текст ChatGPT-экзаменатору.</p>
+      <div class="row"><a class="btn pill ghost" id="esGpt" target="_blank" rel="noopener" href="#">Проверить у ChatGPT ${arrow}</a></div>
+      <p class="muted small">Как получилось?</p>
+      <div class="row"><button class="btn sm ghost" data-es="10">Почти как образец</button><button class="btn sm ghost" data-es="6">Есть ошибки</button><button class="btn sm ghost" data-es="2">Не получилось</button></div>
+    </div>`;
+}
+function essayMount(m, id, item) {
+  const E = LESSONS[id].essay; if (!E) return;
+  const ta = $('.essay', m), lv = LESSONS[id].level;
+  const upd = () => {
+    const t = ta.value, n = hanCount(t);
+    $('.ecount', m).innerHTML = `<b class="${n >= E.min && n <= E.max ? 'ok' : ''}">${n}</b> / ${E.min}–${E.max} иероглифов`;
+    $('.ekw', m).innerHTML = E.kw.map(k => `<span class="${t.includes(k) ? 'ok' : 'muted'}">${t.includes(k) ? '✓' : '·'} ${esc(k)}</span>`).join(' ');
+  };
+  let timer;
+  ta.oninput = () => {
+    upd(); clearTimeout(timer);
+    timer = setTimeout(() => { (Store.data.essays = Store.data.essays || {})[id] = { text: ta.value, ts: Date.now() }; Store.save(); }, 500);
+  };
+  upd();
+  const gpt = () => `Ты — экзаменатор HSK ${lv} (стандарт HSK 3.0). Задание: «${E.q}» Объём ${E.min}–${E.max} иероглифов, обязательные слова: ${E.kw.join(', ')}.
+Мой текст:
+${ta.value.trim() || '(текст не написан)'}
+Проверь как на экзамене: 1) выпиши каждую ошибку и исправление, объясни по-русски, почему так; 2) не используй в исправлениях слова выше HSK ${lv}; 3) оцени содержание, грамматику, лексику и связность; 4) в конце напиши «ИТОГ: X/10».`;
+  const show = () => { $('.es-ans', m).classList.toggle('hidden', false); $('#esGpt', m).href = 'https://chatgpt.com/?q=' + encodeURIComponent(gpt()); };
+  $('#esCheck', m).onclick = () => {
+    const t = ta.value, n = hanCount(t), ends = (t.match(/[。！？]/g) || []).length;
+    const rows = [
+      [n >= E.min && n <= E.max, `Объём: ${n} иероглифов (нужно ${E.min}–${E.max})`],
+      ...E.kw.map(k => [t.includes(k), `Слово ${k}`]),
+      [ends >= 3, 'Несколько законченных предложений (。)'],
+    ];
+    $('.es-res', m).innerHTML = `<ul class="checklist">${rows.map(([ok, s]) => `<li class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'} ${esc(s)}</li>`).join('')}</ul>`;
+    (Store.data.essays = Store.data.essays || {})[id] = { text: t, ts: Date.now() }; Store.save(); show();
+  };
+  $('#esGive', m).onclick = () => { show(); $('#esGive', m).style.display = 'none'; };
+  $$('[data-es]', m).forEach(btn => btn.onclick = () => {
+    const v = +btn.dataset.es; Store.addPoints('writing', v, 10, id);
+    const st = Store.lessonState(id); st.sections.writing = Math.max(st.sections.writing || 0, v * 10); Store.save(); refreshScore(item, st.sections.writing);
+    $$('[data-es]', m).forEach(x => x.disabled = true); btn.classList.add('on'); toast('Оценка учтена в письме');
+  });
+}
+
 const MOUNT = {
   cards(item) {
     const id = item.dataset.lesson; const L = LESSONS[id]; const m = $('.mount', item);
@@ -464,7 +625,8 @@ const MOUNT = {
       <div class="row"><button class="btn pill" id="hzRun">Прописать все подряд ${arrow}</button></div>
       <div class="hzw-pad"></div>
       <h4 class="label">Шаг 2 · Сборка фраз и перевод</h4>
-      <p class="muted">Для набора иероглифов включите китайскую раскладку (pinyin IME).</p><div class="qbox"></div>`;
+      <p class="muted">Для набора иероглифов включите китайскую раскладку (pinyin IME).</p><div class="qbox"></div>${essayHtml(id)}`;
+    essayMount(m, id, item);
     let set = nc;
     const draw = () => {
       const w = Store.data.written || {}; const done = set.filter(c => w[c]).length;
@@ -482,15 +644,33 @@ const MOUNT = {
   speaking(item) {
     const id = item.dataset.lesson; const m = $('.mount', item); const prompt = gptPrompt(id);
     const log = Store.data.speak[id] || [];
-    m.innerHTML = `
-      <h4 class="label">Шаг 1 · Шэдоуинг</h4><p class="muted">Слушайте фразу и повторяйте за диктором. В Chrome, Edge и Safari речь распознаётся автоматически, а в любом браузере можно записать себя и сравнить с образцом.</p><div class="qbox"></div>
-      <h4 class="label">Шаг 2 · Разговор с ChatGPT по уроку</h4>
+    const P = LESSONS[id].pic;
+    m.innerHTML = `${P ? `
+      <h4 class="label">Опишите картинку · как в устном экзамене HSKK</h4>
+      ${picHtml(P)}
+      <p class="q-ru">${esc(P.q)}</p>
+      <p class="muted">Скажите вслух 2–3 фразы по-китайски, потом откройте образец и сравните.</p>
+      <div class="row"><button class="btn pill ghost" id="picShow">Показать образец</button></div>
+      <div class="pic-ans hidden"><div class="line"><button class="play sm" data-say="${esc(P.a.replace(/\s+/g, ''))}" aria-label="Прослушать">▶</button>
+        <div><span class="zh">${tokHtml(P.a)}</span><div class="bd-py">${esc(pinyinLine(P.a))}</div><div class="bd-ru">${esc(P.ru)}</div></div></div>
+        <p class="muted small">Как получилось?</p>
+        <div class="row"><button class="btn sm ghost" data-pic="10">Сказал(а) похоже</button><button class="btn sm ghost" data-pic="6">Частично</button><button class="btn sm ghost" data-pic="2">Не получилось</button></div></div>` : ''}
+      <h4 class="label">${P ? 'Шаг 2' : 'Шаг 1'} · Шэдоуинг</h4><p class="muted">Слушайте фразу и повторяйте за диктором. В Chrome, Edge и Safari речь распознаётся автоматически, а в любом браузере можно записать себя и сравнить с образцом.</p><div class="qbox"></div>
+      <h4 class="label">${P ? 'Шаг 3' : 'Шаг 2'} · Разговор с ChatGPT по уроку</h4>
       <p class="muted">Скопируйте промт и вставьте в ChatGPT (лучше — в голосовом режиме приложения, тогда тренируется и произношение). В конце ChatGPT выставит оценку «ИТОГ: X/10» — внесите её ниже, она пойдёт в статистику говорения.</p>
       <textarea class="field prompt" readonly rows="12">${esc(prompt)}</textarea>
       <div class="row"><button class="btn pill" id="cp">Скопировать промт</button><a class="btn pill ghost" target="_blank" rel="noopener" href="https://chatgpt.com/?q=${encodeURIComponent(prompt)}">Открыть в ChatGPT ${arrow}</a></div>
       <div class="row"><label class="inline">Оценка ChatGPT: <input class="field num" type="number" min="0" max="10" step="0.5" id="gs"> / 10</label><button class="btn pill ghost" id="gsSave">Сохранить</button></div>
       <p class="small muted">${log.length ? 'Разговоры: ' + log.map(x => `${new Date(x.ts).toLocaleDateString('ru-RU')} — ${x.score}/10`).join(' · ') : 'Разговоров по этому уроку пока не было.'}</p>`;
     runQuiz($('.qbox', m), Gen.speaking(id), { onDone: r => { Store.setSection(id, 'speaking', r.pct); refreshScore(item, r.pct); }, regen: () => Gen.speaking(id) });
+    if (P) {
+      $('#picShow', m).onclick = () => { $('.pic-ans', m).classList.remove('hidden'); $('#picShow', m).style.display = 'none'; };
+      $$('[data-pic]', m).forEach(btn => btn.onclick = () => {
+        const v = +btn.dataset.pic; Store.addPoints('speaking', v, 10, id);
+        const st = Store.lessonState(id); st.sections.speaking = Math.max(st.sections.speaking || 0, v * 10); Store.save(); refreshScore(item, st.sections.speaking);
+        $$('[data-pic]', m).forEach(x => x.disabled = true); btn.classList.add('on'); toast('Оценка учтена в говорении');
+      });
+    }
     $('#cp', m).onclick = () => { navigator.clipboard.writeText(prompt).then(() => toast('Промт скопирован'), () => { $('.prompt', m).select(); document.execCommand('copy'); toast('Промт скопирован'); }); };
     $('#gsSave', m).onclick = () => {
       const v = parseFloat($('#gs', m).value); if (isNaN(v) || v < 0 || v > 10) return toast('Введите оценку от 0 до 10');
@@ -502,12 +682,12 @@ const MOUNT = {
   },
   test(item) {
     const id = item.dataset.lesson; const m = $('.mount', item); const order = lessonOrder(); const nxt = order[order.indexOf(id) + 1];
-    m.innerHTML = `<p class="muted">Все навыки вперемешку. Проходной балл — 70%. Ошибки попадут в «Работу над ошибками», слова — в повторение.</p><div class="qbox"></div>`;
+    m.innerHTML = `<p class="muted">Все навыки вперемешку. Проходной балл — 80%. Ошибки попадут в «Работу над ошибками», слова — в повторение.</p><div class="qbox"></div>`;
     runQuiz($('.qbox', m), Gen.lessonTest(id), {
-      passAt: 70, regen: () => Gen.lessonTest(id), next: nxt ? ['Следующий урок →', '#/lesson/' + nxt] : null,
+      passAt: 80, regen: () => Gen.lessonTest(id), next: nxt ? ['Следующий урок →', '#/lesson/' + nxt] : null,
       onDone: r => {
-        const st = Store.lessonState(id); st.test = Math.max(st.test || 0, r.pct); if (r.pct >= 70) st.done = true; Memory.passed(id, r.pct); Store.save(); refreshScore(item, r.pct);
-        if (r.pct >= 70) toast('Урок пройден!');
+        const st = Store.lessonState(id); st.test = Math.max(st.test || 0, r.pct); if (r.pct >= 80) st.done = true; Memory.passed(id, r.pct); Store.save(); refreshScore(item, r.pct);
+        if (r.pct >= 80) toast('Урок пройден!');
       },
     });
   },
@@ -554,7 +734,7 @@ function refreshScore(item, p) { const s = $('.score', item); if (s) s.textConte
 /* ---------- промт для ChatGPT ---------- */
 function gptPrompt(id) {
   const L = LESSONS[id]; const lv = LEVELS.find(l => l.id === L.level);
-  const words = lessonTokens(id).filter(w => !/^(李明|安娜|达莉娅|王)$/.test(w));
+  const words = lessonTokens(id).filter(w => !isName(w));
   const gram = L.grammar.map(g => GRAMMAR.find(x => x.id === g));
   const weakG = Object.entries(Store.data.grammarErr).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([g]) => GRAMMAR.find(x => x.id === g)).filter(Boolean);
   const mistakesWords = Object.entries(Store.data.srs).filter(([, c]) => c.lapses > 0).sort((a, b) => b[1].lapses - a[1].lapses).slice(0, 8).map(([w]) => w);
@@ -613,7 +793,7 @@ function route() {
   let page = p && Object.prototype.hasOwnProperty.call(PAGES, p) ? p : 'home';
   if (!Store.data.profile.name && !['placement', 'account', 'teacher'].includes(page)) page = 'welcome';
   view().innerHTML = PAGES[page](a, parts[2]);
-  $$('.nav a').forEach(x => x.classList.toggle('active', x.dataset.p === page || (page === 'lesson' && x.dataset.p === 'level') || (page === 'topic' && x.dataset.p === 'topics') || (page === 'check' && x.dataset.p === 'progress') || (page === 'level' && x.dataset.p === 'home')));
+  $$('.nav a').forEach(x => x.classList.toggle('active', x.dataset.p === page || (page === 'lesson' && x.dataset.p === 'level') || (page === 'topic' && x.dataset.p === 'topics') || (page === 'check' && x.dataset.p === 'progress') || (page === 'level' && x.dataset.p === 'home') || (page === 'syn' && x.dataset.p === 'grammar') || (page === 'mock' && x.dataset.p === 'home')));
   window.scrollTo(0, 0);
   updateBadge();
   AFTER[page] && AFTER[page](a, parts[2]);
@@ -690,14 +870,14 @@ const AFTER = {
   },
   exam(level) {
     $('#startExam').onclick = () => runQuiz($('#examBox'), Gen.levelExam(+level), {
-      passAt: 75, regen: () => Gen.levelExam(+level),
+      passAt: 80, regen: () => Gen.levelExam(+level),
       onDone: r => {
         const prev = Store.data.exams[level];
         if (!prev || r.pct >= prev.score) {
           Store.data.exams[level] = { score: r.pct, date: Date.now(), certNo: prev && prev.certNo || `ZHI-${level}-${Date.now().toString(36).toUpperCase().slice(-6)}` };
           Store.save();
         }
-        if (r.pct >= 75) $('#examBox').insertAdjacentHTML('beforeend', `<div class="row"><a class="btn pill red" target="_blank" href="certificate.html?level=${level}">Получить сертификат PDF ${arrow}</a></div>`);
+        if (r.pct >= 80) $('#examBox').insertAdjacentHTML('beforeend', `<div class="row"><a class="btn pill red" target="_blank" href="certificate.html?level=${level}">Получить сертификат PDF ${arrow}</a></div>`);
       },
     });
   },
@@ -723,7 +903,7 @@ function srsSession(box, list) {
     const ivs = [0, 1, 2, 3].map(g => { const sim = { ...c }; const save = Store.data.srs[w]; Store.data.srs[w] = sim; const s = Store.save; Store.save = () => {}; SRS.grade(w, g); const iv = Store.data.srs[w].iv; Store.data.srs[w] = save; Store.save = s; return g === 0 ? '<1 мин' : iv + ' дн'; });
     box.innerHTML = `<div class="quiz card"><div class="quiz-top"><span class="tag">Карточки</span><span class="muted">осталось ${queue.length}</span></div>
       <div class="q-body">${front}</div>
-      <div class="back hidden"><div class="q-zh big">${w}</div><div class="pinyin">${py(w)}</div><div class="q-ru">${esc(tr(w))}</div><button class="btn sm ghost" data-say="${w}">▶</button></div>
+      <div class="back hidden"><div class="q-zh big">${w}</div><div class="pinyin">${py(w)}</div><div class="q-ru">${esc(tr(w))}</div><div class="row"><button class="btn sm ghost" data-say="${w}">▶</button>${useHtml(w)}</div></div>
       <div class="q-actions"><button class="btn primary" id="show">Показать ответ</button>
       <div class="grades hidden">${['Не помню', 'Трудно', 'Хорошо', 'Легко'].map((t, g) => `<button class="btn grade g${g}" data-g="${g}">${t}<small>${ivs[g]}</small></button>`).join('')}</div></div></div>`;
     if (mode === 'audio') setTimeout(() => Audio.say(w), 200);

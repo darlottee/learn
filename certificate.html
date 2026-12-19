@@ -67,6 +67,7 @@
 <script src="js/data.js"></script>
 <script src="js/content.js"></script>
 <script src="js/hsk.js"></script>
+<script src="js/lessons3.js"></script>
 <script src="js/core.js"></script>
 <script src="js/cloud.js"></script>
 <script src="vendor/html2pdf.bundle.min.js"></script>
@@ -78,13 +79,13 @@
   const lv = LEVELS.find(l => l.id === level) || LEVELS[0];
   function render() {
   const exam = Store.data.exams[level];
-  const earned = exam && exam.score >= 75;
-  const LEVEL_EN = { 1: 'Beginner', 2: 'Elementary', 3: 'Pre-Intermediate', 4: 'Intermediate', 5: 'Advanced', 6: 'Professional' };
+  const earned = exam && exam.score >= 80;
+  const LEVEL_EN = { 1: 'Beginner', 2: 'Elementary', 3: 'Pre-Intermediate', 4: 'Intermediate', 5: 'Upper-Intermediate', 6: 'Advanced', 7: 'Superior I', 8: 'Superior II', 9: 'Superior III' };
   const FIELD_EN = { 'Жизнь': 'Everyday Life', 'Медицина': 'Medicine', 'Нейробиология': 'Neuroscience', 'Бизнес': 'Business', 'Госуправление': 'Public Administration' };
 
   if (!earned && !preview) {
     document.querySelector('.bar').style.display = 'none';
-    document.getElementById('root').innerHTML = `<div class="locked">Сертификат ${lv.code} откроется после сдачи экзамена уровня на 75% и выше.<br><br>
+    document.getElementById('root').innerHTML = `<div class="locked">Сертификат ${lv.code} откроется после сдачи экзамена уровня на 80% и выше.<br><br>
       <a href="index.html#/exam/${level}">Перейти к экзамену</a> · <a href="certificate.html?level=${level}&preview=1">Посмотреть, как он выглядит</a></div>`;
   } else {
     document.querySelector('.bar').style.display = '';

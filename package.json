@@ -5,7 +5,7 @@
   "description": "ZHI 中 — платформа для изучения китайского HSK 1–6",
   "scripts": {
     "start": "node server/server.js",
-    "build": "python3 tools/build_content.py && python3 tools/build_hsk.py"
+    "build": "python3 tools/build_content.py && python3 tools/build_hsk3.py"
   },
   "engines": { "node": ">=18" }
 }

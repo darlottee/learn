@@ -1,5 +1,5 @@
 /* =====================================================================
-   ZHI 中 — словарь HSK 1–6 (≈5000 слов): изучение порциями, повторение,
+   ZHI 中 — словарь HSK 3.0 (11 000 слов): изучение порциями, повторение,
    тесты по словам уровня. Слова идут от самых частотных к редким.
    ===================================================================== */
 
@@ -68,7 +68,7 @@ Object.assign(PAGES, {
     if (lv) return wordsLevelPage(+lv);
     const all = LEVELS.map(l => ({ l, s: HSKW.stats(l.id) }));
     const deck = all.reduce((a, x) => a + x.s.deck, 0); const learned = all.reduce((a, x) => a + x.s.learned, 0);
-    return `<section class="page-head"><span class="eyebrow">Словарь HSK 1–6 · ${HSKW.cumulative(6)} слов</span><h1>Слова</h1>
+    return `<section class="page-head"><span class="eyebrow">Словарь HSK 3.0 · ${HSKW.cumulative(9)} слов</span><h1>Слова</h1>
       <p class="lead">Полный официальный список слов HSK. Внутри уровня слова идут от самых частотных к редким. Учите порциями по 5–20 слов: карточки → проверка → интервальное повторение. У вас в повторении ${deck} слов, выучено ${learned}.</p></section>
       <section class="acc">${all.map(({ l, s }) => `<div class="acc-item"><a class="acc-head" href="#/words/${l.id}"><span class="num grad">${pad2(l.id)}</span><span class="label-sm">${l.code}</span>
         <h3>${s.total} слов <small>в повторении ${s.deck} · выучено ${s.learned} · всего к ${l.code}: ${HSKW.cumulative(l.id)}</small></h3>${arrow}</a>
@@ -141,7 +141,7 @@ function learnSession(box, lv, words, opts = {}) {
     box.innerHTML = `<div class="quiz card"><div class="quiz-top"><span class="tag">${esc(opts.tag || 'Новые слова · HSK ' + lv)}</span><span class="muted">${pad2(k + 1)} / ${pad2(words.length)}</span></div>
       <div class="bar"><i style="width:${k / words.length * 100}%"></i></div>
       <div class="q-body"><div class="q-zh huge">${w}</div><div class="pinyin">${esc(py(w))}</div><div class="q-ru">${esc(tr(w))}</div>
-        <div class="row"><button class="btn sm ghost" data-say="${w}">▶ Ещё раз</button><a class="small muted" target="_blank" rel="noopener" href="https://bkrs.info/slovo.php?ch=${encodeURIComponent(w)}">Примеры в БКРС ↗</a></div></div>
+        <div class="row"><button class="btn sm ghost" data-say="${w}">▶ Ещё раз</button>${useHtml(w)}</div></div>
       <div class="q-actions"><button class="btn ghost" id="lBack" ${k ? '' : 'disabled'}>←</button><button class="btn ghost" id="lKnow">Уже знаю</button><button class="btn primary" id="lNext">${k + 1 < words.length ? 'Дальше →' : 'Проверить себя →'}</button></div></div>`;
     setTimeout(() => Audio.say(w), 150);
     $('#lBack', box).onclick = () => { k--; card(); };

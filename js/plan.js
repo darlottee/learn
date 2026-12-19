@@ -119,7 +119,7 @@ function checkScope(scope) {
     const ids = fading.length ? fading : lessonOrder().filter(id => Store.data.lessons[id] && Store.data.lessons[id].last).sort((a, b) => (Memory.last(a) || 0) - (Memory.last(b) || 0)).slice(0, 6);
     return { ids, title: 'Что забылось', sub: ids.length ? 'Уроки, которые вы давно не открывали или проходили слабее всего.' : '' };
   }
-  if (scope === 'all') return { ids: lessonOrder(), title: 'Весь курс HSK 1–6', sub: 'По одному-два задания из каждого урока: быстрый срез всего, что вы знаете.' };
+  if (scope === 'all') return { ids: lessonOrder(), title: 'Весь курс HSK 1–9', sub: 'По одному-два задания из каждого урока: быстрый срез всего, что вы знаете.' };
   let m = scope.match(/^level-(\d)$/);
   if (m) { const lv = LEVELS.find(l => l.id === +m[1]); return lv ? { ids: lv.lessons, title: `${lv.code} · ${lv.name}`, sub: 'Все уроки уровня.' } : null; }
   m = scope.match(/^topic-(\w+)-(\d)$/);
@@ -132,7 +132,7 @@ function checkScope(scope) {
 /* ---------- промт ChatGPT по теме ---------- */
 function gptTopicPrompt(T, maxLv) {
   const ids = themeIds(T, maxLv); const lv = LEVELS.find(l => l.id === maxLv);
-  const words = [...new Set(ids.flatMap(id => lessonTokens(id)))].filter(w => DICT[w] && /[一-鿿]/.test(w) && !/^(李明|安娜|达莉娅|王)$/.test(w)).slice(-70);
+  const words = [...new Set(ids.flatMap(id => lessonTokens(id)))].filter(w => DICT[w] && /[一-鿿]/.test(w) && !isName(w)).slice(-70);
   const gram = [...new Set(ids.flatMap(id => LESSONS[id].grammar))].map(g => GRAMMAR.find(x => x.id === g)).filter(Boolean).slice(-10);
   const weakG = Object.entries(Store.data.grammarErr).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([g]) => GRAMMAR.find(x => x.id === g)).filter(Boolean);
   return `Ты — мой преподаватель китайского языка и партнёр по разговорной практике. Проведи разговорное занятие по теме «${T.name}» (${T.ru}).

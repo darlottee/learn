@@ -61,8 +61,9 @@ def load_existing():
 DUAL = {'喂': 'кормить (HSK 6)', '长': 'zhǎng — расти; старший (HSK 3)', '得': 'děi — нужно, придётся (HSK 4)',
         '等': 'ждать (HSK 2)', '过': 'переходить; проводить (время) (HSK 3)', '还': 'huán — возвращать (HSK 3)'}
 
-def main():
-    existing = load_existing()
+def build(existing=None):
+    """Возвращает (уровни HSK 2.0, слова для словаря, DUAL). Используется и build_hsk3.py."""
+    existing = existing if existing is not None else load_existing()
     ru = {}
     for f in sorted(HSK.glob('ru*.txt')):
         for n, line in enumerate(f.read_text().splitlines(), 1):
@@ -98,6 +99,10 @@ def main():
     # внутри уровня слова идут по частотности: сначала самые употребительные
     levels = {k: [w for _, w in sorted(v)] for k, v in levels.items()}
     if missing: sys.exit('Нет перевода: ' + ' '.join(missing))
+    return levels, new, seen, ru
+
+def main():
+    levels, new, seen, ru = build()
     unused = [w for w in ru if w not in seen]
     out = ['/* СГЕНЕРИРОВАНО tools/build_hsk.py — не редактировать вручную.',
            '   Полный словарь HSK 1–6 (HSK 2.0, официальный список 2012). Список слов: hskhsk.com (MIT). Переводы — ZHI. */',

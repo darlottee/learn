@@ -24,7 +24,7 @@ const Store = {
     };
   },
   load() {
-    try { this.data = Object.assign(this.defaults(), JSON.parse(localStorage.getItem(LS_KEY) || '{}')); }
+    try { const d = this.defaults(), raw = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); this.data = Object.assign(d, raw); this.data.profile = Object.assign(this.defaults().profile, raw.profile || {}); }
     catch (e) { this.data = this.defaults(); }
     return this.data;
   },

@@ -110,7 +110,7 @@ function runQuiz(root, questions, opts = {}) {
       ${q.audio ? `<button class="play big" data-say="${esc(q.audio)}" aria-label="Прослушать">▶</button>` : ''}
       ${q.prompt || ''}<div class="q-input"></div>
       <div class="q-fb"></div>
-      <div class="q-actions"><button class="btn red" id="qCheck">Проверить</button><button class="btn ghost hidden" id="qWhy">Почему так?</button></div>
+      <div class="q-actions"><button class="btn red" id="qCheck">Проверить</button><button class="btn ghost hidden" id="qWhy">Почему так?</button><button class="btn ghost" id="qGive">Не помню — показать ответ</button></div>
       <div class="why"></div></div>`;
     const inp = $('.q-input', root);
     if (q.type === 'mc') {
@@ -145,21 +145,23 @@ function runQuiz(root, questions, opts = {}) {
       $$('[data-self]', inp).forEach(b => b.onclick = () => { state.speak = b.dataset.self === '1'; $$('[data-self]', inp).forEach(x => x.classList.remove('on')); b.classList.add('on'); });
     }
     if (q.audio) setTimeout(() => Audio.say(q.audio), 250);
-    $('#qCheck', root).onclick = check;
+    $('#qCheck', root).onclick = () => check(false);
+    $('#qGive', root).onclick = () => check(true); // ответ и «почему так» всегда доступны; считается ошибкой и уходит в повторение
     $('#qWhy', root).onclick = () => $('.why', root).classList.toggle('on');
   };
-  const check = () => {
+  const check = (giveUp) => {
     const q = state.q;
     if (state.checked) { i++; return render(); }
     let ok = false;
-    if (q.type === 'mc') { const sel = $('.opt.sel', root); if (!sel) return toast('Выберите вариант'); ok = +sel.dataset.k === q.answer; $$('.opt', root).forEach(b => { if (+b.dataset.k === q.answer) b.classList.add('ok'); else if (b === sel) b.classList.add('bad'); }); }
+    if (giveUp) { if (q.type === 'mc') $$('.opt', root).forEach(b => { if (+b.dataset.k === q.answer) b.classList.add('ok'); }); }
+    else if (q.type === 'mc') { const sel = $('.opt.sel', root); if (!sel) return toast('Выберите вариант'); ok = +sel.dataset.k === q.answer; $$('.opt', root).forEach(b => { if (+b.dataset.k === q.answer) b.classList.add('ok'); else if (b === sel) b.classList.add('bad'); }); }
     else if (q.type === 'type' || q.type === 'dictation') { const g = $('#qText', root).value; if (!g.trim()) return toast('Введите ответ'); ok = q.answers.some(a => norm(a) === norm(g)); }
     else if (q.type === 'order') { if (state.order.length < q.tokens.length) return toast('Используйте все слова'); ok = norm(state.order.map(k => q.tokens[k]).join(' ')) === norm(q.answerText); }
     else if (q.type === 'speak') { if (state.speak === null) return toast('Проверьте произношение или оцените себя'); ok = state.speak; }
-    state.checked = true; results.push({ q, ok });
+    state.checked = true; results.push({ q, ok }); const gb = $('#qGive', root); if (gb) gb.style.display = 'none';
     if (!opts.noRecord) Store.record(q.skill, ok, q.lesson, { g: q.g, words: q.words, q: q.type === 'speak' ? null : q });
     const correct = q.type === 'mc' ? q.options[q.answer] : q.type === 'order' ? q.answerText : (q.answers || [])[0] || '';
-    $('.q-fb', root).innerHTML = `<div class="fb ${ok ? '' : 'bad'}"><b>${ok ? 'Верно' : 'Ошибка'}</b>${!ok && correct && q.type !== 'speak' ? `<div>Правильно: <b>${esc(correct)}</b></div>` : ''}
+    $('.q-fb', root).innerHTML = `<div class="fb ${ok ? '' : 'bad'}"><b>${ok ? 'Верно' : giveUp ? 'Ответ (вернётся в повторении)' : 'Ошибка'}</b>${!ok && correct && q.type !== 'speak' ? `<div>Правильно: <b>${esc(correct)}</b></div>` : ''}
       ${!ok && q.g ? `<div class="small">Тема: <a href="#/grammar/${q.g}" target="_blank">${esc((GRAMMAR.find(x => x.id === q.g) || {}).title || '')} ↗</a></div>` : ''}</div>`;
     if (q.why) { $('#qWhy', root).classList.remove('hidden'); $('.why', root).innerHTML = `<h5>Почему так</h5>${esc(q.why).replace(/\n/g, '<br>')}`; if (!ok) $('.why', root).classList.add('on'); }
     $('#qCheck', root).textContent = i + 1 < questions.length ? 'Далее →' : 'Результат';

@@ -4,9 +4,11 @@
    speaking / grammar / vocab) — так платформа видит, где трудности.
    ===================================================================== */
 
-const py = w => (DICT[w] ? DICT[w][0] : '');
+const NUM_PY = { 零: 'líng', 〇: 'líng', 一: 'yī', 二: 'èr', 两: 'liǎng', 三: 'sān', 四: 'sì', 五: 'wǔ', 六: 'liù', 七: 'qī', 八: 'bā', 九: 'jiǔ', 十: 'shí', 百: 'bǎi', 千: 'qiān', 万: 'wàn' };
+const numPy = w => /^[零〇一二两三四五六七八九十百千万]+$/.test(w) ? [...w].map(c => NUM_PY[c]).join('') : '';
+const py = w => (DICT[w] ? DICT[w][0] : numPy(w));
 const tr = w => (DICT[w] ? DICT[w][1] : '');
-const linePinyin = line => line.t.split(' ').filter(t => !PUNCT.test(t)).map(t => DICT[t] ? DICT[t][0] : t).join(' ');
+const linePinyin = line => line.t.split(' ').filter(t => !PUNCT.test(t)).map(t => py(t) || t).join(' ');
 
 function distractorWords(w, pool, n = 3) {
   const others = shuffle(pool.filter(x => x !== w && tr(x) !== tr(w)));
@@ -18,14 +20,14 @@ const Gen = {
   reading(id) {
     return LESSONS[id].read.map(r => ({
       type: 'mc', skill: 'reading', lesson: id, prompt: `<div class="q-ru">${esc(r.q)}</div>`,
-      options: r.o, answer: r.a, hint: 'Перечитайте текст урока — ответ в нём.',
+      options: r.o, answer: r.a, why: r.why, hint: r.why ? '' : 'Перечитайте текст урока — ответ в нём.',
     }));
   },
   readerQs(text) {
     return text.q.map(r => ({ type: 'mc', skill: 'reading', lesson: 'reader:' + text.id, prompt: `<div class="q-ru">${esc(r.q)}</div>`, options: r.o, answer: r.a }));
   },
   vocab(id, n = 6) {
-    const words = newWords(id).filter(w => !/^(李明|安娜|达莉娅|王)$/.test(w));
+    const words = newWords(id).filter(w => !isName(w));
     const pool = lessonTokens(id);
     return sample(words, n).map((w, i) => {
       const d = distractorWords(w, pool);
@@ -43,7 +45,7 @@ const Gen = {
   },
   listening(id, n = 6) {
     const L = LESSONS[id]; const pool = lessonTokens(id);
-    const words = newWords(id).filter(w => !/^(李明|安娜|达莉娅|王)$/.test(w));
+    const words = newWords(id).filter(w => !isName(w));
     const qs = [];
     sample(words, 2).forEach(w => qs.push({
       type: 'mc', skill: 'listening', lesson: id, words: [w], audio: w,
@@ -63,9 +65,14 @@ const Gen = {
       qs.push({
         type: 'mc', skill: 'listening', lesson: id, audio: sentenceOf(line), zhOptions: true,
         prompt: '<div class="q-sub">Прослушайте и выберите, какую фразу вы услышали</div>',
-        options: [sentenceOf(line), ...others.map(sentenceOf)], answer: 0,
+        options: [sentenceOf(line), ...others.map(sentenceOf)], answer: 0, explain: `${sentenceOf(line)} — ${line.ru}`,
       });
     });
+    if (L.v3) sample(L.read, 1).forEach(r => qs.push({ // как в экзамене HSK: весь диалог на слух и вопрос по нему
+      type: 'mc', skill: 'listening', lesson: id, audio: L.text.map(sentenceOf).join(''),
+      prompt: `<div class="q-sub">Прослушайте весь диалог и ответьте на вопрос</div><div class="q-ru">${esc(r.q)}</div>`,
+      options: r.o, answer: r.a, why: r.why,
+    }));
     sample(words.filter(w => w.length <= 3), 2).forEach(w => qs.push({
       type: 'dictation', skill: 'listening', lesson: id, words: [w], audio: w,
       prompt: '<div class="q-sub">Диктант: прослушайте и запишите слово иероглифами или пиньинем (тоны можно не ставить)</div>',
@@ -83,7 +90,7 @@ const Gen = {
         prompt: `<div class="q-sub">Соберите фразу из слов</div><div class="q-ru">${esc(line.ru)}</div>`, explain: `${toks.join('')} · ${linePinyin(line)}` });
     });
     L.tr.forEach(t => qs.push({ type: 'type', skill: 'writing', lesson: id, ru: t.ru, answers: t.zh.split('|'),
-      prompt: `<div class="q-sub">Переведите на китайский (иероглифами)</div><div class="q-ru">${esc(t.ru)}</div>`, explain: t.zh.split('|')[0] }));
+      prompt: `<div class="q-sub">Переведите на китайский (иероглифами)</div><div class="q-ru">${esc(t.ru)}</div>`, explain: t.zh.split('|')[0], why: t.why }));
     if (typeof HZ !== 'undefined') {
       const upto = lessonOrder().slice(0, lessonOrder().indexOf(id) + 1);
       const seenC = new Set(upto.flatMap(x => LESSONS[x].chars)), seenW = new Set(upto.flatMap(x => lessonTokens(x)));
@@ -112,7 +119,7 @@ const Gen = {
     return LESSONS[id].gap.map(g => ({
       type: 'mc', skill: 'grammar', lesson: id, g: g.g, zhOptions: true,
       prompt: `<div class="q-zh">${esc(g.q)}</div><div class="q-sub">${esc(g.ru)}</div>`,
-      options: g.o, answer: g.a, explain: `${g.q.replace('___', g.o[g.a])} — ${g.ru}`,
+      options: g.o, answer: g.a, explain: `${g.q.replace('___', g.o[g.a])} — ${g.ru}`, why: g.why,
     }));
   },
   speaking(id, n = 3) {
@@ -220,7 +227,7 @@ function runQuiz(root, questions, opts = {}) {
           <div class="q-input"></div>
         </div>
         <div class="q-feedback"></div>
-        <div class="q-actions"><button class="btn primary" id="qCheck">Проверить</button></div>
+        <div class="q-actions"><button class="btn primary" id="qCheck">Проверить</button><button class="btn ghost" id="qGive">Не помню — показать ответ</button></div>
       </div>`;
     const inp = $('.q-input', root);
     if (q.type === 'mc') {
@@ -284,14 +291,17 @@ function runQuiz(root, questions, opts = {}) {
       $$('[data-self]', inp).forEach(b => b.onclick = () => { state.speakResult = b.dataset.self === '1'; $$('[data-self]', inp).forEach(x => x.classList.remove('sel')); b.classList.add('sel'); });
     }
     if (q.audio) setTimeout(() => Audio.say(q.audio), 250);
-    $('#qCheck', root).onclick = check;
+    $('#qCheck', root).onclick = () => check(false);
+    $('#qGive', root).onclick = () => check(true); // ответ и «почему так» всегда доступны; засчитывается как ошибка и уходит в повторение
   };
 
-  const check = () => {
+  const check = (giveUp) => {
     const q = state.q;
     if (state.checked) { i++; return render(); }
     let ok = false; let given = '';
-    if (q.type === 'mc') {
+    if (giveUp) {
+      if (q.type === 'mc') $$('.opt', root).forEach(b => { if (+b.dataset.k === q.answer) b.classList.add('ok'); });
+    } else if (q.type === 'mc') {
       const sel = $('.opt.sel', root); if (!sel) return toast('Выберите вариант');
       ok = +sel.dataset.k === q.answer; given = q.options[+sel.dataset.k];
       $$('.opt', root).forEach(b => { if (+b.dataset.k === q.answer) b.classList.add('ok'); else if (b === sel) b.classList.add('bad'); });
@@ -310,7 +320,7 @@ function runQuiz(root, questions, opts = {}) {
       if (state.speakResult === null) return toast('Запишите себя или оцените самостоятельно');
       ok = state.speakResult;
     }
-    state.checked = true;
+    state.checked = true; const gb = $('#qGive', root); if (gb) gb.style.display = 'none';
     results.push({ q, ok, given });
     if (!opts.noRecord) {
       Store.record(q.skill, ok, q.lesson, { g: q.g, words: q.words, q: (q.type === 'hanzi' || q.type === 'speak') ? null : q });
@@ -321,9 +331,10 @@ function runQuiz(root, questions, opts = {}) {
     const gl = q.g ? GRAMMAR.find(x => x.id === q.g) : null;
     const correct = q.type === 'mc' ? q.options[q.answer] : q.type === 'order' ? q.answerText : q.type === 'type' || q.type === 'dictation' ? q.answers[0] + (q.pinyin ? ' · ' + q.pinyin : '') : '';
     fb.innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">
-      <b>${ok ? 'Верно' : 'Ошибка'}</b>
+      <b>${ok ? 'Верно' : giveUp ? 'Ответ (вернётся в повторении)' : 'Ошибка'}</b>
       ${!ok && correct ? `<div>Правильно: <span class="zh">${esc(correct)}</span></div>` : ''}
       ${q.explain ? `<div class="muted zh">${esc(q.explain)}</div>` : ''}
+      ${q.why ? `<div class="why"><b>Почему так:</b> ${esc(q.why)}</div>` : ''}
       ${!ok && gl ? `<div>Повторите тему: <a href="#/grammar/${gl.id}" target="_blank">${esc(gl.title)} ↗</a></div>` : ''}
       ${!ok && q.hint ? `<div class="muted">${esc(q.hint)}</div>` : ''}
     </div>`;

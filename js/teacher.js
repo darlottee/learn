@@ -18,7 +18,7 @@ function summaryTable(rows, linkOf) {
       <td>${s.next ? `урок ${lessonNo(s.next)}` : 'всё пройдено'}</td>
       ${Object.keys(SKILLS).map(k => skillCell(s.skills[k])).join('')}${skillCell(s.skills.grammar)}
       <td>${s.deck}<small>выучено ${s.learned}</small></td>
-      <td>${Object.entries(s.exams).map(([lv, sc]) => `<span class="${sc >= 75 ? 'ok' : 'bad'}">HSK${lv} ${sc}%</span>`).join(' ') || '—'}</td>
+      <td>${Object.entries(s.exams).map(([lv, sc]) => `<span class="${sc >= 80 ? 'ok' : 'bad'}">HSK${lv} ${sc}%</span>`).join(' ') || '—'}</td>
       <td>${s.weakest ? `<b class="bad">${SKILLS[s.weakest].ru}</b>` : '—'}</td>
       <td>${s.lastDay ? dateRu(s.lastDay) : '—'}<small>${s.active7}/7 дней</small></td></tr>`; }).join('')}</table></div>`;
 }
@@ -32,7 +32,7 @@ function studentDetail(name, d, back) {
     <section class="today-grid">
       <div class="tile"><span class="muted">Слова в повторении</span><b>${s.deck}</b><span>выучено ${s.learned} · к повторению ${s.due}</span></div>
       <div class="tile"><span class="muted">Словарь HSK</span><b>${Object.values(s.words).reduce((a, b) => a + b, 0)}</b><span>${LEVELS.map(l => `HSK${l.id}: ${s.words[l.id]}/${HSK[l.id].length}`).join(' · ')}</span></div>
-      <div class="tile"><span class="muted">Экзамены</span><b>${Object.values(s.exams).filter(x => x >= 75).length}</b><span>${Object.entries(s.exams).map(([lv, sc]) => `HSK ${lv}: ${sc}%`).join(' · ') || 'пока не сдавались'}</span></div>
+      <div class="tile"><span class="muted">Экзамены</span><b>${Object.values(s.exams).filter(x => x >= 80).length}</b><span>${Object.entries(s.exams).map(([lv, sc]) => `HSK ${lv}: ${sc}%`).join(' · ') || 'пока не сдавались'}</span></div>
       <div class="tile"><span class="muted">Ошибки в работе</span><b>${s.mistakes}</b><span>заданий в «Работе над ошибками»</span></div>
     </section>
     <section><h4 class="label">Проблемная грамматика</h4>${s.grammarTop.length ? `<div class="glist">${s.grammarTop.map(([g, n]) => { const G = GRAMMAR.find(x => x.id === g); return G ? `<a class="gitem err" href="#/grammar/${g}"><b class="zh">${esc(G.title)}</b><i>ошибок: ${n}</i></a>` : ''; }).join('')}</div>` : '<p class="muted">Ошибок по грамматике нет.</p>'}</section>
