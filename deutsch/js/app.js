@@ -358,14 +358,15 @@ function voiceBoxHtml() {
   const vs = Audio.voices; const cnt = {}; vs.forEach(v => cnt[v.name] = (cnt[v.name] || 0) + 1);
   const tail = v => { const u = v.voiceURI || ''; const m = u.match(/(compact|enhanced|premium|siri|eloquence)/i); return ' (' + (m ? m[1].toLowerCase() : (v.localService ? 'на устройстве' : 'онлайн') + ' · ' + (u.split(/[./:]/).filter(Boolean).slice(-2).join('.') || '?')) + ')'; };
   const lab = v => `${v.name}${cnt[v.name] > 1 ? tail(v) : ''} · ${v.lang} · ${Audio.quality(v)}`;
-  return `${vs.length ? `<select class="field" id="pVoice">${vs.map((v, i) => `<option value="${i}" ${Audio.voice === v ? 'selected' : ''}>${esc(lab(v))}</option>`).join('')}</select>` : '<p class="small muted">Немецкий голос не найден.</p>'}
+  return `<select class="field" id="pVoice"><option value="system" ${Audio.system || !vs.length ? 'selected' : ''}>Голос из настроек iPad (системный)</option>${vs.map((v, i) => `<option value="${i}" ${!Audio.system && Audio.voice === v ? 'selected' : ''}>${esc(lab(v))}</option>`).join('')}</select>${vs.length ? '' : '<p class="small muted">Отдельных немецких голосов браузер не показал — будет звучать голос из настроек устройства.</p>'}
     <div class="row"><button class="btn ghost" id="pVoiceRe">Обновить список голосов</button></div>
+    <p class="small muted"><b>Markus или другой скачанный голос не виден в списке?</b> Выберите «Голос из настроек iPad» и поставьте нужный голос немецким по умолчанию: Настройки → Универсальный доступ → Устное содержимое → Голоса → Немецкий → отметьте Markus. Тогда приложение говорит этим голосом.</p>
     <p class="small muted">Скачали новый голос (например, Markus улучшенный)? Настройки → Универсальный доступ → Устное содержимое → Голоса → Немецкий. Затем полностью закройте Safari или приложение (смахнуть вверх) и откройте снова — голос появится здесь с пометкой «улучшенный» или «премиум». Если не появился, нажмите «Обновить список голосов».</p>
     <details class="small muted"><summary>Все немецкие голоса устройства (${vs.length})</summary>${vs.map(v => `<div>${esc(v.name)} · ${esc(v.lang)} · ${esc(v.voiceURI)}${v.localService ? '' : ' · онлайн'}</div>`).join('') || 'нет'}</details>`;
 }
 function voiceBoxAfter() {
   const b = $('#pVoiceBox'); if (!b) return; b.dataset.n = Audio.voices.length;
-  const sel = $('#pVoice'); if (sel) sel.onchange = e => { const v = Audio.voices[+e.target.value]; if (!v) return; Audio.voice = v; Store.data.profile.voice = Audio.key(v); Store.save(); Audio.say('Guten Tag! So klingt diese Stimme.'); };
+  const sel = $('#pVoice'); if (sel) sel.onchange = e => { if (e.target.value === 'system') { Audio.system = true; Audio.voice = null; Store.data.profile.voice = 'system'; } else { const v = Audio.voices[+e.target.value]; if (!v) return; Audio.system = false; Audio.voice = v; Store.data.profile.voice = Audio.key(v); } Store.save(); Audio.say('Guten Tag! So klingt diese Stimme.'); };
   $('#pVoiceRe').onclick = () => { Audio.pick(); b.innerHTML = voiceBoxHtml(); voiceBoxAfter(); toast(`Немецких голосов: ${Audio.voices.length}`); };
 }
 /* карточки: слово → перевод → самооценка */

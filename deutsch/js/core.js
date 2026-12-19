@@ -176,7 +176,8 @@ const Audio = {
       const seen = new Set(); // iPad часто отдаёт один и тот же голос дважды — оставляем один
       this.voices = speechSynthesis.getVoices().filter(v => /^de([-_]|$)/i.test(v.lang)).filter(v => { const k = this.key(v); if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => this.score(b) - this.score(a));
       const want = Store.data.profile && Store.data.profile.voice;
-      this.voice = (want && (this.voices.find(v => this.key(v) === want) || this.voices.find(v => v.voiceURI === want || v.name === want))) || this.voices[0] || null;
+      this.system = want === 'system';
+      this.voice = this.system ? null : (want && (this.voices.find(v => this.key(v) === want) || this.voices.find(v => v.voiceURI === want || v.name === want))) || this.voices[0] || null;
       if (typeof this.onChange === 'function') this.onChange();
     };
     this.pick = pick;
@@ -189,12 +190,12 @@ const Audio = {
   say(text, rate) {
     if (!('speechSynthesis' in window)) { toast('Браузер не поддерживает озвучку'); return; }
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text); u.lang = this.voice ? this.voice.lang : 'de-DE'; if (this.voice) u.voice = this.voice;
+    const u = new SpeechSynthesisUtterance(text); u.lang = this.voice ? this.voice.lang : 'de-DE'; if (this.voice && !this.system) u.voice = this.voice;
     u.rate = rate || Store.data.profile.rate || 0.9; speechSynthesis.speak(u);
   },
   sayMany(lines, rate) { // диалог: фразы подряд
     if (!('speechSynthesis' in window)) return; speechSynthesis.cancel();
-    lines.forEach(t => { const u = new SpeechSynthesisUtterance(t); u.lang = this.voice ? this.voice.lang : 'de-DE'; if (this.voice) u.voice = this.voice; u.rate = rate || Store.data.profile.rate || 0.9; speechSynthesis.speak(u); });
+    lines.forEach(t => { const u = new SpeechSynthesisUtterance(t); u.lang = this.voice ? this.voice.lang : 'de-DE'; if (this.voice && !this.system) u.voice = this.voice; u.rate = rate || Store.data.profile.rate || 0.9; speechSynthesis.speak(u); });
   },
   canListen() { return !(typeof Cloud !== 'undefined' && Cloud.on) && !!(window.SpeechRecognition || window.webkitSpeechRecognition); },
   listen() {
